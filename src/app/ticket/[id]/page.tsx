@@ -38,6 +38,13 @@ export default function TicketPage() {
     <div className="flex flex-col min-h-screen bg-background pb-24">
       <AppHeader />
       <main className="flex-1 overflow-y-auto p-4">
+        <div className="flex items-center mb-4">
+          <Button variant="ghost" onClick={() => router.back()}>
+            <ArrowLeft className="mr-2 h-4 w-4" />
+            Back
+          </Button>
+        </div>
+
         {ticket === undefined && (
           <div className="flex justify-center items-center h-64">
             <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -61,7 +68,7 @@ export default function TicketPage() {
             <div className="max-w-md mx-auto mt-4 text-center text-xs text-muted-foreground space-y-4">
               <p>
                 It is recommended not to perform factory reset or change your handset whenever you are having valid ticket in the mobile.
-                <Link href="#" className="text-blue-600 underline">Click for Changing Handset with Valid Ticket</Link>
+                <Link href="#" className="text-blue-600 underline ml-1">Click for Changing Handset with Valid Ticket</Link>
               </p>
               <p className="font-bold text-primary">
                 FOR MEDICAL EMERGENCY / FIRST AID, CONTACT TICKET CHECKING STAFF/GUARD OR DIAL 139

@@ -33,15 +33,15 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
         case 'JAIPUR': return 'जयपुर';
         case 'LUCKNOW': return 'लखनऊ';
         case 'BHOPAL': return 'भोपाल';
-        case 'PATNA': return 'पटना';
-        case 'GUWAHATI': return 'गुवाहाटी';
-        case 'THIRUVANANTHAPURAM': return 'तिरुवनंतपुरम';
-        case 'BHUBANESWAR': return 'भुवनेश्वर';
-        case 'SECUNDERABAD': return 'सिकंदराबाद';
-        case 'VIJAYAWADA': return 'विजयवाड़ा';
-        case 'NAGPUR': return 'नागपुर';
-        case 'ALLAHABAD': return 'इलाहाबाद';
-        case 'VARANASI': return 'वाराणसी';
+        case 'PNBE': return 'पटना';
+        case 'GHY': return 'गुवाहाटी';
+        case 'TVC': return 'तिरुवनंतपुरम';
+        case 'BBS': return 'भुवनेश्वर';
+        case 'SC': return 'सिकंदराबाद';
+        case 'BZA': return 'विजयवाड़ा';
+        case 'NGP': return 'नागपुर';
+        case 'ALD': return 'इलाहाबाद';
+        case 'BSB': return 'वाराणसी';
         default: return 'स्टेशन';
     }
   }
@@ -84,10 +84,10 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
                     <p className="font-bold font-devanagari text-sm">{ticket.class === 'SECOND' ? 'द्वितीय' : 'प्रथम'}</p>
                     <p className="font-bold text-sm -mt-1">{ticket.class}</p>
                 </div>
-                 <div>
-                    <p className="text-xs text-right">TRAIN TYPE</p>
-                    <p className="font-bold font-devanagari text-sm text-right">{ticket.trainType === 'MAIL/EXPRESS' ? 'मेल / एक्सप्रेस' : 'ORDINARY'}</p>
-                    <p className="font-bold text-sm -mt-1 text-right">{ticket.trainType.replace('/', '/\n')}</p>
+                 <div className="text-right">
+                    <p className="text-xs">TRAIN TYPE</p>
+                    <p className="font-bold font-devanagari text-sm">{ticket.trainType === 'MAIL/EXPRESS' ? 'मेल / एक्सप्रेस' : 'ORDINARY'}</p>
+                    <p className="font-bold text-sm -mt-1">{ticket.trainType === 'MAIL/EXPRESS' ? 'MAIL/EXP' : 'ORDINARY'}</p>
                 </div>
             </div>
             
