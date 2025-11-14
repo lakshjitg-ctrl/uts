@@ -3,25 +3,56 @@ import {
   Building,
   CalendarDays,
   History,
-  Play,
+  FastForward,
   MoreVertical,
   QrCode,
-  Ticket,
   User,
   Wallet,
   XCircle,
   Bell,
   HelpCircle,
+  Ticket as TicketIcon,
 } from 'lucide-react';
 import AppHeader from '@/components/app-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import BookingForm from '@/components/booking-form';
 import { Button } from '@/components/ui/button';
 
+const JourneyTicketIcon = (props: React.SVGProps<SVGSVGElement>) => (
+  <svg
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    {...props}
+  >
+    <path
+      d="M9 9.5H7.5V14.5H9V9.5Z"
+      fill="currentColor"
+      stroke="currentColor"
+      strokeWidth="0.5"
+    />
+    <path
+      d="M17 9.5H15.5V14.5H17V9.5Z"
+      fill="currentColor"
+      stroke="currentColor"
+      strokeWidth="0.5"
+    />
+    <path
+      d="M15 11.25H9V12.75H15V11.25Z"
+      fill="currentColor"
+      stroke="currentColor"
+      strokeWidth="0.5"
+    />
+  </svg>
+);
+
+
 const topMenuItems = [
-  { label: 'Journey Ticket', icon: Ticket, href: '/', selected: true },
+  { label: 'Journey Ticket', icon: JourneyTicketIcon, href: '/', selected: true },
   { label: 'QR Booking', icon: QrCode, href: '/qr-booking' },
-  { label: 'Quick Booking', icon: Play, href: '/quick-booking' },
+  { label: 'Quick Booking', icon: FastForward, href: '/quick-booking' },
   { label: 'Platform Ticket', icon: Building, href: '/platform-ticket' },
   { label: 'Season Ticket', icon: CalendarDays, href: '/season-ticket' },
 ];
@@ -29,7 +60,7 @@ const topMenuItems = [
 const midMenuItems = [
   { label: 'CANCEL TICKET', icon: XCircle, href: '/history' },
   { label: 'BOOKING HISTORY', icon: History, href: '/history' },
-  { label: 'SHOW TICKET', icon: Ticket, href: '/history' },
+  { label: 'SHOW TICKET', icon: TicketIcon, href: '/history' },
   { label: 'R-WALLET', icon: Wallet, href: '/r-wallet' },
   { label: 'PROFILE', icon: User, href: '/profile' },
   { label: 'TRANSACTIONS', icon: MoreVertical, href: '/transactions' },
@@ -47,7 +78,6 @@ export default function Home() {
                 <Button
                   variant="ghost"
                   className={`flex flex-col items-center justify-center h-16 w-full text-white hover:bg-transparent ${item.selected ? 'border-b-2 border-white' : ''}`}
-                  disabled={item.disabled}
                 >
                   <div className="bg-accent/50 rounded-full p-1.5">
                     <item.icon className="w-5 h-5 text-primary" />
@@ -66,8 +96,7 @@ export default function Home() {
                 key={item.label}
                 variant="outline"
                 className="flex flex-col items-center justify-center h-20 bg-card rounded-lg shadow-sm text-xs text-foreground"
-                disabled={item.disabled}
-                asChild={!item.disabled}
+                asChild
               >
                 <Link href={item.href}>
                   <div className="bg-accent rounded-full p-2">
