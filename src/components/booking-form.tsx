@@ -22,6 +22,7 @@ import { useBookingHistory } from '@/hooks/use-booking-history';
 import { useToast } from '@/hooks/use-toast';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
+import type { Ticket } from '@/lib/types';
 
 const formSchema = z.object({
   bookingType: z.enum(['paperless', 'paper']),
@@ -60,19 +61,39 @@ export default function BookingForm() {
   };
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    const fromStation = stations.find(s => s.code === values.from)?.name;
-    const toStation = stations.find(s => s.code === values.to)?.name;
+    const fromStation = stations.find(s => s.code === values.from);
+    const toStation = stations.find(s => s.code === values.to);
 
     if (!fromStation || !toStation) {
       toast({ title: 'Error', description: 'Invalid station selection.', variant: 'destructive' });
       return;
     }
+
+    const distance = Math.floor(Math.random() * (500 - 20 + 1)) + 20; // Random distance between 20km and 500km
+    const amount = Math.round((distance * 1.25) / 5) * 5; // Calculate fare and round to nearest 5
     
-    // In a real app, we would get fare details here.
-    // For now, we'll just show a toast.
+    const newTicket: Ticket = {
+      id: uuidv4(),
+      utsNumber: `UTS${Math.random().toString().slice(2, 12)}`,
+      bookingTime: new Date().toISOString(),
+      fromStation: fromStation.name,
+      toStation: toStation.name,
+      adults: 1,
+      children: 0,
+      class: 'SECOND',
+      trainType: 'ORDINARY',
+      distance: distance,
+      amount: amount,
+    };
+
+    addTicket(newTicket);
+    router.push(`/ticket/${newTicket.id}`);
+  }
+
+  const handleNextTrains = () => {
     toast({
-      title: 'Get Fare Not Implemented',
-      description: 'This feature is for demonstration purposes.',
+        title: 'Feature Not Implemented',
+        description: 'Showing next trains is not yet available.',
     });
   }
 
@@ -158,12 +179,12 @@ export default function BookingForm() {
         </div>
         
         <div className="grid grid-cols-2 gap-4 pt-2">
-            <Button type="button" variant="outline" size="lg" className="border-primary text-primary bg-gradient-to-r from-[#FF7E27] to-[#FFA85C] text-primary-foreground">NEXT TRAINS</Button>
+            <Button type="button" variant="outline" size="lg" onClick={handleNextTrains} className="border-primary text-primary bg-gradient-to-r from-[#FF7E27] to-[#FFA85C] text-primary-foreground">NEXT TRAINS</Button>
             <Button type="submit" size="lg" className="bg-gradient-to-r from-[#FF7E27] to-[#FFA85C]">GET FARE</Button>
         </div>
 
         <div className="text-center">
-            <Button variant="link" className="text-green-700 font-bold">
+            <Button variant="link" className="text-green-700 font-bold" onClick={() => toast({title: "This is a demo feature."})}>
                 BOOK SUPERFAST SURCHARGE
             </Button>
         </div>
