@@ -40,20 +40,29 @@ export function Combobox({
 }: ComboboxProps) {
   const [open, setOpen] = React.useState(false)
 
+  const selectedOption = options.find((option) => option.value.toLowerCase() === value?.toLowerCase());
+
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <Button
-          variant="outline"
-          role="combobox"
-          aria-expanded={open}
-          className={cn("w-full justify-between", !value && "text-muted-foreground", className)}
-        >
-          {value
-            ? options.find((option) => option.value.toLowerCase() === value.toLowerCase())?.label
-            : placeholder}
-          <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-        </Button>
+        <div className={cn("relative w-full", className)}>
+            <div className="text-xs text-muted-foreground">{selectedOption ? placeholder : <>&nbsp;</>}</div>
+            <Button
+              variant="link"
+              role="combobox"
+              aria-expanded={open}
+              className={cn("w-full justify-center p-0 h-auto text-xl font-bold text-foreground", !value && "text-muted-foreground")}
+            >
+              {value
+                ? selectedOption?.value
+                : "STN"}
+              
+            </Button>
+            <div className="text-xs text-muted-foreground">
+             {selectedOption ? selectedOption.label.split('(')[0].trim() : "Station Name"}
+            </div>
+             <hr className="mt-1" />
+        </div>
       </PopoverTrigger>
       <PopoverContent className="w-[--radix-popover-trigger-width] p-0">
         <Command>

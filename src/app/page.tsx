@@ -3,36 +3,36 @@ import {
   Building,
   CalendarDays,
   History,
-  HelpCircle,
-  Power,
+  Play,
+  MoreVertical,
   QrCode,
   Ticket,
   User,
   Wallet,
   XCircle,
+  Bell,
+  HelpCircle,
 } from 'lucide-react';
 import AppHeader from '@/components/app-header';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import BookingForm from '@/components/booking-form';
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
 
 const topMenuItems = [
-  { label: 'QUICK BOOKING', icon: Ticket, href: '#', disabled: true },
-  { label: 'PLATFORM TICKET', icon: Building, href: '#', disabled: true },
-  { label: 'SEASON TICKET', icon: CalendarDays, href: '#', disabled: true },
-  { label: 'QR BOOKING', icon: QrCode, href: '#', disabled: true },
+  { label: 'Journey Ticket', icon: Ticket, href: '#', selected: true },
+  { label: 'QR Booking', icon: QrCode, href: '#', disabled: true },
+  { label: 'Quick Booking', icon: Play, href: '#', disabled: true },
+  { label: 'Platform Ticket', icon: Building, href: '#', disabled: true },
+  { label: 'Season Ticket', icon: CalendarDays, href: '#', disabled: true },
 ];
 
-const bottomMenuItems = [
+const midMenuItems = [
   { label: 'CANCEL TICKET', icon: XCircle, href: '#', disabled: true },
   { label: 'BOOKING HISTORY', icon: History, href: '/history' },
+  { label: 'SHOW TICKET', icon: Ticket, href: '/history' },
   { label: 'R-WALLET', icon: Wallet, href: '#', disabled: true },
   { label: 'PROFILE', icon: User, href: '#', disabled: true },
-  { label: 'SHOW BOOKED TICKET', icon: Ticket, href: '/history' },
-  { label: 'HELP', icon: HelpCircle, href: '#', disabled: true },
-  { label: 'LOGOUT', icon: Power, href: '#', disabled: true },
+  { label: 'TRANSACTIONS', icon: MoreVertical, href: '#', disabled: true },
 ];
 
 export default function Home() {
@@ -40,65 +40,56 @@ export default function Home() {
     <div className="flex flex-col h-screen bg-background">
       <AppHeader />
       <main className="flex-1 overflow-y-auto">
-        <div className="p-4 space-y-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+        <div className="bg-primary/90 text-primary-foreground py-2 px-4">
+          <div className="grid grid-cols-5 gap-1 text-center">
             {topMenuItems.map((item) => (
+              <Link href={item.href} key={item.label} className="flex flex-col items-center">
+                <Button
+                  variant="ghost"
+                  className={`flex flex-col items-center justify-center h-16 w-full text-white hover:bg-primary ${item.selected ? 'border-b-2 border-white' : ''}`}
+                  disabled={item.disabled}
+                >
+                  <item.icon className="w-6 h-6 mb-1" />
+                  <span className="text-[10px] font-semibold text-center leading-tight">{item.label}</span>
+                </Button>
+              </Link>
+            ))}
+          </div>
+        </div>
+
+        <div className="p-4 space-y-4">
+          <div className="grid grid-cols-3 gap-2 text-center">
+            {midMenuItems.map((item) => (
               <Button
                 key={item.label}
-                variant="ghost"
-                className="flex flex-col items-center justify-center h-24 bg-card rounded-lg shadow-sm"
+                variant="outline"
+                className="flex flex-col items-center justify-center h-20 bg-card rounded-lg shadow-sm text-xs"
                 disabled={item.disabled}
                 asChild={!item.disabled}
               >
                 <Link href={item.href}>
-                  <item.icon className="w-8 h-8 text-primary mb-2" />
-                  <span className="text-xs font-semibold text-center">{item.label}</span>
+                  <item.icon className="w-6 h-6 text-primary mb-1" />
+                  <span className="font-semibold text-center">{item.label}</span>
                 </Link>
               </Button>
             ))}
           </div>
 
           <Card className="shadow-lg">
-            <CardHeader className="bg-muted/50">
-              <CardTitle className="text-lg">NORMAL BOOKING</CardTitle>
+            <CardHeader className="bg-primary/10 py-2">
+              <CardTitle className="text-sm font-bold text-center">NORMAL BOOKING</CardTitle>
             </CardHeader>
-            <CardContent className="p-0">
-              <Tabs defaultValue="journey" className="w-full">
-                <TabsList className="grid w-full grid-cols-2 rounded-none">
-                  <TabsTrigger value="journey" className="rounded-none">BOOK JOURNEY</TabsTrigger>
-                  <TabsTrigger value="return" className="rounded-none" disabled>
-                    BOOK RETURN
-                  </TabsTrigger>
-                </TabsList>
-                <TabsContent value="journey" className="p-6">
-                  <BookingForm />
-                </TabsContent>
-              </Tabs>
+            <CardContent className="p-4">
+              <BookingForm />
             </CardContent>
           </Card>
 
-          <Card>
-            <CardContent className="p-2">
-              <div className="space-y-1">
-                {bottomMenuItems.map((item, index) => (
-                  <div key={item.label}>
-                    <Button
-                      variant="ghost"
-                      className="w-full justify-start text-left h-12"
-                      disabled={item.disabled}
-                      asChild={!item.disabled}
-                    >
-                      <Link href={item.href} className="flex items-center w-full">
-                        <item.icon className="w-5 h-5 mr-4 text-gray-600" />
-                        <span>{item.label}</span>
-                      </Link>
-                    </Button>
-                    {index < bottomMenuItems.length - 1 && <Separator />}
-                  </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
+          <div className="absolute bottom-4 right-4">
+             <Button variant="ghost" className="flex flex-col items-center h-16 w-16 rounded-full bg-primary text-primary-foreground shadow-lg">
+                <HelpCircle className="h-8 w-8" />
+                <span className="text-xs font-bold">HELP</span>
+             </Button>
+          </div>
         </div>
       </main>
     </div>

@@ -5,6 +5,7 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { useRouter } from 'next/navigation';
 import { v4 as uuidv4 } from 'uuid';
+import { ArrowRightLeft } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -12,30 +13,21 @@ import {
   FormControl,
   FormField,
   FormItem,
-  FormLabel,
   FormMessage,
 } from '@/components/ui/form';
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from '@/components/ui/select';
 import { Combobox } from '@/components/ui/combobox';
 import { stations } from '@/lib/stations';
 import { useBookingHistory } from '@/hooks/use-booking-history';
 import { useToast } from '@/hooks/use-toast';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
 
 const stationOptions = stations.map((s) => ({ value: s.code, label: `${s.name} (${s.code})` }));
 
 const formSchema = z.object({
+  bookingType: z.enum(['paperless', 'paper']),
   from: z.string().min(1, 'Departure station is required.'),
   to: z.string().min(1, 'Destination station is required.'),
-  adults: z.string().min(1),
-  children: z.string().min(1),
-  class: z.literal('SECOND'),
-  trainType: z.literal('ORDINARY'),
 }).refine(data => data.from !== data.to, {
   message: "Departure and destination stations cannot be the same.",
   path: ["to"],
@@ -49,14 +41,19 @@ export default function BookingForm() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      bookingType: 'paperless',
       from: '',
       to: '',
-      adults: '1',
-      children: '0',
-      class: 'SECOND',
-      trainType: 'ORDINARY',
     },
   });
+
+  const { setValue, watch } = form;
+  const { from, to } = watch();
+
+  const handleSwapStations = () => {
+    setValue('from', to);
+    setValue('to', from);
+  };
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     const fromStation = stations.find(s => s.code === values.from)?.name;
@@ -70,9 +67,8 @@ export default function BookingForm() {
     // Generate random values
     const distance = Math.floor(Math.random() * (1000 - 50 + 1)) + 50;
     const baseFare = 0.5; // 0.5 currency per km
-    const adultFare = parseInt(values.adults) * distance * baseFare;
-    const childFare = parseInt(values.children) * distance * baseFare * 0.5;
-    const totalAmount = Math.ceil(adultFare + childFare);
+    const adultFare = 1 * distance * baseFare; // Assume 1 adult
+    const totalAmount = Math.ceil(adultFare);
     const utsNumber = `D${Math.floor(10000000000000 + Math.random() * 90000000000000)}`;
 
     const newTicket = {
@@ -81,10 +77,10 @@ export default function BookingForm() {
       bookingTime: new Date().toISOString(),
       fromStation,
       toStation,
-      adults: parseInt(values.adults),
-      children: parseInt(values.children),
-      class: values.class,
-      trainType: values.trainType,
+      adults: 1,
+      children: 0,
+      class: 'SECOND' as 'SECOND',
+      trainType: 'ORDINARY' as 'ORDINARY',
       distance: distance,
       amount: totalAmount,
     };
@@ -99,80 +95,92 @@ export default function BookingForm() {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
         <FormField
           control={form.control}
-          name="from"
+          name="bookingType"
           render={({ field }) => (
-            <FormItem className="flex flex-col">
-              <FormLabel>DEPART FROM</FormLabel>
-              <Combobox
-                options={stationOptions}
-                value={field.value}
-                onChange={field.onChange}
-                placeholder="Select departure station..."
-                searchPlaceholder="Search station..."
-                emptyPlaceholder="No station found."
-              />
+            <FormItem className="space-y-3">
+              <FormControl>
+                <RadioGroup
+                  onValueChange={field.onChange}
+                  defaultValue={field.value}
+                  className="flex justify-around"
+                >
+                  <FormItem className="flex items-center space-x-2 space-y-0">
+                    <FormControl>
+                      <RadioGroupItem value="paperless" />
+                    </FormControl>
+                    <Label htmlFor="paperless" className="font-normal">Book & Travel (Paperless)</Label>
+                  </FormItem>
+                  <FormItem className="flex items-center space-x-2 space-y-0">
+                    <FormControl>
+                      <RadioGroupItem value="paper" />
+                    </FormControl>
+                    <Label htmlFor="paper" className="font-normal">Book & Print (Paper)</Label>
+                  </FormItem>
+                </RadioGroup>
+              </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
-        <FormField
-          control={form.control}
-          name="to"
-          render={({ field }) => (
-            <FormItem className="flex flex-col">
-              <FormLabel>GOING TO</FormLabel>
-              <Combobox
-                options={stationOptions}
-                value={field.value}
-                onChange={field.onChange}
-                placeholder="Select destination station..."
-                searchPlaceholder="Search station..."
-                emptyPlaceholder="No station found."
+        
+        <div className="flex items-center justify-between gap-2">
+            <div className="w-full">
+              <FormField
+                control={form.control}
+                name="from"
+                render={({ field }) => (
+                  <FormItem className="flex flex-col">
+                    <Combobox
+                      options={stationOptions}
+                      value={field.value}
+                      onChange={field.onChange}
+                      placeholder="Depart from"
+                      searchPlaceholder="Search station..."
+                      emptyPlaceholder="No station found."
+                      className="text-center"
+                    />
+                    <FormMessage />
+                  </FormItem>
+                )}
               />
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <div className="grid grid-cols-2 gap-4">
-          <FormField
-            control={form.control}
-            name="adults"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>ADULT</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                  <FormControl>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    {[...Array(4)].map((_, i) => <SelectItem key={i + 1} value={`${i + 1}`}>{i + 1}</SelectItem>)}
-                  </SelectContent>
-                </Select>
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="children"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>CHILD</FormLabel>
-                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                  <FormControl>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    {[...Array(4)].map((_, i) => <SelectItem key={i} value={`${i}`}>{i}</SelectItem>)}
-                  </SelectContent>
-                </Select>
-              </FormItem>
-            )}
-          />
+            </div>
+
+            <Button type="button" variant="ghost" size="icon" onClick={handleSwapStations} className="shrink-0">
+              <ArrowRightLeft className="h-5 w-5" />
+            </Button>
+            
+            <div className="w-full">
+              <FormField
+                control={form.control}
+                name="to"
+                render={({ field }) => (
+                  <FormItem className="flex flex-col">
+                    <Combobox
+                      options={stationOptions}
+                      value={field.value}
+                      onChange={field.onChange}
+                      placeholder="Going to"
+                      searchPlaceholder="Search station..."
+                      emptyPlaceholder="No station found."
+                      className="text-center"
+                    />
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
         </div>
-        <Button type="submit" className="w-full" size="lg">GET FARE</Button>
+
+        <div className="grid grid-cols-2 gap-4 pt-2">
+            <Button type="button" variant="outline" size="lg" className="border-primary text-primary" disabled>NEXT TRAINS</Button>
+            <Button type="submit" size="lg">GET FARE</Button>
+        </div>
+        <div className="text-center">
+            <Button type="button" variant="link" className="text-green-600 font-bold" disabled>BOOK SUPERFAST SURCHARGE</Button>
+        </div>
       </form>
     </Form>
   );
