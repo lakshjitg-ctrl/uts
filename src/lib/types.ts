@@ -13,6 +13,7 @@ export interface Ticket {
   children: number;
   class: 'SECOND' | 'FIRST';
   trainType: 'ORDINARY' | 'MAIL/EXPRESS' | 'SUPERFAST';
+  journeyType: 'JOURNEY' | 'RETURN';
   distance: number;
   amount: number;
 }

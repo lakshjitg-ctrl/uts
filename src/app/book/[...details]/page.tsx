@@ -52,7 +52,7 @@ export default function BookPage() {
       adults: '1',
       children: '0',
       ticketType: 'JOURNEY',
-      trainType: 'ORDINARY',
+      trainType: 'MAIL/EXPRESS',
       class: 'SECOND',
       paymentType: 'RWALLET',
       availConcession: false,
@@ -66,7 +66,7 @@ export default function BookPage() {
     // Random fare calculation logic
     const distance = Math.floor(Math.random() * (500 - 20 + 1)) + 20;
     let baseFare = distance * 0.35;
-    if (formValues.trainType === 'MAIL_EXPRESS') baseFare *= 1.2;
+    if (formValues.trainType === 'MAIL/EXPRESS') baseFare *= 1.2;
     if (formValues.trainType === 'SUPERFAST') baseFare *= 1.5;
     if (formValues.class === 'FIRST') baseFare *= 2;
 
@@ -109,6 +109,7 @@ export default function BookPage() {
       children: parseInt(values.children, 10),
       class: values.class as 'SECOND' | 'FIRST',
       trainType: values.trainType as 'ORDINARY' | 'MAIL/EXPRESS' | 'SUPERFAST',
+      journeyType: values.ticketType === 'JOURNEY' ? 'JOURNEY' : 'RETURN',
       distance: distance,
       amount: fare,
     };
@@ -156,7 +157,7 @@ export default function BookPage() {
                     <FormItem>
                       <SimpleSelect label="Train Type" placeholder="Select" options={[
                         { value: 'ORDINARY', label: 'ORDINARY' },
-                        { value: 'MAIL_EXPRESS', label: 'MAIL/EXPRESS' },
+                        { value: 'MAIL/EXPRESS', label: 'MAIL/EXPRESS' },
                         { value: 'SUPERFAST', label: 'SUPERFAST' }
                       ]} {...field} />
                     </FormItem>

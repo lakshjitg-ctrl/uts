@@ -1,84 +1,108 @@
 import type { Ticket } from '@/lib/types';
 import { format } from 'date-fns';
 import { Card, CardContent } from './ui/card';
-import { Separator } from './ui/separator';
 
-const QrCodePlaceholder = () => (
-    <svg width="100" height="100" viewBox="0 0 100 100" className="mx-auto" xmlns="http://www.w3.org/2000/svg">
-        <path fill="#000" d="M0 0h30v30H0z M10 10h10v10H10z M70 0h30v30H70z M80 10h10v10H80z M0 70h30v30H0z M10 80h10v10H10z M40 0h10v10H40z M60 0h10v10H60z M0 40h10v10H0z M0 60h10v10H0z M40 40h30v30H40z M50 50h10v10H50z M90 40h10v10H90z M90 60h10v10H90z M40 90h10v10H40z M60 90h10v10H60z M90 90h10v10H90z M70 70h30v10H70z M40 20h10v10H40z M20 40h10v10H20z M20 70h10v10H20z M70 40h10v10H70z M70 20h10v10H70z"/>
-    </svg>
+const StationInfo = ({ direction, hindiName, englishName }: { direction: 'S' | 'D', hindiName: string, englishName: string}) => (
+    <div className="flex items-start gap-2">
+        <div className={`w-5 h-5 rounded-full flex items-center justify-center text-white font-bold text-xs ${direction === 'S' ? 'bg-green-500' : 'bg-red-500'}`}>
+            {direction}
+        </div>
+        <div>
+            <p className="font-bold font-devanagari">{hindiName}</p>
+            <p className="font-bold -mt-1">{englishName}</p>
+        </div>
+    </div>
 );
 
-
 export default function TicketView({ ticket }: { ticket: Ticket }) {
-  const formattedBookingTime = format(new Date(ticket.bookingTime), 'dd-MMM-yyyy, HH:mm:ss');
+  const formattedBookingDate = format(new Date(ticket.bookingTime), 'dd/MM/yyyy');
+  const formattedBookingTime = format(new Date(ticket.bookingTime), 'dd/MM/yyyy HH:mm:ss');
   
+  const stationName = (name: string) => name.split(' ')[0];
+  const stationHindiName = (name: string) => {
+    // This is a mock translation. In a real app, you'd use a library or API.
+    switch(name.toUpperCase()) {
+        case 'NEW': return 'नई दिल्ली';
+        case 'MUMBAI': return 'मुंबई';
+        case 'HOWRAH': return 'हावड़ा';
+        case 'CHENNAI': return 'चेन्नई';
+        case 'KSR': return 'केएसआर बेंगलुरु';
+        case 'PUNE': return 'पुणे जं';
+        case 'HYDERABAD': return 'हैदराबाद';
+        case 'AHMEDABAD': return 'अहमदाबाद';
+        case 'JAIPUR': return 'जयपुर';
+        case 'LUCKNOW': return 'लखनऊ';
+        case 'BHOPAL': return 'भोपाल';
+        case 'PATNA': return 'पटना';
+        case 'GUWAHATI': return 'गुवाहाटी';
+        case 'THIRUVANANTHAPURAM': return 'तिरुवनंतपुरम';
+        case 'BHUBANESWAR': return 'भुवनेश्वर';
+        case 'SECUNDERABAD': return 'सिकंदराबाद';
+        case 'VIJAYAWADA': return 'विजयवाड़ा';
+        case 'NAGPUR': return 'नागपुर';
+        case 'ALLAHABAD': return 'इलाहाबाद';
+        case 'VARANASI': return 'वाराणसी';
+        default: return 'स्टेशन';
+    }
+  }
+
+
   return (
-    <Card className="max-w-md mx-auto shadow-2xl border-2 border-primary">
-      <div className="bg-primary text-primary-foreground text-center p-2">
-        <h2 className="font-bold text-lg">JOURNEY TICKET</h2>
-      </div>
-      <CardContent className="p-4 space-y-4">
-        <div className="text-center">
-            <h3 className="text-xl font-bold text-primary">UTS Number</h3>
-            <p className="font-mono text-lg tracking-wider">{ticket.utsNumber}</p>
-        </div>
-        
-        <Separator />
-        
-        <div className="grid grid-cols-2 gap-4 text-sm">
-            <div>
-                <p className="font-bold">From Station:</p>
-                <p>{ticket.fromStation}</p>
+    <Card className="max-w-md mx-auto shadow-2xl border-none overflow-hidden rounded-lg">
+      <CardContent className="p-0 text-black">
+        <div className="bg-[#00FFFF] p-3 space-y-2">
+            <h2 className="text-center font-bold">HAPPY JOURNEY</h2>
+            <div className="flex justify-between items-start">
+                <div className="w-1/3">
+                    <p className="font-bold text-2xl">₹{ticket.amount.toFixed(2)}/-</p>
+                    <p className="text-xs">UTS No: {ticket.utsNumber.replace('UTS', '')}</p>
+                </div>
+                <div className="w-1/3 text-center">
+                    <p className="font-bold">{ticket.journeyType}</p>
+                </div>
+                <div className="w-1/3 text-right">
+                    <p className="text-xs">{formattedBookingDate}</p>
+                    <p className="text-xs">{Math.floor(1000000000 + Math.random() * 9000000000)}</p>
+                </div>
             </div>
-            <div>
-                <p className="font-bold">To Station:</p>
-                <p>{ticket.toStation}</p>
-            </div>
-             <div>
-                <p className="font-bold">Booking Time:</p>
-                <p>{formattedBookingTime}</p>
-            </div>
-            <div>
-                <p className="font-bold">Train Type:</p>
-                <p>{ticket.trainType}</p>
-            </div>
-             <div>
-                <p className="font-bold">Class:</p>
-                <p>{ticket.class}</p>
-            </div>
-            <div>
-                <p className="font-bold">Distance:</p>
-                <p>{ticket.distance} km</p>
-            </div>
-        </div>
 
-        <Separator />
+            <hr className="border-t-2 border-dashed border-blue-500 my-2" />
 
-        <div className="grid grid-cols-3 gap-2 text-center">
-            <div>
-                <p className="font-bold text-sm">ADULT</p>
-                <p className="text-lg">{ticket.adults}</p>
+            <div className="space-y-2">
+                <StationInfo direction="S" hindiName={stationHindiName(stationName(ticket.fromStation))} englishName={ticket.fromStation} />
+                <StationInfo direction="D" hindiName={stationHindiName(stationName(ticket.toStation))} englishName={ticket.toStation} />
             </div>
-            <div>
-                <p className="font-bold text-sm">CHILD</p>
-                <p className="text-lg">{ticket.children}</p>
-            </div>
-            <div>
-                <p className="font-bold text-sm">AMOUNT</p>
-                <p className="text-lg font-bold">₹ {ticket.amount}</p>
-            </div>
-        </div>
-        
-        <Separator />
 
-        <div className="pt-2">
-            <QrCodePlaceholder />
-        </div>
+            <div className="flex justify-between items-center text-sm mt-2">
+                <p>Adult: {ticket.adults}</p>
+                <p>Child: {ticket.children}</p>
+            </div>
+            
+            <div className="flex justify-between mt-2">
+                <div>
+                    <p className="text-xs">CLASS</p>
+                    <p className="font-bold font-devanagari text-sm">{ticket.class === 'SECOND' ? 'द्वितीय' : 'प्रथम'}</p>
+                    <p className="font-bold text-sm -mt-1">{ticket.class}</p>
+                </div>
+                 <div>
+                    <p className="text-xs text-right">TRAIN TYPE</p>
+                    <p className="font-bold font-devanagari text-sm text-right">{ticket.trainType === 'MAIL/EXPRESS' ? 'मेल / एक्सप्रेस' : 'ORDINARY'}</p>
+                    <p className="font-bold text-sm -mt-1 text-right">{ticket.trainType.replace('/', '/\n')}</p>
+                </div>
+            </div>
+            
+            <div className="text-xs mt-2">
+                <p>SAC:{Math.floor(100000 + Math.random() * 900000)} IR:{Math.random().toString(36).substring(2, 15).toUpperCase()}</p>
+                <p>Commence Journey Within 3Hrs or Dep. of First Train</p>
+            </div>
 
-        <div className="text-center text-xs text-muted-foreground pt-2">
-            <p>IRCTC TRANSACTION ID: {Math.floor(1000000000 + Math.random() * 9000000000)}</p>
-            <p>Have a pleasant journey.</p>
+            <div className="flex justify-between items-end mt-2">
+                <div>
+                    <p className="font-bold text-xl">R{Math.floor(100000 + Math.random() * 900000)}</p>
+                    <p className="text-xs">Booking Time: {formattedBookingTime}</p>
+                </div>
+                <p className="text-xs">Distance: {ticket.distance.toFixed(2)} KM</p>
+            </div>
         </div>
       </CardContent>
     </Card>
