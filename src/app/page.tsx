@@ -72,18 +72,18 @@ export default function Home() {
     <div className="flex flex-col h-screen bg-background">
       <AppHeader />
       <main className="flex-1 overflow-y-auto">
-        <div className="bg-gradient-to-r from-[#FF7E27] to-[#FFA85C] text-primary-foreground py-2 px-4">
+        <div className="bg-white text-foreground py-2 px-4 shadow-sm">
           <div className="grid grid-cols-5 gap-1 text-center">
             {topMenuItems.map((item) => (
               <Link href={item.href} key={item.label} className="flex flex-col items-center">
                 <Button
                   variant="ghost"
-                  className={`flex flex-col items-center justify-center h-16 w-full text-white hover:bg-transparent ${item.selected ? 'border-b-2 border-white' : ''}`}
+                  className={`flex flex-col items-center justify-center h-auto py-2 w-full hover:bg-transparent ${item.selected ? 'border-b-2 border-primary' : ''}`}
                 >
-                  <div className="bg-accent/50 rounded-full p-1.5">
-                    <item.icon className="w-5 h-5 text-primary" />
+                  <div className="bg-primary rounded-full p-1.5 mb-1">
+                    <item.icon className="w-5 h-5 text-primary-foreground" />
                   </div>
-                  <span className="text-[10px] font-semibold text-center leading-tight mt-1">{item.label}</span>
+                  <span className={`text-[10px] font-semibold text-center leading-tight ${item.selected ? 'text-primary' : 'text-foreground'}`}>{item.label}</span>
                 </Button>
               </Link>
             ))}
