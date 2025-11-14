@@ -96,7 +96,7 @@ export default function Home() {
               <Button
                 key={item.label}
                 variant="outline"
-                className="flex flex-col items-center justify-center h-20 bg-card rounded-lg shadow-sm"
+                className="flex flex-col items-center justify-center h-20 bg-card rounded-lg shadow-md"
                 asChild
               >
                 <Link href={item.href}>
