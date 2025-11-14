@@ -1,3 +1,4 @@
+import React from 'react';
 import Link from 'next/link';
 import {
   Building,
@@ -9,7 +10,6 @@ import {
   User,
   Wallet,
   XCircle,
-  Bell,
   HelpCircle,
   Ticket as TicketIcon,
 } from 'lucide-react';
@@ -18,7 +18,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import BookingForm from '@/components/booking-form';
 import { Button } from '@/components/ui/button';
 
-const JourneyTicketIcon = (props: React.SVGProps<SVGSVGElement>) => (
+const JourneyTicketIcon = React.memo((props: React.SVGProps<SVGSVGElement>) => (
   <svg
     width="24"
     height="24"
@@ -46,7 +46,8 @@ const JourneyTicketIcon = (props: React.SVGProps<SVGSVGElement>) => (
       strokeWidth="0.5"
     />
   </svg>
-);
+));
+JourneyTicketIcon.displayName = 'JourneyTicketIcon';
 
 
 const topMenuItems = [

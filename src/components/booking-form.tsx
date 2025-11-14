@@ -1,5 +1,6 @@
 'use client';
 
+import { useMemo } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -22,8 +23,6 @@ import { useToast } from '@/hooks/use-toast';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 
-const stationOptions = stations.map((s) => ({ value: s.code, label: `${s.name} (${s.code})` }));
-
 const formSchema = z.object({
   bookingType: z.enum(['paperless', 'paper']),
   from: z.string().min(1, 'Departure station is required.'),
@@ -37,6 +36,11 @@ export default function BookingForm() {
   const router = useRouter();
   const { addTicket } = useBookingHistory();
   const { toast } = useToast();
+
+  const stationOptions = useMemo(() => 
+    stations.map((s) => ({ value: s.code, label: `${s.name} (${s.code})` })),
+    []
+  );
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),

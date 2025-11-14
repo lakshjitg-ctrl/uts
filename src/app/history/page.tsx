@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { ArrowLeft, History as HistoryIcon, Ticket } from 'lucide-react';
+import { ArrowLeft, History as HistoryIcon, Ticket, Loader2 } from 'lucide-react';
 import AppHeader from '@/components/app-header';
 import { useBookingHistory } from '@/hooks/use-booking-history';
 import { Card, CardContent } from '@/components/ui/card';
@@ -23,12 +23,16 @@ export default function HistoryPage() {
             </Button>
           </Link>
           <h1 className="text-xl font-bold">Booking History</h1>
-          <Button variant="destructive" size="sm" onClick={clearHistory} disabled={tickets.length === 0}>
+          <Button variant="destructive" size="sm" onClick={clearHistory} disabled={!isLoaded || tickets.length === 0}>
             Clear
           </Button>
         </div>
 
-        {isLoaded && tickets.length === 0 ? (
+        {!isLoaded ? (
+            <div className="flex justify-center items-center h-64">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+            </div>
+        ) : tickets.length === 0 ? (
           <div className="text-center py-20">
             <HistoryIcon className="mx-auto h-12 w-12 text-muted-foreground" />
             <p className="mt-4 text-muted-foreground">Your booking history is empty.</p>
