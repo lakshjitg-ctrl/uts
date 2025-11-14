@@ -96,7 +96,7 @@ export default function BookPage() {
     );
   }
 
-  const onSubmit = (values: z.infer<typeof formSchema>>) => {
+  const onSubmit = (values: z.infer<typeof formSchema>) => {
     const distance = Math.floor(Math.random() * (500 - 20 + 1)) + 20;
     
     const newTicket: TicketType = {
