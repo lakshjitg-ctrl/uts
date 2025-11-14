@@ -80,8 +80,8 @@ export default function Home() {
                   variant="ghost"
                   className={`flex flex-col items-center justify-center h-auto py-2 w-full hover:bg-transparent ${item.selected ? 'border-b-2 border-primary' : ''}`}
                 >
-                  <div className="bg-primary rounded-full p-1.5 mb-1">
-                    <item.icon className="w-5 h-5 text-primary-foreground" />
+                  <div className="bg-accent rounded-full p-1.5 mb-1">
+                    <item.icon className="w-5 h-5 text-primary" />
                   </div>
                   <span className={`text-[10px] font-semibold text-center leading-tight ${item.selected ? 'text-primary' : 'text-foreground'}`}>{item.label}</span>
                 </Button>
@@ -101,7 +101,7 @@ export default function Home() {
               >
                 <Link href={item.href}>
                   <item.icon className="w-10 h-10 text-foreground/80" />
-                  <span className="font-bold text-xs text-primary mt-2">{item.label}</span>
+                  <span className="font-bold text-xs text-[#4A4A4A] mt-2">{item.label}</span>
                 </Link>
               </Button>
             ))}
@@ -119,7 +119,7 @@ export default function Home() {
       </main>
       <div className="fixed bottom-0 left-0 right-0">
           <div className="bg-white p-2 rounded-lg shadow-sm text-center">
-            <p className="text-xs text-[#FF7E27] font-bold">
+            <p className="text-xs text-primary font-bold">
               Centre for Railway Information Systems (CRIS)
             </p>
           </div>
