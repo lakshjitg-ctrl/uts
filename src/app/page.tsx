@@ -71,7 +71,7 @@ export default function Home() {
   return (
     <div className="flex flex-col h-screen bg-background">
       <AppHeader />
-      <main className="flex-1 overflow-y-auto">
+      <main className="flex-1 overflow-y-auto pb-24">
         <div className="bg-white text-foreground py-2 px-4 shadow-sm">
           <div className="grid grid-cols-5 gap-1 text-center">
             {topMenuItems.map((item) => (
@@ -115,15 +115,16 @@ export default function Home() {
               <BookingForm />
             </CardContent>
           </Card>
-          
+        </div>
+      </main>
+      <div className="fixed bottom-0 left-0 right-0">
           <div className="bg-white p-2 rounded-lg shadow-sm text-center">
             <p className="text-xs text-[#FF7E27] font-bold">
-              CRIS, GOVERNMENT OF INDIA
+              Centre for Railway Information Systems (CRIS)
             </p>
-            <p className="text-xs text-[#FF7E27]">Version: 1.0.0</p>
           </div>
 
-          <div className="absolute bottom-4 right-4">
+          <div className="absolute bottom-16 right-4">
              <Link href="/help">
                 <Button variant="ghost" className="flex flex-col items-center h-16 w-16 rounded-full bg-gradient-to-r from-[#FF7E27] to-[#FFA85C] text-primary-foreground shadow-lg">
                     <HelpCircle className="h-8 w-8" />
@@ -131,8 +132,7 @@ export default function Home() {
                 </Button>
              </Link>
           </div>
-        </div>
-      </main>
+      </div>
     </div>
   );
 }
