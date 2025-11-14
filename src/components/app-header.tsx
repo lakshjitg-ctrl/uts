@@ -15,7 +15,7 @@ export default function AppHeader() {
         <div className="flex items-center gap-2">
            <div className="flex flex-col items-center">
              <span className="font-bold text-sm">GA</span>
-             <span className="font-bold text-sm">आ</span>
+             <span className="font-devanagari font-bold text-sm">आ</span>
            </div>
           <button className="p-2">
             <Bell className="h-6 w-6" />
