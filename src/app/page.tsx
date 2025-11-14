@@ -71,14 +71,14 @@ export default function Home() {
   return (
     <div className="flex flex-col h-screen bg-background">
       <AppHeader />
-      <main className="flex-1 overflow-y-auto pb-24">
+      <main className="flex-1 overflow-y-auto pb-28">
         <div className="bg-white text-foreground py-2 px-4 shadow-sm">
           <div className="grid grid-cols-5 gap-1 text-center">
             {topMenuItems.map((item) => (
               <Link href={item.href} key={item.label} className="flex flex-col items-center">
                 <Button
                   variant="ghost"
-                  className={`flex flex-col items-center justify-center h-auto py-2 w-full hover:bg-transparent ${item.selected ? 'border-b-2 border-primary' : ''}`}
+                  className={`flex flex-col items-center justify-center h-auto py-2 w-full rounded-none hover:bg-transparent ${item.selected ? 'border-b-2 border-primary' : ''}`}
                 >
                   <div className="bg-accent rounded-full p-1.5 mb-1">
                     <item.icon className="w-5 h-5 text-primary" />
@@ -115,16 +115,21 @@ export default function Home() {
               <BookingForm />
             </CardContent>
           </Card>
+
+          <div className="mt-4 aspect-[16/9] bg-muted rounded-lg flex items-center justify-center text-muted-foreground">
+              Ad Placeholder
+          </div>
         </div>
       </main>
-      <div className="fixed bottom-0 left-0 right-0">
-          <div className="bg-white p-2 rounded-lg shadow-sm text-center">
-            <p className="text-xs text-primary font-bold">
-              Centre for Railway Information Systems (CRIS)
+      <div className="fixed bottom-0 left-0 right-0 z-10">
+          <div className="bg-white p-2 shadow-inner text-center">
+            <p className="text-xs">
+                <span className="text-muted-foreground">G.16.76 (15.1.57) | </span>
+                <span className="text-primary font-bold">Centre for Railway Information Systems (CRIS)</span>
             </p>
           </div>
 
-          <div className="absolute bottom-16 right-4">
+          <div className="absolute bottom-[4.5rem] right-4">
              <Link href="/help">
                 <Button variant="ghost" className="flex flex-col items-center h-16 w-16 rounded-full bg-gradient-to-r from-[#FF7E27] to-[#FFA85C] text-primary-foreground shadow-lg">
                     <HelpCircle className="h-8 w-8" />
@@ -132,6 +137,11 @@ export default function Home() {
                 </Button>
              </Link>
           </div>
+           <div className="absolute bottom-4 left-4">
+            <Button size="icon" className="rounded-full w-12 h-12 bg-gray-800 text-white shadow-lg hover:bg-gray-700">
+                N
+            </Button>
+        </div>
       </div>
     </div>
   );
