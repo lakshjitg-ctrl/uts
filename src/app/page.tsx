@@ -19,36 +19,21 @@ import BookingForm from '@/components/booking-form';
 import { Button } from '@/components/ui/button';
 
 const JourneyTicketIcon = React.memo((props: React.SVGProps<SVGSVGElement>) => (
-  <svg
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    {...props}
-  >
-    <path
-      d="M9 9.5H7.5V14.5H9V9.5Z"
-      fill="currentColor"
-      stroke="currentColor"
-      strokeWidth="0.5"
-    />
-    <path
-      d="M17 9.5H15.5V14.5H17V9.5Z"
-      fill="currentColor"
-      stroke="currentColor"
-      strokeWidth="0.5"
-    />
-    <path
-      d="M15 11.25H9V12.75H15V11.25Z"
-      fill="currentColor"
-      stroke="currentColor"
-      strokeWidth="0.5"
-    />
-  </svg>
+    <svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
+        <path d="M48 0H0V48H48V0Z" fill="white" fillOpacity="0.01"/>
+        <path d="M8 14C8 12.8954 8.89543 12 10 12H38C39.1046 12 40 12.8954 40 14V34C40 35.1046 39.1046 36 38 36H10C8.89543 36 8 35.1046 8 34V14Z" fill="none" stroke="#FF7E27" strokeWidth="3" strokeLinejoin="round"/>
+        <path d="M22 18H15V22H22V18Z" fill="#FF7E27"/>
+        <path d="M22 26H15V30H22V26Z" fill="#FF7E27"/>
+        <path d="M33 18H26V30H33V18Z" fill="#FF7E27"/>
+        <path d="M8 18H4" stroke="#FF7E27" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M8 24H4" stroke="#FF7E27" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M8 30H4" stroke="#FF7E27" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M40 18H44" stroke="#FF7E27" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M40 24H44" stroke="#FF7E27" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+        <path d="M40 30H44" stroke="#FF7E27" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+    </svg>
 ));
 JourneyTicketIcon.displayName = 'JourneyTicketIcon';
-
 
 const topMenuItems = [
   { label: 'Journey Ticket', icon: JourneyTicketIcon, href: '/', selected: true },
@@ -78,10 +63,10 @@ export default function Home() {
               <Link href={item.href} key={item.label} className="flex flex-col items-center">
                 <Button
                   variant="ghost"
-                  className={`flex flex-col items-center justify-center h-auto py-2 w-full rounded-none hover:bg-transparent ${item.selected ? 'border-b-2 border-primary' : ''}`}
+                  className={`flex flex-col items-center justify-start h-auto py-2 w-full rounded-none hover:bg-transparent ${item.selected ? 'border-b-2 border-primary' : ''}`}
                 >
-                  <div className="bg-accent rounded-full p-1.5 mb-1">
-                    <item.icon className="w-5 h-5 text-primary" />
+                  <div className="bg-primary rounded-full p-1.5 mb-1 flex items-center justify-center w-10 h-10">
+                    <item.icon className={`w-6 h-6 ${item.selected ? 'text-primary-foreground' : 'text-primary-foreground'}`} />
                   </div>
                   <span className={`text-[10px] font-semibold text-center leading-tight ${item.selected ? 'text-primary' : 'text-foreground'}`}>{item.label}</span>
                 </Button>
