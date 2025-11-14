@@ -175,11 +175,11 @@ export default function BookingForm() {
         </div>
 
         <div className="grid grid-cols-2 gap-4 pt-2">
-            <Button type="button" variant="outline" size="lg" className="border-primary text-primary bg-gradient-to-r from-[#FF7E27] to-[#FFA85C] text-primary-foreground" disabled>NEXT TRAINS</Button>
+            <Button type="button" variant="outline" size="lg" className="border-primary text-primary bg-gradient-to-r from-[#FF7E27] to-[#FFA85C] text-primary-foreground">NEXT TRAINS</Button>
             <Button type="submit" size="lg" className="bg-gradient-to-r from-[#FF7E27] to-[#FFA85C]">GET FARE</Button>
         </div>
         <div className="text-center">
-            <Button type="button" variant="link" className="text-[#007C00] font-bold" disabled>BOOK SUPERFAST SURCHARGE</Button>
+            <Button type="button" variant="link" className="text-[#007C00] font-bold">BOOK SUPERFAST SURCHARGE</Button>
         </div>
       </form>
     </Form>

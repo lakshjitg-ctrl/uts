@@ -19,20 +19,20 @@ import BookingForm from '@/components/booking-form';
 import { Button } from '@/components/ui/button';
 
 const topMenuItems = [
-  { label: 'Journey Ticket', icon: Ticket, href: '#', selected: true },
-  { label: 'QR Booking', icon: QrCode, href: '#', disabled: true },
-  { label: 'Quick Booking', icon: Play, href: '#', disabled: true },
-  { label: 'Platform Ticket', icon: Building, href: '#', disabled: true },
-  { label: 'Season Ticket', icon: CalendarDays, href: '#', disabled: true },
+  { label: 'Journey Ticket', icon: Ticket, href: '/', selected: true },
+  { label: 'QR Booking', icon: QrCode, href: '/qr-booking' },
+  { label: 'Quick Booking', icon: Play, href: '/quick-booking' },
+  { label: 'Platform Ticket', icon: Building, href: '/platform-ticket' },
+  { label: 'Season Ticket', icon: CalendarDays, href: '/season-ticket' },
 ];
 
 const midMenuItems = [
-  { label: 'CANCEL TICKET', icon: XCircle, href: '#', disabled: true },
+  { label: 'CANCEL TICKET', icon: XCircle, href: '/history' },
   { label: 'BOOKING HISTORY', icon: History, href: '/history' },
   { label: 'SHOW TICKET', icon: Ticket, href: '/history' },
-  { label: 'R-WALLET', icon: Wallet, href: '#', disabled: true },
-  { label: 'PROFILE', icon: User, href: '#', disabled: true },
-  { label: 'TRANSACTIONS', icon: MoreVertical, href: '#', disabled: true },
+  { label: 'R-WALLET', icon: Wallet, href: '/r-wallet' },
+  { label: 'PROFILE', icon: User, href: '/profile' },
+  { label: 'TRANSACTIONS', icon: MoreVertical, href: '/transactions' },
 ];
 
 export default function Home() {
@@ -96,10 +96,12 @@ export default function Home() {
           </div>
 
           <div className="absolute bottom-4 right-4">
-             <Button variant="ghost" className="flex flex-col items-center h-16 w-16 rounded-full bg-gradient-to-r from-[#FF7E27] to-[#FFA85C] text-primary-foreground shadow-lg">
-                <HelpCircle className="h-8 w-8" />
-                <span className="text-xs font-bold">HELP</span>
-             </Button>
+             <Link href="/help">
+                <Button variant="ghost" className="flex flex-col items-center h-16 w-16 rounded-full bg-gradient-to-r from-[#FF7E27] to-[#FFA85C] text-primary-foreground shadow-lg">
+                    <HelpCircle className="h-8 w-8" />
+                    <span className="text-xs font-bold">HELP</span>
+                </Button>
+             </Link>
           </div>
         </div>
       </main>
