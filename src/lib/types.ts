@@ -11,8 +11,8 @@ export interface Ticket {
   toStation: string;
   adults: number;
   children: number;
-  class: 'SECOND';
-  trainType: 'ORDINARY';
+  class: 'SECOND' | 'FIRST';
+  trainType: 'ORDINARY' | 'MAIL/EXPRESS' | 'SUPERFAST';
   distance: number;
   amount: number;
 }

@@ -14,6 +14,7 @@ import {
   FormControl,
   FormField,
   FormItem,
+  FormLabel,
   FormMessage,
 } from '@/components/ui/form';
 import { Combobox } from '@/components/ui/combobox';
@@ -22,11 +23,26 @@ import { useBookingHistory } from '@/hooks/use-booking-history';
 import { useToast } from '@/hooks/use-toast';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import { Checkbox } from '@/components/ui/checkbox';
 
 const formSchema = z.object({
   bookingType: z.enum(['paperless', 'paper']),
   from: z.string().min(1, 'Departure station is required.'),
   to: z.string().min(1, 'Destination station is required.'),
+  adults: z.string().min(1, "Please select number of adults."),
+  children: z.string().min(1, "Please select number of children."),
+  ticketType: z.string().min(1, "Please select a ticket type."),
+  trainType: z.string().min(1, "Please select a train type."),
+  class: z.string().min(1, "Please select a class."),
+  paymentType: z.string().min(1, "Please select a payment type."),
+  availConcession: z.boolean(),
 }).refine(data => data.from !== data.to, {
   message: "Departure and destination stations cannot be the same.",
   path: ["to"],
@@ -48,6 +64,13 @@ export default function BookingForm() {
       bookingType: 'paperless',
       from: '',
       to: '',
+      adults: '1',
+      children: '0',
+      ticketType: 'JOURNEY (J)',
+      trainType: 'ORDINARY',
+      class: 'SECOND (II)',
+      paymentType: 'RWALLET',
+      availConcession: false,
     },
   });
 
@@ -71,8 +94,9 @@ export default function BookingForm() {
     // Generate random values
     const distance = Math.floor(Math.random() * (1000 - 50 + 1)) + 50;
     const baseFare = 0.5; // 0.5 currency per km
-    const adultFare = 1 * distance * baseFare; // Assume 1 adult
-    const totalAmount = Math.ceil(adultFare);
+    const adultFare = parseInt(values.adults) * distance * baseFare;
+    const childFare = parseInt(values.children) * distance * baseFare / 2;
+    const totalAmount = Math.ceil(adultFare + childFare);
     const utsNumber = `D${Math.floor(10000000000000 + Math.random() * 90000000000000)}`;
 
     const newTicket = {
@@ -81,8 +105,8 @@ export default function BookingForm() {
       bookingTime: new Date().toISOString(),
       fromStation,
       toStation,
-      adults: 1,
-      children: 0,
+      adults: parseInt(values.adults),
+      children: parseInt(values.children),
       class: 'SECOND' as 'SECOND',
       trainType: 'ORDINARY' as 'ORDINARY',
       distance: distance,
@@ -177,6 +201,167 @@ export default function BookingForm() {
               />
             </div>
         </div>
+
+        <div className="grid grid-cols-2 gap-x-4 gap-y-2">
+          <FormField
+            control={form.control}
+            name="adults"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Adult</FormLabel>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="ONE (1)" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    <SelectItem value="1">ONE (1)</SelectItem>
+                    <SelectItem value="2">TWO (2)</SelectItem>
+                    <SelectItem value="3">THREE (3)</SelectItem>
+                    <SelectItem value="4">FOUR (4)</SelectItem>
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="children"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Child</FormLabel>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="ZERO (0)" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    <SelectItem value="0">ZERO (0)</SelectItem>
+                    <SelectItem value="1">ONE (1)</SelectItem>
+                    <SelectItem value="2">TWO (2)</SelectItem>
+                    <SelectItem value="3">THREE (3)</SelectItem>
+                    <SelectItem value="4">FOUR (4)</SelectItem>
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="ticketType"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Ticket Type</FormLabel>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select ticket type" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    <SelectItem value="JOURNEY (J)">JOURNEY (J)</SelectItem>
+                    <SelectItem value="RETURN (R)">RETURN (R)</SelectItem>
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="trainType"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Train Type</FormLabel>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select train type" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    <SelectItem value="ORDINARY">ORDINARY</SelectItem>
+                    <SelectItem value="MAIL/EXPRESS">MAIL/EXPRESS</SelectItem>
+                    <SelectItem value="SUPERFAST">SUPERFAST</SelectItem>
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="class"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Class</FormLabel>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select class" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    <SelectItem value="SECOND (II)">SECOND (II)</SelectItem>
+                    <SelectItem value="FIRST (I)">FIRST (I)</SelectItem>
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="paymentType"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Payment Type</FormLabel>
+                <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormControl>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select payment type" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    <SelectItem value="RWALLET">RWALLET</SelectItem>
+                    <SelectItem value="UPI">UPI</SelectItem>
+                    <SelectItem value="DEBIT_CARD">DEBIT CARD</SelectItem>
+                    <SelectItem value="CREDIT_CARD">CREDIT CARD</SelectItem>
+                  </SelectContent>
+                </Select>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+        
+        <FormField
+          control={form.control}
+          name="availConcession"
+          render={({ field }) => (
+            <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md py-2">
+              <FormControl>
+                <Checkbox
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                />
+              </FormControl>
+              <div className="space-y-1 leading-none">
+                <Label
+                  htmlFor="availConcession"
+                  className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+                >
+                  Avail concession
+                </Label>
+              </div>
+            </FormItem>
+          )}
+        />
+
 
         <div className="grid grid-cols-2 gap-4 pt-2">
             <Button type="button" variant="outline" size="lg" className="border-primary text-primary bg-gradient-to-r from-[#FF7E27] to-[#FFA85C] text-primary-foreground">NEXT TRAINS</Button>
