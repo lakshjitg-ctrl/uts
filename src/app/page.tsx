@@ -100,7 +100,7 @@ export default function Home() {
                 asChild
               >
                 <Link href={item.href}>
-                  <item.icon className="w-8 h-8 text-foreground/80" />
+                  <item.icon className="w-10 h-10 text-foreground/80" />
                   <span className="font-bold text-xs text-primary mt-2">{item.label}</span>
                 </Link>
               </Button>
