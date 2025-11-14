@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import { Bell, MoreVertical } from 'lucide-react';
 
 export default function AppHeader() {
@@ -6,9 +5,6 @@ export default function AppHeader() {
     <header className="bg-gradient-to-r from-[#FF7E27] to-[#FFA85C] text-primary-foreground shadow-md">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="bg-white rounded-full p-0.5">
-            <Image src="/indian-railways-logo.png" alt="Indian Railways Logo" width={32} height={32} />
-          </div>
           <div>
             <h1 className="text-xl font-bold tracking-tight leading-none">UTS</h1>
             <p className="text-xs">IR Unreserved Ticketing</p>
