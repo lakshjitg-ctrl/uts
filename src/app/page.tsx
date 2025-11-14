@@ -40,17 +40,19 @@ export default function Home() {
     <div className="flex flex-col h-screen bg-background">
       <AppHeader />
       <main className="flex-1 overflow-y-auto">
-        <div className="bg-primary/90 text-primary-foreground py-2 px-4">
+        <div className="bg-gradient-to-r from-[#FF7E27] to-[#FFA85C] text-primary-foreground py-2 px-4">
           <div className="grid grid-cols-5 gap-1 text-center">
             {topMenuItems.map((item) => (
               <Link href={item.href} key={item.label} className="flex flex-col items-center">
                 <Button
                   variant="ghost"
-                  className={`flex flex-col items-center justify-center h-16 w-full text-white hover:bg-primary ${item.selected ? 'border-b-2 border-white' : ''}`}
+                  className={`flex flex-col items-center justify-center h-16 w-full text-white hover:bg-transparent ${item.selected ? 'border-b-2 border-white' : ''}`}
                   disabled={item.disabled}
                 >
-                  <item.icon className="w-6 h-6 mb-1" />
-                  <span className="text-[10px] font-semibold text-center leading-tight">{item.label}</span>
+                  <div className="bg-accent/50 rounded-full p-1.5">
+                    <item.icon className="w-5 h-5 text-primary" />
+                  </div>
+                  <span className="text-[10px] font-semibold text-center leading-tight mt-1">{item.label}</span>
                 </Button>
               </Link>
             ))}
@@ -63,29 +65,38 @@ export default function Home() {
               <Button
                 key={item.label}
                 variant="outline"
-                className="flex flex-col items-center justify-center h-20 bg-card rounded-lg shadow-sm text-xs"
+                className="flex flex-col items-center justify-center h-20 bg-card rounded-lg shadow-sm text-xs text-foreground"
                 disabled={item.disabled}
                 asChild={!item.disabled}
               >
                 <Link href={item.href}>
-                  <item.icon className="w-6 h-6 text-primary mb-1" />
-                  <span className="font-semibold text-center">{item.label}</span>
+                  <div className="bg-accent rounded-full p-2">
+                    <item.icon className="w-6 h-6 text-primary" />
+                  </div>
+                  <span className="font-semibold text-center mt-2">{item.label}</span>
                 </Link>
               </Button>
             ))}
           </div>
 
           <Card className="shadow-lg">
-            <CardHeader className="bg-primary/10 py-2">
-              <CardTitle className="text-sm font-bold text-center">NORMAL BOOKING</CardTitle>
+            <CardHeader className="bg-[#FF8A3C] py-2 rounded-t-lg">
+              <CardTitle className="text-sm font-bold text-center text-primary-foreground">NORMAL BOOKING</CardTitle>
             </CardHeader>
             <CardContent className="p-4">
               <BookingForm />
             </CardContent>
           </Card>
+          
+          <div className="bg-white p-2 rounded-lg shadow-sm text-center">
+            <p className="text-xs text-[#FF7E27] font-bold">
+              CRIS, GOVERNMENT OF INDIA
+            </p>
+            <p className="text-xs text-[#FF7E27]">Version: 1.0.0</p>
+          </div>
 
           <div className="absolute bottom-4 right-4">
-             <Button variant="ghost" className="flex flex-col items-center h-16 w-16 rounded-full bg-primary text-primary-foreground shadow-lg">
+             <Button variant="ghost" className="flex flex-col items-center h-16 w-16 rounded-full bg-gradient-to-r from-[#FF7E27] to-[#FFA85C] text-primary-foreground shadow-lg">
                 <HelpCircle className="h-8 w-8" />
                 <span className="text-xs font-bold">HELP</span>
              </Button>

@@ -111,13 +111,13 @@ export default function BookingForm() {
                     <FormControl>
                       <RadioGroupItem value="paperless" />
                     </FormControl>
-                    <Label htmlFor="paperless" className="font-normal">Book & Travel (Paperless)</Label>
+                    <Label htmlFor="paperless" className="font-normal text-foreground/80">Book & Travel (Paperless)</Label>
                   </FormItem>
                   <FormItem className="flex items-center space-x-2 space-y-0">
                     <FormControl>
                       <RadioGroupItem value="paper" />
                     </FormControl>
-                    <Label htmlFor="paper" className="font-normal">Book & Print (Paper)</Label>
+                    <Label htmlFor="paper" className="font-normal text-foreground/80">Book & Print (Paper)</Label>
                   </FormItem>
                 </RadioGroup>
               </FormControl>
@@ -148,8 +148,8 @@ export default function BookingForm() {
               />
             </div>
 
-            <Button type="button" variant="ghost" size="icon" onClick={handleSwapStations} className="shrink-0">
-              <ArrowRightLeft className="h-5 w-5" />
+            <Button type="button" variant="ghost" size="icon" onClick={handleSwapStations} className="shrink-0 bg-accent rounded-full">
+              <ArrowRightLeft className="h-5 w-5 text-primary" />
             </Button>
             
             <div className="w-full">
@@ -175,11 +175,11 @@ export default function BookingForm() {
         </div>
 
         <div className="grid grid-cols-2 gap-4 pt-2">
-            <Button type="button" variant="outline" size="lg" className="border-primary text-primary" disabled>NEXT TRAINS</Button>
-            <Button type="submit" size="lg">GET FARE</Button>
+            <Button type="button" variant="outline" size="lg" className="border-primary text-primary bg-gradient-to-r from-[#FF7E27] to-[#FFA85C] text-primary-foreground" disabled>NEXT TRAINS</Button>
+            <Button type="submit" size="lg" className="bg-gradient-to-r from-[#FF7E27] to-[#FFA85C]">GET FARE</Button>
         </div>
         <div className="text-center">
-            <Button type="button" variant="link" className="text-green-600 font-bold" disabled>BOOK SUPERFAST SURCHARGE</Button>
+            <Button type="button" variant="link" className="text-[#007C00] font-bold" disabled>BOOK SUPERFAST SURCHARGE</Button>
         </div>
       </form>
     </Form>

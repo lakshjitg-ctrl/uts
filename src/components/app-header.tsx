@@ -3,7 +3,7 @@ import Image from 'next/image';
 
 export default function AppHeader() {
   return (
-    <header className="bg-primary text-primary-foreground shadow-md">
+    <header className="bg-gradient-to-r from-[#FF7E27] to-[#FFA85C] text-primary-foreground shadow-md">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Image src="/indian-railways-logo.png" alt="Indian Railways Logo" width={32} height={32} />
