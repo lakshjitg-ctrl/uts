@@ -17,7 +17,7 @@ import { SimpleSelect } from '@/components/ui/simple-select';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
-import { Form, FormField, FormItem } from '@/components/ui/form';
+import { Form, FormField, FormItem, FormControl } from '@/components/ui/form';
 
 const formSchema = z.object({
   adults: z.string(),
@@ -70,8 +70,8 @@ export default function BookPage() {
     if (formValues.trainType === 'SUPERFAST') baseFare *= 1.5;
     if (formValues.class === 'FIRST') baseFare *= 2;
 
-    const adultCount = parseInt(formValues.adults, 10);
-    const childCount = parseInt(formValues.children, 10);
+    const adultCount = parseInt(formValues.adults, 10) || 0;
+    const childCount = parseInt(formValues.children, 10) || 0;
     const totalFare = (adultCount * baseFare) + (childCount * baseFare / 2);
     
     setFare(Math.round(totalFare / 5) * 5); // Round to nearest 5
@@ -177,12 +177,14 @@ export default function BookPage() {
                   )} />
                 </div>
                 <FormField control={form.control} name="availConcession" render={({ field }) => (
-                  <FormItem className="flex items-center space-x-2 pt-2">
-                    <Checkbox id="availConcession" checked={field.value} onCheckedChange={field.onChange} />
-                    <Label htmlFor="availConcession" className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
-                      Avail concession
-                    </Label>
-                  </FormItem>
+                   <FormItem className="flex items-center space-x-2 pt-2">
+                     <FormControl>
+                        <Checkbox checked={field.value} onCheckedChange={field.onChange} />
+                     </FormControl>
+                     <Label htmlFor="availConcession" className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70">
+                       Avail concession
+                     </Label>
+                   </FormItem>
                 )} />
 
                 <Separator className="my-4" />
@@ -203,15 +205,15 @@ export default function BookPage() {
 
                 <div className="space-y-1 text-sm">
                     <p>
-                        <span className="font-bold">Adult:</span> {formValues.adults}{' '}
-                        <span className="font-bold">Child:</span> {formValues.children}{' '}
+                        <span className="font-bold">Adult:</span> {form.getValues('adults')}{' '}
+                        <span className="font-bold">Child:</span> {form.getValues('children')}{' '}
                         <span className="font-bold">Escort:</span>
                     </p>
                      <p>
-                        <span className="font-bold">Ticket Type:</span> {formValues.ticketType}{' '}
-                        <span className="font-bold ml-4">Class Type:</span> {formValues.class}
+                        <span className="font-bold">Ticket Type:</span> {form.getValues('ticketType')}{' '}
+                        <span className="font-bold ml-4">Class Type:</span> {form.getValues('class')}
                     </p>
-                    <p><span className="font-bold">Train Type:</span> {formValues.trainType}</p>
+                    <p><span className="font-bold">Train Type:</span> {form.getValues('trainType')}</p>
                 </div>
 
                 <div className="bg-muted p-2 text-center rounded-md">

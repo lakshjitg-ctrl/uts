@@ -28,7 +28,7 @@ export function SimpleSelect({
   return (
     <div className="space-y-1">
       <Label className="text-xs text-primary font-normal">{label}</Label>
-      <Select onValueChange={onValueChange} defaultValue={value}>
+      <Select onValueChange={onValueChange} value={value}>
         <SelectTrigger className="w-full h-auto py-1 px-2 border-0 border-b rounded-none border-primary text-foreground">
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
