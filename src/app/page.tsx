@@ -5,7 +5,7 @@ import {
   CalendarDays,
   History,
   FastForward,
-  MoreVertical,
+  CreditCard,
   QrCode,
   User,
   Wallet,
@@ -64,7 +64,7 @@ const midMenuItems = [
   { label: 'SHOW TICKET', icon: TicketIcon, href: '/history' },
   { label: 'R-WALLET', icon: Wallet, href: '/r-wallet' },
   { label: 'PROFILE', icon: User, href: '/profile' },
-  { label: 'TRANSACTIONS', icon: MoreVertical, href: '/transactions' },
+  { label: 'TRANSACTIONS', icon: CreditCard, href: '/transactions' },
 ];
 
 export default function Home() {
@@ -96,14 +96,12 @@ export default function Home() {
               <Button
                 key={item.label}
                 variant="outline"
-                className="flex flex-col items-center justify-center h-20 bg-card rounded-lg shadow-sm text-xs text-foreground"
+                className="flex flex-col items-center justify-center h-20 bg-card rounded-lg shadow-sm"
                 asChild
               >
                 <Link href={item.href}>
-                  <div className="bg-accent rounded-full p-2">
-                    <item.icon className="w-6 h-6 text-primary" />
-                  </div>
-                  <span className="font-semibold text-center mt-2">{item.label}</span>
+                  <item.icon className="w-8 h-8 text-foreground/80" />
+                  <span className="font-bold text-xs text-primary mt-2">{item.label}</span>
                 </Link>
               </Button>
             ))}
