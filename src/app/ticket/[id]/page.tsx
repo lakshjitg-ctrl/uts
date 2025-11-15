@@ -97,13 +97,6 @@ export default function TicketPage() {
             )}
         </div>
       </main>
-      {ticket && (
-        <div className="fixed bottom-4 left-4">
-            <Button size="icon" className="rounded-full w-12 h-12 bg-gray-800 text-white shadow-lg hover:bg-gray-700" onClick={() => router.back()}>
-                N
-            </Button>
-        </div>
-      )}
     </div>
   );
 }

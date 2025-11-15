@@ -149,11 +149,6 @@ export default function Home() {
                 </Button>
              </Link>
           </div>
-           <div className="absolute bottom-4 left-4">
-            <Button size="icon" className="rounded-full w-12 h-12 bg-gray-800 text-white shadow-lg hover:bg-gray-700">
-                N
-            </Button>
-        </div>
       </div>
     </div>
   );
