@@ -46,7 +46,7 @@ function BookPageContent() {
     },
   });
 
-  const onSubmit = (values: z.infer<typeof formSchema>>) => {
+  const onSubmit = (values: z.infer<typeof formSchema>) => {
     const distance = Math.floor(Math.random() * (500 - 20 + 1)) + 20;
     
     let baseFare = distance * 0.35;
