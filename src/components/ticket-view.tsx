@@ -40,6 +40,7 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
       <CardContent className="p-0 text-black bg-[#00FFFF]">
         <div className="p-4 space-y-4">
             <h2 className="text-center font-bold text-lg">HAPPY JOURNEY</h2>
+            <hr className="border-t border-black" />
             
             <div className="flex justify-between items-start text-sm">
                 <div className="w-1/3">
@@ -77,12 +78,13 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
               </div>
             </div>
             
+            <hr className="border-t border-black" />
             <div className="text-xs mt-2 space-y-1 text-center">
                 <p>SAC:{Math.floor(100000 + Math.random() * 900000)} IR:{Math.random().toString(36).substring(2, 15).toUpperCase()}</p>
                 <p>Commence Journey Within 3Hrs or Dep. of First Train</p>
             </div>
             
-            <hr className="border-t-2 border-dashed border-black my-2" />
+            <hr className="border-t border-black" />
             
             <div className="flex justify-between items-end mt-2 text-xs">
                 <div>
