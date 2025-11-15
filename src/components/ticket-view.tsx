@@ -13,7 +13,7 @@ const StationInfo = ({ direction, stationCode }: { direction: 'S' | 'D', station
             </div>
             <div>
                 <p className="font-bold font-devanagari text-base leading-tight">{station.hindiName}</p>
-                <p className="font-semibold text-base -mt-1">{station.name}</p>
+                <p className="font-bold text-base -mt-1">{station.name}</p>
             </div>
         </div>
     );
@@ -45,14 +45,14 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
             <div className="flex justify-between items-start text-xs">
                 <div className="w-1/3">
                     <p className="font-bold text-xl">₹{ticket.amount.toFixed(2)}/-</p>
-                    <p>UTS No: {ticket.utsNumber.replace('UTS', '')}</p>
+                    <p className="font-bold">UTS No: {ticket.utsNumber.replace('UTS', '')}</p>
                 </div>
                 <div className="w-1/3 text-center font-bold">
-                    <p>{ticket.journeyType}</p>
+                    <p className="font-bold">{ticket.journeyType}</p>
                 </div>
                 <div className="w-1/3 text-right">
-                    <p>{formattedBookingDate}</p>
-                    <p>{Math.floor(100000000 + Math.random() * 900000000)}</p>
+                    <p className="font-bold">{formattedBookingDate}</p>
+                    <p className="font-bold">{Math.floor(100000000 + Math.random() * 900000000)}</p>
                 </div>
             </div>
 
@@ -62,25 +62,25 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
             </div>
             
             <div className="text-xs">
-                <p>Adult: {ticket.adults} <span className="ml-4">Child: {ticket.children}</span></p>
+                <p className="font-bold">Adult: {ticket.adults} <span className="ml-4">Child: {ticket.children}</span></p>
             </div>
 
             <div className="grid grid-cols-2 mt-2 text-sm">
               <div>
-                  <p className="text-xs">CLASS</p>
+                  <p className="text-xs font-bold">CLASS</p>
                   <p className="font-bold font-devanagari text-sm">{ticket.class === 'SECOND' ? 'द्वितीय' : 'प्रथम'}</p>
-                  <p className="font-semibold text-sm -mt-1">{ticket.class}</p>
+                  <p className="font-bold text-sm -mt-1">{ticket.class}</p>
               </div>
                <div className="text-right">
-                  <p className="text-xs">TRAIN TYPE</p>
+                  <p className="text-xs font-bold">TRAIN TYPE</p>
                   <p className="font-bold font-devanagari text-sm">{trainTypeHindiName(ticket.trainType)}</p>
-                  <p className="font-semibold text-sm -mt-1">{ticket.trainType.replace('MAIL/EXPRESS', 'MAIL/EXP')}</p>
+                  <p className="font-bold text-sm -mt-1">{ticket.trainType.replace('MAIL/EXPRESS', 'MAIL/EXP')}</p>
               </div>
             </div>
             
             <hr className="border-t border-black" />
             <div className="text-xs mt-2 space-y-1 text-center">
-                <p>SAC:{Math.floor(100000 + Math.random() * 900000)} IR:{Math.random().toString(36).substring(2, 15).toUpperCase()}</p>
+                <p className="font-bold">SAC:{Math.floor(100000 + Math.random() * 900000)} IR:{Math.random().toString(36).substring(2, 15).toUpperCase()}</p>
                 <p className="font-bold">Commence Journey Within 3Hrs or Dep. of First Train</p>
             </div>
             
@@ -89,9 +89,9 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
             <div className="flex justify-between items-end mt-2 text-xs">
                 <div>
                     <p className="font-bold text-base">R{Math.floor(100000 + Math.random() * 900000)}</p>
-                    <p>Booking Time: {formattedBookingTime}</p>
+                    <p className="font-bold">Booking Time: {formattedBookingTime}</p>
                 </div>
-                <p>Distance: {ticket.distance.toFixed(2)} KM</p>
+                <p className="font-bold">Distance: {ticket.distance.toFixed(2)} KM</p>
             </div>
         </div>
       </CardContent>
