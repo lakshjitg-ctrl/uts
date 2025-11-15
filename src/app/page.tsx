@@ -99,7 +99,7 @@ export default function Home() {
   return (
     <div className="flex flex-col h-screen bg-background">
       <AppHeader />
-      <main className="flex-1 overflow-y-auto pb-28">
+      <main className="flex-1 overflow-y-auto pb-4">
         <div className="bg-white text-foreground py-2 px-1 shadow-sm">
           <div className="grid grid-cols-5 gap-1 text-center">
             {topMenuItems.map((item) => (
@@ -140,16 +140,6 @@ export default function Home() {
           </Card>
         </div>
       </main>
-      <div className="fixed bottom-0 left-0 right-0 z-10">
-          <div className="absolute bottom-[4.5rem] right-4">
-             <Link href="/help">
-                <Button variant="ghost" className="flex flex-col items-center h-16 w-16 rounded-full bg-gradient-to-r from-[#FF7E27] to-[#FFA85C] text-primary-foreground shadow-lg">
-                    <HelpCircle className="h-8 w-8" />
-                    <span className="text-xs font-bold">HELP</span>
-                </Button>
-             </Link>
-          </div>
-      </div>
     </div>
   );
 }
