@@ -41,34 +41,34 @@ export default function HistoryPage() {
               <Card key={ticket.id} className="shadow-lg relative overflow-hidden">
                 <CardContent className="p-0">
                   <div className="bg-primary/90 text-primary-foreground px-4 py-1 flex justify-between items-center">
-                    <span className="font-semibold">{ticket.journeyType} (M-TICKET)</span>
-                    <span className="font-semibold">FARE: ₹ {ticket.amount.toFixed(2)}</span>
+                    <span className="font-semibold text-sm">{ticket.journeyType} (M-TICKET)</span>
+                    <span className="font-semibold text-sm">FARE: ₹ {ticket.amount.toFixed(2)}</span>
                   </div>
                   <div className="p-3 space-y-1">
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
-                      <div className="w-28 h-28 border-4 border-gray-400 rounded-full flex items-center justify-center opacity-30">
-                        <span className="text-2xl font-bold text-gray-500 transform -rotate-12">BOOKED</span>
+                      <div className="w-24 h-24 border-4 border-gray-400 rounded-full flex items-center justify-center opacity-30">
+                        <span className="text-xl font-bold text-gray-500 transform -rotate-12">BOOKED</span>
                       </div>
                     </div>
                     <div className="grid grid-cols-2 gap-4 items-start relative z-10">
                        <div className="flex items-start gap-2">
-                          <div className="w-6 h-6 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0 bg-primary">S</div>
+                          <div className="w-5 h-5 rounded-full flex items-center justify-center text-white font-bold text-base flex-shrink-0 bg-primary">S</div>
                           <div>
-                            <p className="font-bold text-lg leading-tight">{fromStation?.name || ticket.fromStation}</p>
+                            <p className="font-bold text-base leading-tight">{fromStation?.name || ticket.fromStation}</p>
                           </div>
                         </div>
                         <div className="flex items-start gap-2 justify-start">
-                          <div className="w-6 h-6 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0 bg-primary">D</div>
+                          <div className="w-5 h-5 rounded-full flex items-center justify-center text-white font-bold text-base flex-shrink-0 bg-primary">D</div>
                           <div>
-                            <p className="font-bold text-lg leading-tight">{toStation?.name || ticket.toStation}</p>
+                            <p className="font-bold text-base leading-tight">{toStation?.name || ticket.toStation}</p>
                           </div>
                         </div>
                     </div>
-                    <div className="relative z-10 text-sm">
+                    <div className="relative z-10 text-xs">
                       <p>Via: {fromStation?.code}-{toStation?.code}</p>
                       <p>ADULT: {ticket.adults} CHILD: {ticket.children}</p>
                     </div>
-                    <div className="grid grid-cols-2 gap-4 relative z-10 text-sm">
+                    <div className="grid grid-cols-2 gap-4 relative z-10 text-xs">
                       <div>
                         <p>{ticket.class}</p>
                       </div>
@@ -76,7 +76,7 @@ export default function HistoryPage() {
                         <p>{ticket.trainType.replace('/EXPRESS', ' / EXP')}</p>
                       </div>
                     </div>
-                     <div className="grid grid-cols-2 gap-4 relative z-10 text-sm">
+                     <div className="grid grid-cols-2 gap-4 relative z-10 text-xs">
                       <div>
                         <p>BOOKING DATE: {format(new Date(ticket.bookingTime), 'dd/MM/yyyy HH:mm')}</p>
                       </div>
@@ -87,12 +87,12 @@ export default function HistoryPage() {
                   </div>
                   <div className="border-t grid grid-cols-2">
                     <Link href={`/ticket/${ticket.id}`} passHref>
-                      <Button variant="ghost" className="w-full justify-center rounded-none text-primary font-bold">
+                      <Button variant="ghost" className="w-full justify-center rounded-none text-primary font-bold h-9">
                         <ArrowLeft className="mr-2 h-4 w-4 transform rotate-180" /> VIEW TICKET
                       </Button>
                     </Link>
                     <div className="border-l">
-                      <Button variant="ghost" className="w-full justify-center rounded-none text-primary font-bold">
+                      <Button variant="ghost" className="w-full justify-center rounded-none text-primary font-bold h-9">
                         <Search className="mr-2 h-4 w-4" /> NEXT TRAINS
                       </Button>
                     </div>
