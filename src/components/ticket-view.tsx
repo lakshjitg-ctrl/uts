@@ -58,7 +58,7 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
   return (
     <Card className="max-w-md mx-auto shadow-2xl border-none overflow-hidden rounded-lg">
       <CardContent className="p-0 text-black">
-        <div className="bg-[#00FFFF] p-3 py-6 space-y-2">
+        <div className="bg-[#00FFFF] p-3 py-16 space-y-2">
             <h2 className="text-center font-bold">HAPPY JOURNEY</h2>
             <div className="flex justify-between items-start">
                 <div className="w-1/2">
@@ -76,6 +76,10 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
                 <StationInfo direction="S" hindiName={stationHindiName(stationName(ticket.fromStation))} englishName={ticket.fromStation} />
                 <StationInfo direction="D" hindiName={stationHindiName(stationName(ticket.toStation))} englishName={ticket.toStation} />
             </div>
+            
+            <div className="text-sm mt-2">
+                <p>Adult: {ticket.adults} <span className="ml-4">Child: {ticket.children}</span></p>
+            </div>
 
             <div className="grid grid-cols-2 mt-2">
               <div>
@@ -88,10 +92,6 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
                   <p className="font-bold font-devanagari text-sm">{trainTypeHindiName(ticket.trainType)}</p>
                   <p className="font-bold text-sm -mt-1">{ticket.trainType.replace('MAIL/EXPRESS', 'MAIL/EXP')}</p>
               </div>
-            </div>
-            
-             <div className="text-sm mt-2">
-                <p>Adult: {ticket.adults} <span className="ml-4">Child: {ticket.children}</span></p>
             </div>
             
             <div className="text-xs mt-2">
