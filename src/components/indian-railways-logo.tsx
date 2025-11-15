@@ -83,18 +83,14 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <circle cx="100" cy="100" r="20" fill="none" stroke="white" strokeWidth="2" />
       <circle cx="100" cy="100" r="52" fill="none" stroke="white" strokeWidth="2" />
       
-      <rect x="80" y="120" width="8" height="8" fill="#D43535" />
-      <rect x="83" y="123" width="2" height="2" fill="white" />
-      <rect x="112" y="120" width="8" height="8" fill="#D43535" />
-      <rect x="115" y="123" width="2" height="2" fill="white" />
-
-      <rect x="81" y="130" width="38" height="5" fill="white" stroke="#D43535" strokeWidth="1" />
-      <circle cx="92.5" cy="132.5" r="3.5" fill="white" stroke="#D43535" strokeWidth="1" />
-      <circle cx="107.5" cy="132.5" r="3.5" fill="white" stroke="#D43535" strokeWidth="1" />
-      
       <text>
         <textPath href="#upperCurve" startOffset="50%" textAnchor="middle" fill="white" fontSize="16" fontWeight="bold">
           INDIAN RAILWAYS
+        </textPath>
+      </text>
+      <text>
+        <textPath href="#leftCurve" startOffset="50%" textAnchor="middle" fill="white" fontSize="16" fontWeight="bold">
+          भारतीय रेल
         </textPath>
       </text>
     </svg>
