@@ -3,12 +3,23 @@
 import { Bell, MoreVertical, ArrowLeft } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { Button } from './ui/button';
+import { cn } from '@/lib/utils';
 
-export default function AppHeader({ showBackButton = false }: { showBackButton?: boolean }) {
+type AppHeaderProps = {
+  showBackButton?: boolean;
+  variant?: 'default' | 'white';
+};
+
+export default function AppHeader({ showBackButton = false, variant = 'default' }: AppHeaderProps) {
   const router = useRouter();
 
+  const isDefaultVariant = variant === 'default';
+
   return (
-    <header className="bg-gradient-to-r from-[#F15A29] to-[#FBB040] text-primary-foreground shadow-md">
+    <header className={cn(
+      "shadow-md",
+      isDefaultVariant ? "bg-gradient-to-r from-[#F15A29] to-[#FBB040] text-primary-foreground" : "bg-white text-black"
+    )}>
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <div className="flex items-center gap-3">
           {showBackButton ? (
@@ -20,10 +31,10 @@ export default function AppHeader({ showBackButton = false }: { showBackButton?:
           )}
           <div>
             <h1 className="text-xl font-bold tracking-tight leading-none">UTS</h1>
-            <p className="text-xs">IR Unreserved Ticketing</p>
+            <p className={cn("text-xs", isDefaultVariant ? "" : "text-muted-foreground")}>IR Unreserved Ticketing</p>
           </div>
         </div>
-        <div className="flex items-center gap-2 text-primary-foreground">
+        <div className={cn("flex items-center gap-2", isDefaultVariant ? "text-primary-foreground" : "text-black")}>
             <div className="flex flex-col items-center">
                 <span className="text-xs font-bold leading-none">GA</span>
                 <span className="text-sm font-bold font-devanagari leading-none">आ</span>

@@ -16,6 +16,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import QRCode from 'react-qr-code';
+import AppHeader from '@/components/app-header';
 
 export default function TicketPage() {
   const router = useRouter();
@@ -35,7 +36,8 @@ export default function TicketPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      <main className="flex-1 overflow-y-auto pt-4">
+      <AppHeader showBackButton={true} variant="white" />
+      <main className="flex-1 overflow-y-auto">
         <div className="p-4">
             {ticket === undefined && (
               <div className="flex justify-center items-center h-64">
