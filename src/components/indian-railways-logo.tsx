@@ -89,10 +89,11 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <rect x="115" y="123" width="2" height="2" fill="white" />
 
       <rect x="81" y="130" width="38" height="5" fill="white" stroke="#D43535" strokeWidth="1" />
-      <circle cx="92.5" cy="132.5" r="3.5" fill="white" stroke="#D43535" strokeWidth="0.5" />
-      <circle cx="107.5" cy="132.5" r="3.5" fill="white" stroke="#D43535" strokeWidth="0.5" />
-      <rect x="81" y="140" width="38" height="5" fill="white" />
-      <polygon points="81,145 119,145 100,156" fill="white" />
+      <circle cx="92.5" cy="132.5" r="3.5" fill="white" stroke="#D43535" strokeWidth="1" />
+      <circle cx="107.5" cy="132.5" r="3.5" fill="white" stroke="#D43535" strokeWidth="1" />
+
+      <polygon points="81,135 119,135 100,146" fill="white" stroke="#D43535" strokeWidth="1" />
+
       <rect x="85" y="143" width="2" height="2" fill="#D43535" />
       <rect x="89" y="143" width="2" height="2" fill="#D43535" />
       <rect x="93" y="143" width="2" height="2" fill="#D43535" />
@@ -101,38 +102,26 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <rect x="105" y="143" width="2" height="2" fill="#D43535" />
       <rect x="109" y="143" width="2" height="2" fill="#D43535" />
       <rect x="113" y="143" width="2" height="2" fill="#D43535" />
-      <rect x="89" y="147" width="2" height="2" fill="#D43535" />
-      <rect x="93" y="147" width="2" height="2" fill="#D43535" />
-      <rect x="97" y="147" width="2" height="2" fill="#D43535" />
-      <rect x="101" y="147" width="2" height="2" fill="#D43535" />
-      <rect x="105" y="147" width="2" height="2" fill="#D43535" />
-      <rect x="109" y="147" width="2" height="2" fill="#D43535" />
-      <rect x="93" y="151" width="2" height="2" fill="#D43535" />
-      <rect x="97" y="151" width="2" height="2" fill="#D43535" />
-      <rect x="101" y="151" width="2" height="2" fill="#D43535" />
-      <rect x="105" y="151" width="2" height="2" fill="#D43535" />
-      
-      <polygon points="35,135 70,100 70,135" fill="white" />
 
-      <text
-        fill="white"
-        fontSize="23"
-        fontWeight="bold"
-        letterSpacing="2"
-        fontFamily="var(--font-roboto), sans-serif"
-      >
-        <textPath href="#rightCurve" startOffset="50%" textAnchor="middle">
+      <rect x="89" y="146" width="2" height="2" fill="#D43535" />
+      <rect x="93" y="146" width="2" height="2" fill="#D43535" />
+      <rect x="97" y="146" width="2" height="2" fill="#D43535" />
+      <rect x="101" y="146" width="2" height="2" fill="#D43535" />
+      <rect x="105" y="146" width="2" height="2" fill="#D43535" />
+      <rect x="109" y="146" width="2" height="2" fill="#D43535" />
+      
+      <rect x="93" y="149" width="2" height="2" fill="#D43535" />
+      <rect x="97" y="149" width="2" height="2" fill="#D43535" />
+      <rect x="101" y="149" width="2" height="2" fill="#D43535" />
+      <rect x="105" y="149" width="2" height="2" fill="#D43535" />
+
+      <polygon points="40,135 75,100 75,135" fill="white" />
+      
+      <text>
+        <textPath href="#upperCurve" startOffset="50%" textAnchor="middle" fill="white" fontSize="16" fontWeight="bold">
           INDIAN RAILWAYS
         </textPath>
-      </text>
-      
-      <text
-        fill="white"
-        fontSize="26"
-        fontWeight="bold"
-        fontFamily="var(--font-noto-sans-devanagari), sans-serif"
-      >
-        <textPath href="#leftCurve" startOffset="50%" textAnchor="middle">
+        <textPath href="#lowerCurve" startOffset="50%" textAnchor="middle" fill="white" fontSize="16" fontWeight="bold">
           भारतीय रेल
         </textPath>
       </text>
