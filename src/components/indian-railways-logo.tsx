@@ -91,30 +91,7 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <rect x="81" y="130" width="38" height="5" fill="white" stroke="#D43535" strokeWidth="1" />
       <circle cx="92.5" cy="132.5" r="3.5" fill="white" stroke="#D43535" strokeWidth="1" />
       <circle cx="107.5" cy="132.5" r="3.5" fill="white" stroke="#D43535" strokeWidth="1" />
-
-      <polygon points="81,135 119,135 100,146" fill="white" stroke="#D43535" strokeWidth="1" />
-
-      <rect x="85" y="143" width="2" height="2" fill="#D43535" />
-      <rect x="89" y="143" width="2" height="2" fill="#D43535" />
-      <rect x="93" y="143" width="2" height="2" fill="#D43535" />
-      <rect x="97" y="143" width="2" height="2" fill="#D43535" />
-      <rect x="101" y="143" width="2" height="2" fill="#D43535" />
-      <rect x="105" y="143" width="2" height="2" fill="#D43535" />
-      <rect x="109" y="143" width="2" height="2" fill="#D43535" />
-      <rect x="113" y="143" width="2" height="2" fill="#D43535" />
-
-      <rect x="89" y="146" width="2" height="2" fill="#D43535" />
-      <rect x="93" y="146" width="2" height="2" fill="#D43535" />
-      <rect x="97" y="146" width="2" height="2" fill="#D43535" />
-      <rect x="101" y="146" width="2" height="2" fill="#D43535" />
-      <rect x="105" y="146" width="2" height="2" fill="#D43535" />
-      <rect x="109" y="146" width="2" height="2" fill="#D43535" />
       
-      <rect x="93" y="149" width="2" height="2" fill="#D43535" />
-      <rect x="97" y="149" width="2" height="2" fill="#D43535" />
-      <rect x="101" y="149" width="2" height="2" fill="#D43535" />
-      <rect x="105" y="149" width="2" height="2" fill="#D43535" />
-
       <polygon points="40,135 75,100 75,135" fill="white" />
       
       <text>
