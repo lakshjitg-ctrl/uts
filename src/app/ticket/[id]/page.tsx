@@ -17,6 +17,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog';
 import QRCode from 'react-qr-code';
+import Image from 'next/image';
 
 const IRLogoSVG = `
 <svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" fill="#000000" stroke="#000000">
@@ -94,24 +95,30 @@ export default function TicketPage() {
                         <DialogTitle className="text-center">Scan QR Code</DialogTitle>
                       </DialogHeader>
                       <div className="p-4 bg-white rounded-lg flex justify-center">
-                        <QRCode
-                            value={JSON.stringify({
-                                uts: ticket.utsNumber,
-                                from: ticket.fromStation,
-                                to: ticket.toStation,
-                                date: ticket.bookingTime,
-                            })}
-                            size={256}
-                            bgColor="#ffffff"
-                            fgColor="#000000"
-                            level="L"
-                            imageSettings={{
-                                src: irLogoDataUri,
-                                height: 48,
-                                width: 48,
-                                excavate: true,
-                            }}
-                        />
+                        <div style={{ height: "auto", margin: "0 auto", maxWidth: 256, width: "100%", position: 'relative' }}>
+                            <QRCode
+                                value={JSON.stringify({
+                                    uts: ticket.utsNumber,
+                                    from: ticket.fromStation,
+                                    to: ticket.toStation,
+                                    date: ticket.bookingTime,
+                                })}
+                                viewBox={`0 0 256 256`}
+                                style={{ height: "auto", maxWidth: "100%", width: "100%" }}
+                                level="H"
+                            />
+                            <div style={{
+                                position: 'absolute',
+                                top: '50%',
+                                left: '50%',
+                                transform: 'translate(-50%, -50%)',
+                                background: 'white',
+                                padding: '4px',
+                                borderRadius: '4px'
+                            }}>
+                                <Image src={irLogoDataUri} alt="Indian Railways Logo" width={48} height={48} />
+                            </div>
+                        </div>
                       </div>
                     </DialogContent>
                   </Dialog>
