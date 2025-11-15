@@ -2,6 +2,17 @@
 import { cn } from "@/lib/utils";
 
 const IndianRailwaysLogo = ({ className }: { className?: string }) => {
+  const whiteCircleRadius = 48;
+  const center = 100;
+  const numLines = 9;
+  const lines = Array.from({ length: numLines }).map((_, i) => {
+    const y = center - whiteCircleRadius + ((whiteCircleRadius * 2) / (numLines + 1)) * (i + 1);
+    const x_offset = Math.sqrt(whiteCircleRadius*whiteCircleRadius - (y-center)*(y-center));
+    const x1 = center - x_offset;
+    const x2 = center + x_offset;
+    return { y, x1, x2 };
+  });
+
   return (
     <svg
       viewBox="0 0 200 200"
@@ -33,8 +44,21 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       
       <circle cx="100" cy="100" r="95" fill="#D43535" />
       <circle cx="100" cy="100" r="48" fill="white" />
+      
+      {lines.map((line, index) => (
+        <line
+          key={index}
+          x1={line.x1}
+          y1={line.y}
+          x2={line.x2}
+          y2={line.y}
+          stroke="#D43535"
+          strokeWidth="1.5"
+        />
+      ))}
+
       <circle cx="100" cy="100" r="52" fill="none" stroke="white" strokeWidth="2" />
-      <circle cx="100" cy="100" r="20" fill="#D43535" />
+      
 
       <text
         fill="white"
