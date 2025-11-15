@@ -12,8 +12,8 @@ const StationInfo = ({ direction, stationCode }: { direction: 'S' | 'D', station
                 {direction}
             </div>
             <div>
-                <p className="font-bold font-devanagari text-lg leading-tight">{station.hindiName}</p>
-                <p className="font-semibold text-lg -mt-1">{station.name}</p>
+                <p className="font-bold font-devanagari text-base leading-tight">{station.hindiName}</p>
+                <p className="font-semibold text-base -mt-1">{station.name}</p>
             </div>
         </div>
     );
@@ -39,12 +39,12 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
     <Card className="max-w-md mx-auto shadow-2xl border-none overflow-hidden rounded-none">
       <CardContent className="p-0 text-black bg-[#00FFFF]">
         <div className="p-4 space-y-4">
-            <h2 className="text-center font-bold text-lg">HAPPY JOURNEY</h2>
+            <h2 className="text-center font-bold text-base">HAPPY JOURNEY</h2>
             <hr className="border-t border-black" />
             
-            <div className="flex justify-between items-start text-sm">
+            <div className="flex justify-between items-start text-xs">
                 <div className="w-1/3">
-                    <p className="font-bold text-2xl">₹{ticket.amount.toFixed(2)}/-</p>
+                    <p className="font-bold text-xl">₹{ticket.amount.toFixed(2)}/-</p>
                     <p>UTS No: {ticket.utsNumber.replace('UTS', '')}</p>
                 </div>
                 <div className="w-1/3 text-center font-bold">
@@ -61,20 +61,20 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
                 <StationInfo direction="D" stationCode={toStation.code} />
             </div>
             
-            <div className="text-sm">
+            <div className="text-xs">
                 <p>Adult: {ticket.adults} <span className="ml-4">Child: {ticket.children}</span></p>
             </div>
 
             <div className="grid grid-cols-2 mt-2 text-sm">
               <div>
                   <p className="text-xs">CLASS</p>
-                  <p className="font-bold font-devanagari text-base">{ticket.class === 'SECOND' ? 'द्वितीय' : 'प्रथम'}</p>
-                  <p className="font-semibold text-base -mt-1">{ticket.class}</p>
+                  <p className="font-bold font-devanagari text-sm">{ticket.class === 'SECOND' ? 'द्वितीय' : 'प्रथम'}</p>
+                  <p className="font-semibold text-sm -mt-1">{ticket.class}</p>
               </div>
                <div className="text-right">
                   <p className="text-xs">TRAIN TYPE</p>
-                  <p className="font-bold font-devanagari text-base">{trainTypeHindiName(ticket.trainType)}</p>
-                  <p className="font-semibold text-base -mt-1">{ticket.trainType.replace('MAIL/EXPRESS', 'MAIL/EXP')}</p>
+                  <p className="font-bold font-devanagari text-sm">{trainTypeHindiName(ticket.trainType)}</p>
+                  <p className="font-semibold text-sm -mt-1">{ticket.trainType.replace('MAIL/EXPRESS', 'MAIL/EXP')}</p>
               </div>
             </div>
             
@@ -88,7 +88,7 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
             
             <div className="flex justify-between items-end mt-2 text-xs">
                 <div>
-                    <p className="font-bold text-lg">R{Math.floor(100000 + Math.random() * 900000)}</p>
+                    <p className="font-bold text-base">R{Math.floor(100000 + Math.random() * 900000)}</p>
                     <p>Booking Time: {formattedBookingTime}</p>
                 </div>
                 <p>Distance: {ticket.distance.toFixed(2)} KM</p>
