@@ -6,7 +6,6 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { useRouter } from 'next/navigation';
 import { ArrowRightLeft } from 'lucide-react';
-import { v4 as uuidv4 } from 'uuid';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -21,8 +20,6 @@ import { stations } from '@/lib/stations';
 import { useToast } from '@/hooks/use-toast';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
-import { useBookingHistory } from '@/hooks/use-booking-history';
-import type { Ticket, Station } from '@/lib/types';
 
 const formSchema = z.object({
   bookingType: z.enum(['paperless', 'paper']),
@@ -36,7 +33,6 @@ const formSchema = z.object({
 export default function BookingForm() {
   const router = useRouter();
   const { toast } = useToast();
-  const { addTicket } = useBookingHistory();
 
   const stationOptions = useMemo(() => 
     stations.map((s) => ({ value: s.code, label: `${s.name} (${s.code})` })),
@@ -73,30 +69,13 @@ export default function BookingForm() {
         return;
     }
     
-    // Random fare calculation logic
-    const distance = Math.floor(Math.random() * (500 - 20 + 1)) + 20;
-    let baseFare = distance * 0.35;
-    baseFare *= 1.2; // MAIL/EXPRESS
-    
-    const totalFare = Math.round(baseFare / 5) * 5;
-
-    const newTicket: Ticket = {
-      id: uuidv4(),
-      utsNumber: `UTS${Math.random().toString().slice(2, 12)}`,
-      bookingTime: new Date().toISOString(),
-      fromStation: fromStation.name,
-      toStation: toStation.name,
-      adults: 1,
-      children: 0,
-      class: 'SECOND',
-      trainType: 'MAIL/EXPRESS',
-      journeyType: 'JOURNEY',
-      distance: distance,
-      amount: totalFare,
-    };
-
-    addTicket(newTicket);
-    router.push(`/ticket/${newTicket.id}`);
+    const params = new URLSearchParams({
+      from: fromStation.code,
+      to: toStation.code,
+      fromName: fromStation.name,
+      toName: toStation.name,
+    });
+    router.push(`/book?${params.toString()}`);
   }
 
   const handleNextTrains = () => {
