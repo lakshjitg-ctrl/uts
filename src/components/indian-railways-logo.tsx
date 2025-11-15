@@ -41,14 +41,14 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
     >
       <defs>
         <path
-          id="upperCurve"
-          fill="none"
-          d="M 40,115 A 65,65 0 1 1 160,115"
-        />
-        <path
           id="leftCurve"
           fill="none"
           d="M 100, 165 A 65 65 0 0 1 100 35"
+        />
+        <path
+          id="rightCurve"
+          fill="none"
+          d="M 100, 35 A 65 65 0 0 1 100 165"
         />
       </defs>
       
@@ -74,13 +74,13 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <circle cx="100" cy="100" r="52" fill="none" stroke="white" strokeWidth="2" />
       
       <text>
-        <textPath href="#upperCurve" startOffset="50%" textAnchor="middle" fill="white" fontSize="16" fontWeight="bold">
-          INDIAN RAILWAYS
+        <textPath href="#leftCurve" startOffset="50%" textAnchor="middle" fill="white" fontSize="16" fontWeight="bold">
+          भारतीय रेल
         </textPath>
       </text>
       <text>
-        <textPath href="#leftCurve" startOffset="50%" textAnchor="middle" fill="white" fontSize="16" fontWeight="bold">
-          भारतीय रेल
+        <textPath href="#rightCurve" startOffset="50%" textAnchor="middle" fill="white" fontSize="16" fontWeight="bold">
+          INDIAN RAILWAYS
         </textPath>
       </text>
     </svg>
