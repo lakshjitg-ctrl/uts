@@ -63,6 +63,8 @@ const TicketView = React.memo(({ ticket }: { ticket: Ticket }) => {
                 </div>
             </div>
 
+            <hr className="border-t border-black" />
+
             <div className="space-y-3">
                 <StationInfo direction="S" stationCode={fromStation.code} />
                 <StationInfo direction="D" stationCode={toStation.code} />
@@ -86,7 +88,7 @@ const TicketView = React.memo(({ ticket }: { ticket: Ticket }) => {
             </div>
             
             <hr className="border-t border-black" />
-            <div className="text-xs mt-2 space-y-1">
+            <div className="text-xs mt-2 space-y-1 text-left">
                 <p className="font-bold">SAC:{Math.floor(100000 + Math.random() * 900000)} IR:{generateIrNumber()}</p>
                 <p className="font-bold">Commence Journey Within 3Hrs or Dep. of First Train</p>
             </div>
