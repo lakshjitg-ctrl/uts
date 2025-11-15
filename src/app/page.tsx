@@ -93,6 +93,8 @@ const midMenuItems = [
   { label: 'TRANSACTIONS', icon: CreditCard, href: '/transactions' },
 ];
 
+const MemoizedBookingForm = React.memo(BookingForm);
+
 export default function Home() {
   return (
     <div className="flex flex-col h-screen bg-background">
@@ -133,7 +135,7 @@ export default function Home() {
               <CardTitle className="text-sm font-bold text-center text-primary-foreground">NORMAL BOOKING</CardTitle>
             </CardHeader>
             <CardContent className="p-4">
-              <BookingForm />
+              <MemoizedBookingForm />
             </CardContent>
           </Card>
         </div>

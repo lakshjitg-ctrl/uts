@@ -3,6 +3,7 @@ import type { Ticket } from '@/lib/types';
 import { format } from 'date-fns';
 import { Card, CardContent } from './ui/card';
 import { stations } from '@/lib/stations';
+import React from 'react';
 
 const StationInfo = ({ direction, stationCode }: { direction: 'S' | 'D', stationCode: string}) => {
     const station = stations.find(s => s.code === stationCode) || { name: stationCode, hindiName: stationCode, code: stationCode};
@@ -19,7 +20,7 @@ const StationInfo = ({ direction, stationCode }: { direction: 'S' | 'D', station
     );
 };
 
-export default function TicketView({ ticket }: { ticket: Ticket }) {
+const TicketView = React.memo(({ ticket }: { ticket: Ticket }) => {
   const formattedBookingDate = format(new Date(ticket.bookingTime), 'dd/MM/yyyy');
   const formattedBookingTime = format(new Date(ticket.bookingTime), 'dd/MM/yyyy HH:mm:ss');
 
@@ -103,4 +104,8 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
       </CardContent>
     </Card>
   );
-}
+});
+
+TicketView.displayName = 'TicketView';
+
+export default TicketView;
