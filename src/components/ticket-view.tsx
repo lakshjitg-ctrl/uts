@@ -4,12 +4,12 @@ import { Card, CardContent } from './ui/card';
 
 const StationInfo = ({ direction, hindiName, englishName }: { direction: 'S' | 'D', hindiName: string, englishName: string}) => (
     <div className="flex items-start gap-2">
-        <div className={`w-5 h-5 rounded-full flex items-center justify-center text-white font-bold text-xs ${direction === 'S' ? 'bg-green-500' : 'bg-red-500'}`}>
+        <div className={`w-6 h-6 rounded-full flex items-center justify-center text-white font-bold text-sm ${direction === 'S' ? 'bg-green-500' : 'bg-red-500'}`}>
             {direction}
         </div>
         <div>
-            <p className="font-bold font-devanagari text-lg leading-tight">{hindiName}</p>
-            <p className="font-bold -mt-1">{englishName}</p>
+            <p className="font-bold font-devanagari text-xl leading-tight">{hindiName}</p>
+            <p className="font-bold text-lg -mt-1">{englishName}</p>
         </div>
     </div>
 );
@@ -20,7 +20,6 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
   
   const stationName = (name: string) => name.split(' ')[0];
   const stationHindiName = (name: string) => {
-    // This is a mock translation. In a real app, you'd use a library or API.
     switch(name.toUpperCase()) {
         case 'NEW': return 'नई दिल्ली';
         case 'MUMBAI': return 'मुंबई';
@@ -58,53 +57,53 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
   return (
     <Card className="max-w-md mx-auto shadow-2xl border-none overflow-hidden rounded-lg">
       <CardContent className="p-0 text-black">
-        <div className="bg-[#00FFFF] p-3 py-16 space-y-2">
-            <h2 className="text-center font-bold">HAPPY JOURNEY</h2>
+        <div className="bg-[#00FFFF] p-4 py-24 space-y-3">
+            <h2 className="text-center font-bold text-lg">HAPPY JOURNEY</h2>
             <div className="flex justify-between items-start">
                 <div className="w-1/2">
-                    <p className="font-bold text-2xl">₹{ticket.amount.toFixed(2)}/-</p>
-                    <p className="text-xs">UTS No: {ticket.utsNumber.replace('UTS', '')}</p>
+                    <p className="font-bold text-3xl">₹{ticket.amount.toFixed(2)}/-</p>
+                    <p className="text-sm">UTS No: {ticket.utsNumber.replace('UTS', '')}</p>
                 </div>
                 <div className="w-1/2 text-right">
-                    <p className="font-bold">{ticket.journeyType}</p>
-                    <p className="text-xs">{formattedBookingDate}</p>
-                    <p className="text-xs">{Math.floor(100000000 + Math.random() * 900000000)}</p>
+                    <p className="font-bold text-lg">{ticket.journeyType}</p>
+                    <p className="text-sm">{formattedBookingDate}</p>
+                    <p className="text-sm">{Math.floor(100000000 + Math.random() * 900000000)}</p>
                 </div>
             </div>
 
-            <div className="space-y-2 py-2">
+            <div className="space-y-3 py-2">
                 <StationInfo direction="S" hindiName={stationHindiName(stationName(ticket.fromStation))} englishName={ticket.fromStation} />
                 <StationInfo direction="D" hindiName={stationHindiName(stationName(ticket.toStation))} englishName={ticket.toStation} />
             </div>
             
-            <div className="text-sm mt-2">
+            <div className="text-base">
                 <p>Adult: {ticket.adults} <span className="ml-4">Child: {ticket.children}</span></p>
             </div>
 
             <div className="grid grid-cols-2 mt-2">
               <div>
-                  <p className="text-xs">CLASS</p>
-                  <p className="font-bold font-devanagari text-sm">{ticket.class === 'SECOND' ? 'द्वितीय' : 'प्रथम'}</p>
-                  <p className="font-bold text-sm -mt-1">{ticket.class}</p>
+                  <p className="text-sm">CLASS</p>
+                  <p className="font-bold font-devanagari text-base">{ticket.class === 'SECOND' ? 'द्वितीय' : 'प्रथम'}</p>
+                  <p className="font-bold text-base -mt-1">{ticket.class}</p>
               </div>
                <div className="text-right">
-                  <p className="text-xs">TRAIN TYPE</p>
-                  <p className="font-bold font-devanagari text-sm">{trainTypeHindiName(ticket.trainType)}</p>
-                  <p className="font-bold text-sm -mt-1">{ticket.trainType.replace('MAIL/EXPRESS', 'MAIL/EXP')}</p>
+                  <p className="text-sm">TRAIN TYPE</p>
+                  <p className="font-bold font-devanagari text-base">{trainTypeHindiName(ticket.trainType)}</p>
+                  <p className="font-bold text-base -mt-1">{ticket.trainType.replace('MAIL/EXPRESS', 'MAIL/EXP')}</p>
               </div>
             </div>
             
-            <div className="text-xs mt-2">
+            <div className="text-sm mt-2">
                 <p>SAC:{Math.floor(100000 + Math.random() * 900000)} IR:{Math.random().toString(36).substring(2, 15).toUpperCase()}</p>
                 <p>Commence Journey Within 3Hrs or Dep. of First Train</p>
             </div>
-            <hr className="border-t-2 border-dashed border-blue-500 my-2" />
+            <hr className="border-t-2 border-dashed border-blue-500 my-3" />
             <div className="flex justify-between items-end mt-2">
                 <div>
-                    <p className="font-bold text-xl">R{Math.floor(100000 + Math.random() * 900000)}</p>
-                    <p className="text-xs">Booking Time: {formattedBookingTime}</p>
+                    <p className="font-bold text-2xl">R{Math.floor(100000 + Math.random() * 900000)}</p>
+                    <p className="text-sm">Booking Time: {formattedBookingTime}</p>
                 </div>
-                <p className="text-xs">Distance: {ticket.distance.toFixed(2)} KM</p>
+                <p className="text-sm">Distance: {ticket.distance.toFixed(2)} KM</p>
             </div>
         </div>
       </CardContent>
