@@ -14,15 +14,9 @@ export default function HistoryPage() {
 
   return (
     <div className="flex flex-col h-screen bg-background">
-      <AppHeader />
+      <AppHeader showBackButton={true} />
       <main className="flex-1 overflow-y-auto p-4">
         <div className="flex items-center justify-between mb-4">
-          <Link href="/" passHref>
-            <Button variant="ghost">
-              <ArrowLeft className="mr-2 h-4 w-4" />
-              Back
-            </Button>
-          </Link>
           <h1 className="text-xl font-bold">Show Ticket</h1>
           <Button variant="destructive" size="sm" onClick={clearHistory} disabled={!isLoaded || tickets.length === 0}>
             Clear

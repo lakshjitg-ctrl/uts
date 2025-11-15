@@ -13,7 +13,6 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useBookingHistory } from '@/hooks/use-booking-history';
 import { SimpleSelect } from '@/components/ui/simple-select';
 import type { Ticket as TicketType } from '@/lib/types';
-import { ArrowLeft } from 'lucide-react';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 
@@ -92,15 +91,8 @@ function BookPageContent() {
 
   return (
     <div className="flex flex-col h-screen bg-background">
-      <AppHeader />
+      <AppHeader showBackButton={true} />
       <main className="flex-1 overflow-y-auto p-4 space-y-4">
-        <div className="flex items-center mb-4">
-          <Button variant="ghost" onClick={() => router.back()}>
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back
-          </Button>
-        </div>
-
         <Card>
           <CardHeader className="py-2 bg-muted">
             <CardTitle className="text-sm font-semibold">Journey Details</CardTitle>
