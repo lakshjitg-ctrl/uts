@@ -9,12 +9,21 @@ import TicketView from '@/components/ticket-view';
 import { Button } from '@/components/ui/button';
 import AppHeader from '@/components/app-header';
 import Link from 'next/link';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import QRCode from 'react-qr-code';
 
 export default function TicketPage() {
   const router = useRouter();
   const params = useParams();
   const { getTicketById, isLoaded } = useBookingHistory();
   const [ticket, setTicket] = useState<Ticket | null | undefined>(undefined);
+  const [isQrModalOpen, setIsQrModalOpen] = useState(false);
 
   const id = Array.isArray(params.id) ? params.id[0] : params.id;
 
@@ -63,7 +72,19 @@ export default function TicketPage() {
                   </p>
                 </div>
                 <div className="max-w-md mx-auto mt-4 space-y-2 pb-24">
-                  <Button size="lg" className="w-full bg-gradient-to-r from-[#FF7E27] to-[#FFA85C]" onClick={() => router.push('/')}>OPEN QR CODE</Button>
+                  <Dialog open={isQrModalOpen} onOpenChange={setIsQrModalOpen}>
+                    <DialogTrigger asChild>
+                      <Button size="lg" className="w-full bg-gradient-to-r from-[#FF7E27] to-[#FFA85C]">OPEN QR CODE</Button>
+                    </DialogTrigger>
+                    <DialogContent className="sm:max-w-[425px] bg-white">
+                      <DialogHeader>
+                        <DialogTitle className="text-center">Scan QR Code</DialogTitle>
+                      </DialogHeader>
+                      <div className="p-4 bg-white rounded-lg flex justify-center">
+                        <QRCode value={ticket.utsNumber} />
+                      </div>
+                    </DialogContent>
+                  </Dialog>
                   <Button size="lg" className="w-full bg-gradient-to-r from-[#FF7E27] to-[#FFA85C]" onClick={() => router.push('/')}>NEXT TRAINS TO {ticket.toStation.toUpperCase()}</Button>
                   <Button size="lg" className="w-full bg-gradient-to-r from-[#FF7E27] to-[#FFA85C]" onClick={() => router.push('/')}>OK</Button>
                 </div>
