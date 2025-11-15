@@ -1,6 +1,6 @@
 'use client';
 
-import { Bell, MoreVertical, ArrowLeft } from 'lucide-react';
+import { Bell, MoreVertical, ArrowLeft, HelpCircle } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { Button } from './ui/button';
 import { cn } from '@/lib/utils';
@@ -30,14 +30,10 @@ export default function AppHeader({ showBackButton = false, variant = 'default',
     )}>
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          {showBackButton ? (
+          {showBackButton && (
             <Button variant="ghost" size="icon" className="-ml-2" onClick={() => router.back()}>
               <ArrowLeft className="h-6 w-6" />
             </Button>
-          ) : (
-            <div className="w-12 h-12 flex items-center justify-center">
-                <IndianRailwaysLogo className="w-11 h-11" />
-            </div>
           )}
           <div>
             <h1 className="text-xl font-bold tracking-tight leading-none">UTS</h1>
