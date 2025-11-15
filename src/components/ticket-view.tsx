@@ -46,6 +46,21 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
     }
   }
 
+  const trainTypeHindiName = (trainType: 'ORDINARY' | 'MAIL/EXPRESS' | 'SUPERFAST') => {
+    switch(trainType) {
+        case 'ORDINARY': return 'साधारण';
+        case 'MAIL/EXPRESS': return 'मेल/एक्सप्रेस';
+        case 'SUPERFAST': return 'सुपरफास्ट';
+    }
+  };
+
+  const trainTypeEnglishDisplay = (trainType: 'ORDINARY' | 'MAIL/EXPRESS' | 'SUPERFAST') => {
+    switch(trainType) {
+        case 'MAIL/EXPRESS': return 'MAIL/EXP';
+        default: return trainType;
+    }
+  }
+
 
   return (
     <Card className="max-w-md mx-auto shadow-2xl border-none overflow-hidden rounded-lg">
@@ -86,8 +101,8 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
                 </div>
                  <div className="text-right">
                     <p className="text-xs">TRAIN TYPE</p>
-                    <p className="font-bold font-devanagari text-sm">{ticket.trainType === 'MAIL/EXPRESS' ? 'मेल / एक्सप्रेस' : 'ORDINARY'}</p>
-                    <p className="font-bold text-sm -mt-1">{ticket.trainType === 'MAIL/EXPRESS' ? 'MAIL/EXP' : 'ORDINARY'}</p>
+                    <p className="font-bold font-devanagari text-sm">{trainTypeHindiName(ticket.trainType)}</p>
+                    <p className="font-bold text-sm -mt-1">{trainTypeEnglishDisplay(ticket.trainType)}</p>
                 </div>
             </div>
             
