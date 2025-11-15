@@ -57,9 +57,19 @@ function BookPageContent() {
     const childCount = parseInt(values.child, 10);
     const totalFare = Math.round((baseFare * (adultCount + childCount * 0.5)) / 5) * 5;
 
+    const generateUtsNumber = () => {
+      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      let randomChars = '';
+      for (let i = 0; i < 4; i++) {
+        randomChars += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      const randomNumbers = Math.floor(10000 + Math.random() * 90000).toString();
+      return `X${randomChars}${randomNumbers}`;
+    };
+
     const newTicket: TicketType = {
       id: uuidv4(),
-      utsNumber: `UTS${Math.random().toString().slice(2, 12)}`,
+      utsNumber: generateUtsNumber(),
       bookingTime: new Date().toISOString(),
       fromStation: from,
       toStation: to,

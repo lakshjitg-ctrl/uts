@@ -45,7 +45,7 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
             <div className="flex justify-between items-start text-xs">
                 <div className="w-1/3">
                     <p className="font-bold text-xl">₹{ticket.amount.toFixed(2)}/-</p>
-                    <p className="font-bold">UTS No: {ticket.utsNumber.replace('UTS', '')}</p>
+                    <p className="font-bold">UTS No: {ticket.utsNumber}</p>
                 </div>
                 <div className="w-1/3 text-center font-bold">
                     <p className="font-bold">{ticket.journeyType}</p>
