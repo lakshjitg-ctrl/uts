@@ -79,7 +79,7 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
             </div>
             
             <hr className="border-t border-black" />
-            <div className="text-xs mt-2 space-y-1 text-center">
+            <div className="text-xs mt-2 space-y-1">
                 <p className="font-bold">SAC:{Math.floor(100000 + Math.random() * 900000)} IR:{Math.random().toString(36).substring(2, 15).toUpperCase()}</p>
                 <p className="font-bold">Commence Journey Within 3Hrs or Dep. of First Train</p>
             </div>
