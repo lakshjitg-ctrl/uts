@@ -31,8 +31,9 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
         />
       </defs>
       
-      <circle cx="100" cy="100" r="98" fill="#D43535" />
+      <circle cx="100" cy="100" r="95" fill="#D43535" />
       <circle cx="100" cy="100" r="48" fill="white" />
+      <circle cx="100" cy="100" r="50" fill="none" stroke="white" strokeWidth="2" />
       
       <line x1="68.0" y1="61.6" x2="132.0" y2="61.6" stroke="#D43535" strokeWidth="1.5" />
       <line x1="59.9" y1="71.2" x2="140.1" y2="71.2" stroke="#D43535" strokeWidth="1.5" />
