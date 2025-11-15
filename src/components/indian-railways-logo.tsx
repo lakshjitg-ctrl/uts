@@ -43,12 +43,12 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
         <path
           id="leftCurve"
           fill="none"
-          d="M 100, 165 A 65 65 0 0 1 100 35"
+          d="M 100, 170 A 70 70 0 0 1 100 30"
         />
         <path
           id="rightCurve"
           fill="none"
-          d="M 100, 35 A 65 65 0 0 1 100 165"
+          d="M 100, 30 A 70 70 0 0 1 100 170"
         />
       </defs>
       
