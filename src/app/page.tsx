@@ -90,7 +90,7 @@ const midMenuItems = [
   { label: 'SHOW TICKET', icon: TicketIcon, href: '/history' },
   { label: 'R-WALLET', icon: Wallet, href: '/r-wallet' },
   { label: 'PROFILE', icon: User, href: '/profile' },
-  { label: 'TRANSACTIONS', icon: CreditCard, href: '/transactions' },
+  { label: 'HELP', icon: HelpCircle, href: '/help' },
 ];
 
 const MemoizedBookingForm = React.memo(BookingForm);

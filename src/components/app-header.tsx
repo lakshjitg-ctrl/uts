@@ -47,7 +47,6 @@ export default function AppHeader({ showBackButton = false, variant = 'default',
           )}
           <div>
             <h1 className="text-xl font-bold tracking-tight leading-none">UTS</h1>
-            <p className={cn("text-xs", isDefaultVariant ? "" : "text-muted-foreground")}>IR Unreserved Ticketing</p>
           </div>
         </div>
         <div className={cn("flex items-center gap-2", isDefaultVariant ? "text-primary-foreground" : "text-black")}>
