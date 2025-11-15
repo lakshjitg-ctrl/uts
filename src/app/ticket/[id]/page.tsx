@@ -2,12 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import { ArrowLeft, Loader2 } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { useBookingHistory } from '@/hooks/use-booking-history';
 import type { Ticket } from '@/lib/types';
 import TicketView from '@/components/ticket-view';
 import { Button } from '@/components/ui/button';
-import AppHeader from '@/components/app-header';
 import Link from 'next/link';
 import {
   Dialog,
@@ -50,15 +49,7 @@ export default function TicketPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      <AppHeader />
-      <main className="flex-1 overflow-y-auto">
-        <div className="flex items-center px-4 pt-4">
-          <Button variant="ghost" onClick={() => router.back()}>
-            <ArrowLeft className="mr-2 h-4 w-4" />
-            Back
-          </Button>
-        </div>
-
+      <main className="flex-1 overflow-y-auto pt-4">
         <div className="p-4">
             {ticket === undefined && (
               <div className="flex justify-center items-center h-64">
@@ -123,7 +114,7 @@ export default function TicketPage() {
                     </DialogContent>
                   </Dialog>
                   <Button size="lg" className="w-full bg-gradient-to-r from-[#FF7E27] to-[#FFA85C]" onClick={() => router.push('/')}>NEXT TRAINS TO {ticket.toStation.toUpperCase()}</Button>
-                  <Button size="lg" className="w-full bg-gradient-to-r from-[#FF7E27] to-[#FFA85C]" onClick={() => router.push('/')}>OK</Button>
+                  <Button size="lg" className="w-full bg-gradient-to-r from-[#FF7E27] to-[#FFA85C]" onClick={() => router.push('/history')}>OK</Button>
                 </div>
               </>
             )}
@@ -131,7 +122,7 @@ export default function TicketPage() {
       </main>
       {ticket && (
         <div className="fixed bottom-4 left-4">
-            <Button size="icon" className="rounded-full w-12 h-12 bg-gray-800 text-white shadow-lg hover:bg-gray-700">
+            <Button size="icon" className="rounded-full w-12 h-12 bg-gray-800 text-white shadow-lg hover:bg-gray-700" onClick={() => router.back()}>
                 N
             </Button>
         </div>
