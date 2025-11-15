@@ -1,3 +1,4 @@
+
 import { cn } from "@/lib/utils";
 
 const IndianRailwaysLogo = ({ className }: { className?: string }) => {
@@ -11,12 +12,12 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
         <path
           id="upperCurve"
           fill="none"
-          d="M 40,115 A 60,60 0 1 1 160,115"
+          d="M 40,115 A 65,65 0 1 1 160,115"
         />
         <path
           id="lowerCurve"
           fill="none"
-          d="M 160,85 A 60,60 0 0 1 40,85"
+          d="M 160,85 A 65,65 0 0 1 40,85"
         />
         <path
           id="rightCurve"
