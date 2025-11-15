@@ -105,10 +105,10 @@ export default function Home() {
                   variant="ghost"
                   className={`flex flex-col items-center justify-start h-auto py-2 w-full rounded-none hover:bg-transparent ${item.selected ? 'border-b-2 border-primary' : ''}`}
                 >
-                  <div className="bg-primary rounded-full p-1.5 mb-1 flex items-center justify-center w-10 h-10">
-                    <item.icon className={`w-6 h-6 ${item.selected ? 'text-primary-foreground' : 'text-primary-foreground'}`} />
+                  <div className="bg-primary rounded-full p-1 mb-1 flex items-center justify-center w-8 h-8">
+                    <item.icon className={`w-5 h-5 ${item.selected ? 'text-primary-foreground' : 'text-primary-foreground'}`} />
                   </div>
-                  <span className={`text-[10px] font-semibold text-center leading-tight ${item.selected ? 'text-primary' : 'text-foreground'}`}>{item.label}</span>
+                  <span className={`text-[9px] font-semibold text-center leading-tight ${item.selected ? 'text-primary' : 'text-foreground'}`}>{item.label}</span>
                 </Button>
               </Link>
             ))}
