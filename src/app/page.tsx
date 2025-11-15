@@ -16,56 +16,61 @@ import { Button } from '@/components/ui/button';
 
 const JourneyTicketIcon = React.memo((props: React.SVGProps<SVGSVGElement>) => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-        <path d="M6 5H18C19.1046 5 20 5.89543 20 7V9C20 10.1046 19.1046 11 18 11H6C4.89543 11 4 10.1046 4 9V7C4 5.89543 4.89543 5 6 5Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M6 13H18C19.1046 13 20 13.8954 20 15V17C20 18.1046 19.1046 19 18 19H6C4.89543 19 4 18.1046 4 17V15C4 13.8954 4.89543 13 6 13Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M9 8L15 8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M9 16L15 16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M4 14.5C4 13.6716 4.67157 13 5.5 13H18.5C19.3284 13 20 13.6716 20 14.5V18.5C20 19.3284 19.3284 20 18.5 20H5.5C4.67157 20 4 19.3284 4 18.5V14.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+      <path d="M4 5.5C4 4.67157 4.67157 4 5.5 4H18.5C19.3284 4 20 4.67157 20 5.5V9.5C20 10.3284 19.3284 11 18.5 11H5.5C4.67157 11 4 10.3284 4 9.5V5.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+      <path d="M14 7.5L16 7.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      <path d="M8 7.5L11 7.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      <path d="M14 16.5L16 16.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      <path d="M8 16.5L11 16.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
     </svg>
 ));
 JourneyTicketIcon.displayName = 'JourneyTicketIcon';
 
 const QrCodeIcon = React.memo((props: React.SVGProps<SVGSVGElement>) => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-        <path d="M4 4H8V8H4V4Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/>
-        <path d="M4 16H8V20H4V16Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/>
-        <path d="M16 4H20V8H16V4Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/>
-        <path d="M16 16H20V20H16V16Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/>
-        <path d="M11 11H13V13H11V11Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"/>
-        <path d="M4 11H6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M11 4H13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M18 11H20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M11 18H13" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M5 5H9V9H5V5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+      <path d="M5 15H9V19H5V15Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+      <path d="M15 5H19V9H15V5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+      <path d="M15 15H19V19H15V15Z" stroke="currentColor" strokeWidth="1TICKET_INSPIRED_FROM_IMAGE.5" strokeLinejoin="round"/>
+      <path d="M12 5V9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      <path d="M5 12H9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      <path d="M15 12H19" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      <path d="M12 15V19" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      <path d="M12 12H12.01" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
     </svg>
 ));
 QrCodeIcon.displayName = 'QrCodeIcon';
 
 const QuickBookingIcon = React.memo((props: React.SVGProps<SVGSVGElement>) => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-        <path d="M13 5L20 12L13 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M5 5L12 12L5 19" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M13 5L20 12L13 19" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M5 5L12 12L5 19" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
     </svg>
 ));
 QuickBookingIcon.displayName = 'QuickBookingIcon';
 
 const PlatformTicketIcon = React.memo((props: React.SVGProps<SVGSVGElement>) => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-        <rect x="5" y="4" width="14" height="16" rx="2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M9 8H15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M9 12H15" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M9 16H12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M5.5 4C4.67157 4 4 4.67157 4 5.5V18.5C4 19.3284 4.67157 20 5.5 20H18.5C19.3284 20 20 19.3284 20 18.5V5.5C20 4.67157 19.3284 4 18.5 4H5.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+      <path d="M8 8L16 8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      <path d="M8 12L13 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      <path d="M8 16L16 16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
     </svg>
 ));
 PlatformTicketIcon.displayName = 'PlatformTicketIcon';
 
 const SeasonTicketIcon = React.memo((props: React.SVGProps<SVGSVGElement>) => (
     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" {...props}>
-        <rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M16 3V7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M8 3V7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M4 11H20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M8 15H8.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M12 15H12.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-        <path d="M16 15H16.01" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M5.5 5C4.67157 5 4 5.67157 4 6.5V19.5C4 20.3284 4.67157 21 5.5 21H18.5C19.3284 21 20 20.3284 20 19.5V6.5C20 5.67157 19.3284 5 18.5 5H5.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
+      <path d="M4 10L20 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
+      <path d="M16 3V7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M8 3V7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M8 14H8.01" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M12 14H12.01" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M16 14H16.01" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M8 17H8.01" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M12 17H12.01" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+      <path d="M16 17H16.01" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
     </svg>
 ));
 SeasonTicketIcon.displayName = 'SeasonTicketIcon';
@@ -116,7 +121,7 @@ export default function Home() {
               <Button
                 key={item.label}
                 variant="outline"
-                className="flex flex-col items-center justify-center h-20 bg-card rounded-lg shadow-sm"
+                className="flex flex-col items-center justify-center h-20 bg-card rounded-lg shadow-md"
                 asChild
               >
                 <Link href={item.href}>
