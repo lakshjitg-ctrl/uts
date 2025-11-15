@@ -31,7 +31,7 @@ const QrCodeIcon = React.memo((props: React.SVGProps<SVGSVGElement>) => (
       <path d="M5 5H9V9H5V5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
       <path d="M5 15H9V19H5V15Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
       <path d="M15 5H19V9H15V5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
-      <path d="M15 15H19V19H15V15Z" stroke="currentColor" strokeWidth="1TICKET_INSPIRED_FROM_IMAGE.5" strokeLinejoin="round"/>
+      <path d="M15 15H19V19H15V15Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/>
       <path d="M12 5V9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
       <path d="M5 12H9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
       <path d="M15 12H19" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/>
@@ -121,11 +121,11 @@ export default function Home() {
               <Button
                 key={item.label}
                 variant="outline"
-                className="flex flex-col items-center justify-center h-20 bg-card rounded-lg shadow-md"
+                className="flex flex-col items-center justify-center h-16 bg-card rounded-lg shadow-md"
                 asChild
               >
                 <Link href={item.href}>
-                  <item.icon className="w-8 h-8 text-foreground/80" />
+                  <item.icon className="w-7 h-7 text-foreground/80" />
                   <span className="font-bold text-xs text-primary mt-2">{item.label}</span>
                 </Link>
               </Button>
