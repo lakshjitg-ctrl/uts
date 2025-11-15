@@ -41,6 +41,11 @@ const TicketView = React.memo(({ ticket }: { ticket: Ticket }) => {
     const randomLetter = String.fromCharCode(65 + Math.floor(Math.random() * 26));
     return `${randomNumbers}AAAGM0289C1Z${randomLetter}`;
   }
+
+  const generateSacNumber = () => {
+    const randomDigits = Math.floor(Math.random() * 100).toString().padStart(2, '0');
+    return `9964${randomDigits}`;
+  };
   
   return (
     <Card className="max-w-md mx-auto shadow-2xl border-none overflow-hidden rounded-none">
@@ -89,7 +94,7 @@ const TicketView = React.memo(({ ticket }: { ticket: Ticket }) => {
             
             <hr className="border-t border-black" />
             <div className="text-xs mt-2 space-y-1 text-left">
-                <p className="font-bold">SAC:{Math.floor(100000 + Math.random() * 900000)} IR:{generateIrNumber()}</p>
+                <p className="font-bold">SAC:{generateSacNumber()} IR:{generateIrNumber()}</p>
                 <p className="font-bold">Commence Journey Within 3Hrs or Dep. of First Train</p>
             </div>
             
