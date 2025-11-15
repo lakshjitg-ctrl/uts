@@ -44,7 +44,7 @@ export default function HistoryPage() {
                     <span className="font-semibold">{ticket.journeyType} (M-TICKET)</span>
                     <span className="font-semibold">FARE: ₹ {ticket.amount.toFixed(2)}</span>
                   </div>
-                  <div className="p-4 space-y-3">
+                  <div className="p-4 space-y-2">
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
                       <div className="w-28 h-28 border-4 border-gray-400 rounded-full flex items-center justify-center opacity-30">
                         <span className="text-2xl font-bold text-gray-500 transform -rotate-12">BOOKED</span>
