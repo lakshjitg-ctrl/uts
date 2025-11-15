@@ -35,9 +35,15 @@ export default function AppHeader({ showBackButton = false, variant = 'default',
               <ArrowLeft className="h-6 w-6" />
             </Button>
           ) : (
-             <div className="w-12 h-12 flex items-center justify-center">
-                <IndianRailwaysLogo className="w-11 h-11" />
-             </div>
+            <>
+              <div className="text-right">
+                <h1 className="text-xl font-bold tracking-tight leading-none font-devanagari">यू टी एस</h1>
+                <p className={cn("text-xs font-bold", isDefaultVariant ? "" : "text-muted-foreground")}>UTS</p>
+              </div>
+              <div className="w-12 h-12 flex items-center justify-center">
+                  <IndianRailwaysLogo className="w-11 h-11" />
+              </div>
+            </>
           )}
           <div>
             <h1 className="text-xl font-bold tracking-tight leading-none">UTS</h1>
