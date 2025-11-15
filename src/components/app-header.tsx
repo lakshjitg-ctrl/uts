@@ -34,7 +34,9 @@ export default function AppHeader({ showBackButton = false, variant = 'default',
               <ArrowLeft className="h-6 w-6" />
             </Button>
           ) : (
-             <div className="w-10"></div>
+             <div className="w-10 h-10 flex items-center justify-center">
+                <div className="w-8 h-8 rounded-full bg-red-600" />
+             </div>
           )}
           <div>
             <h1 className="text-xl font-bold tracking-tight leading-none">UTS</h1>
