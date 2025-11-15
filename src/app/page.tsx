@@ -1,3 +1,4 @@
+'use client';
 import React from 'react';
 import Link from 'next/link';
 import {
@@ -105,8 +106,8 @@ export default function Home() {
                   variant="ghost"
                   className={`flex flex-col items-center justify-start h-auto py-2 w-full rounded-none hover:bg-transparent ${item.selected ? 'border-b-2 border-primary' : ''}`}
                 >
-                  <div className="bg-primary rounded-full p-1 mb-1 flex items-center justify-center w-8 h-8">
-                    <item.icon className={`w-5 h-5 ${item.selected ? 'text-primary-foreground' : 'text-primary-foreground'}`} />
+                  <div className="bg-transparent rounded-full p-1 mb-1 flex items-center justify-center w-8 h-8">
+                    <item.icon className={`w-8 h-8 ${item.selected ? 'text-primary' : 'text-primary'}`} />
                   </div>
                   <span className={`text-[9px] font-semibold text-center leading-tight ${item.selected ? 'text-primary' : 'text-foreground'}`}>{item.label}</span>
                 </Button>
@@ -143,13 +144,6 @@ export default function Home() {
         </div>
       </main>
       <div className="fixed bottom-0 left-0 right-0 z-10">
-          <div className="bg-white p-2 shadow-inner text-center">
-            <p className="text-xs">
-                <span className="text-muted-foreground">G.16.76 (15.1.57) | </span>
-                <span className="text-primary font-bold">Centre for Railway Information Systems (CRIS)</span>
-            </p>
-          </div>
-
           <div className="absolute bottom-[4.5rem] right-4">
              <Link href="/help">
                 <Button variant="ghost" className="flex flex-col items-center h-16 w-16 rounded-full bg-gradient-to-r from-[#FF7E27] to-[#FFA85C] text-primary-foreground shadow-lg">
