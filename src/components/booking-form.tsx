@@ -167,8 +167,8 @@ export default function BookingForm() {
         </div>
         
         <div className="grid grid-cols-2 gap-4">
-            <Button type="button" variant="outline" size="lg" onClick={handleNextTrains} className="bg-gradient-to-r from-[#F15A29] to-[#FBB040] text-primary-foreground">NEXT TRAINS</Button>
-            <Button type="submit" size="lg" className="bg-gradient-to-r from-[#F15A29] to-[#FBB040]">GET FARE</Button>
+            <Button type="button" variant="outline" size="lg" onClick={handleNextTrains} className="bg-gradient-to-r from-[#F15A29] to-[#FBB040] text-primary-foreground col-span-1">NEXT TRAINS</Button>
+            <Button type="submit" size="lg" className="bg-gradient-to-r from-[#F15A29] to-[#FBB040] col-span-1">GET FARE</Button>
         </div>
 
         <div className="text-center !mt-0">

@@ -90,7 +90,7 @@ const midMenuItems = [
   { label: 'SHOW TICKET', icon: TicketIcon, href: '/history' },
   { label: 'R-WALLET', icon: Wallet, href: '/r-wallet' },
   { label: 'PROFILE', icon: User, href: '/profile' },
-  { label: 'HELP', icon: HelpCircle, href: '/help' },
+  { label: 'TRANSACTIONS', icon: CreditCard, href: '/transactions' },
 ];
 
 const MemoizedBookingForm = React.memo(BookingForm);
@@ -103,28 +103,29 @@ export default function Home() {
         <div className="bg-white text-foreground py-2 px-1 shadow-sm">
           <div className="grid grid-cols-5 gap-1 text-center">
             {topMenuItems.map((item) => (
-              <Link href={item.href} key={item.label} className="flex flex-col items-center justify-start space-y-1">
+              <Link href={item.href} key={item.label} className="flex flex-col items-center justify-start space-y-1 relative">
                 <div className="bg-primary rounded-full p-2 mb-1 flex items-center justify-center w-10 h-10">
                   <item.icon className="w-6 h-6 text-primary-foreground" />
                 </div>
                 <span className={`text-xs font-medium text-center leading-tight h-8 ${item.selected ? 'text-primary' : 'text-muted-foreground'}`}>{item.label}</span>
+                {item.selected && <div className="absolute bottom-0 w-full h-0.5 bg-primary"></div>}
               </Link>
             ))}
           </div>
         </div>
 
-        <div className="px-4 pt-2 pb-4 space-y-4">
+        <div className="p-4 space-y-4">
           <div className="grid grid-cols-3 gap-2 text-center">
             {midMenuItems.map((item) => (
               <Button
                 key={item.label}
                 variant="outline"
-                className="flex flex-col items-center justify-center h-14 bg-card rounded-lg shadow-lg"
+                className="flex flex-col items-center justify-center h-16 bg-card rounded-lg shadow-md"
                 asChild
               >
                 <Link href={item.href}>
-                  <item.icon className="w-6 h-6 text-foreground/80" />
-                  <span className="font-bold text-[10px] text-primary mt-1">{item.label}</span>
+                  <item.icon className="w-6 h-6 text-foreground/80 mb-1" />
+                  <span className="font-bold text-[10px] text-primary">{item.label}</span>
                 </Link>
               </Button>
             ))}
@@ -139,7 +140,24 @@ export default function Home() {
             </CardContent>
           </Card>
         </div>
+        
+        <div className="px-4">
+          <img src="https://via.placeholder.com/400x100.png?text=Advertisement" alt="advertisement" className="w-full" />
+        </div>
       </main>
+      
+      <Link href="/help" passHref>
+        <div className="fixed bottom-16 right-4 z-50 flex items-center space-x-2 cursor-pointer">
+            <span className="font-semibold text-sm">HELP</span>
+            <div className="bg-primary rounded-full p-2 text-primary-foreground">
+                <HelpCircle className="w-6 h-6" />
+            </div>
+        </div>
+      </Link>
+
+      <footer className="bg-white p-2 text-center text-xs text-muted-foreground border-t">
+        <p>G.16.76 (15.1.57) | Centre for Railway Information Systems (CRIS)</p>
+      </footer>
     </div>
   );
 }
