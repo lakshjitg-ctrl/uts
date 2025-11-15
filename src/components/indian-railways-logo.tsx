@@ -47,7 +47,7 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       
       <text
         fill="white"
-        fontSize="29"
+        fontSize="26"
         fontWeight="bold"
         fontFamily="var(--font-noto-sans-devanagari), sans-serif"
       >
