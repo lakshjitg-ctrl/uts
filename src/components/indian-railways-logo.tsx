@@ -83,8 +83,8 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
           INDIAN RAILWAYS
         </textPath>
       </text>
-      <rect x="77.5" y="122" width="7" height="7" fill="#D43535" />
-      <rect x="115.5" y="122" width="7" height="7" fill="#D43535" />
+      <rect x="78.5" y="122" width="7" height="7" fill="#D43535" />
+      <rect x="114.5" y="122" width="7" height="7" fill="#D43535" />
     </svg>
   );
 };
