@@ -38,7 +38,7 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
   return (
     <Card className="max-w-md mx-auto shadow-2xl border-none overflow-hidden rounded-none">
       <CardContent className="p-0 text-black bg-[#00FFFF]">
-        <div className="p-4 space-y-4">
+        <div className="p-4 space-y-3">
             <h2 className="text-center font-bold text-base">HAPPY JOURNEY</h2>
             <hr className="border-t border-black" />
             
