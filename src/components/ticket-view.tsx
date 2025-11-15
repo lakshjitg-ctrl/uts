@@ -46,6 +46,15 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
     }
   }
 
+  const trainTypeHindiName = (name: string) => {
+      switch(name) {
+          case 'ORDINARY': return 'साधारण';
+          case 'MAIL/EXPRESS': return 'मेल/एक्सप्रेस';
+          case 'SUPERFAST': return 'सुपरफास्ट';
+          default: return name;
+      }
+  }
+
   return (
     <Card className="max-w-md mx-auto shadow-2xl border-none overflow-hidden rounded-lg">
       <CardContent className="p-0 text-black">
@@ -74,10 +83,17 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
                 <p>Child: {ticket.children}</p>
             </div>
             
-            <div className="mt-2">
-                <p className="text-xs">CLASS</p>
-                <p className="font-bold font-devanagari text-sm">{ticket.class === 'SECOND' ? 'द्वितीय' : 'प्रथम'}</p>
-                <p className="font-bold text-sm -mt-1">{ticket.class}</p>
+            <div className="grid grid-cols-2 mt-2">
+              <div>
+                  <p className="text-xs">CLASS</p>
+                  <p className="font-bold font-devanagari text-sm">{ticket.class === 'SECOND' ? 'द्वितीय' : 'प्रथम'}</p>
+                  <p className="font-bold text-sm -mt-1">{ticket.class}</p>
+              </div>
+               <div>
+                  <p className="text-xs">TRAIN TYPE</p>
+                  <p className="font-bold font-devanagari text-sm">{trainTypeHindiName(ticket.trainType)}</p>
+                  <p className="font-bold text-sm -mt-1">{ticket.trainType}</p>
+              </div>
             </div>
             
             <div className="text-xs mt-2">
