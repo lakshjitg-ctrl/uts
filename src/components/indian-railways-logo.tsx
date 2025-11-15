@@ -18,6 +18,16 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
           fill="none"
           d="M 160,85 A 60,60 0 0 1 40,85"
         />
+        <path
+          id="rightCurve"
+          fill="none"
+          d="M 100, 40 A 60 60 0 0 1 100 160"
+        />
+        <path
+          id="leftCurve"
+          fill="none"
+          d="M 100, 160 A 60 60 0 0 1 100 40"
+        />
       </defs>
       
       <circle cx="100" cy="100" r="98" fill="#D43535" />
@@ -29,7 +39,7 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
         letterSpacing="2"
         fontFamily="var(--font-roboto), sans-serif"
       >
-        <textPath href="#upperCurve" startOffset="50%" textAnchor="middle">
+        <textPath href="#rightCurve" startOffset="50%" textAnchor="middle">
           INDIAN RAILWAYS
         </textPath>
       </text>
@@ -40,7 +50,7 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
         fontWeight="bold"
         fontFamily="var(--font-noto-sans-devanagari), sans-serif"
       >
-        <textPath href="#lowerCurve" startOffset="50%" textAnchor="middle">
+        <textPath href="#leftCurve" startOffset="50%" textAnchor="middle">
           भारतीय रेल
         </textPath>
       </text>

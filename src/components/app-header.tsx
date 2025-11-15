@@ -1,9 +1,10 @@
 'use client';
 
-import { Bell, MoreVertical, ArrowLeft } from 'lucide-react';
+import { Bell, MoreVertical, ArrowLeft, HelpCircle } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { Button } from './ui/button';
 import { cn } from '@/lib/utils';
+import IndianRailwaysLogo from './indian-railways-logo';
 
 type AppHeaderProps = {
   showBackButton?: boolean;
@@ -34,7 +35,7 @@ export default function AppHeader({ showBackButton = false, variant = 'default',
               <ArrowLeft className="h-6 w-6" />
             </Button>
           ) : (
-            <div className="w-10 h-10 rounded-full bg-red-600"></div>
+            <IndianRailwaysLogo className="w-10 h-10" />
           )}
           <div>
             <h1 className="text-xl font-bold tracking-tight leading-none">UTS</h1>
