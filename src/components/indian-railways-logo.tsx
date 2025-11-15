@@ -3,15 +3,35 @@ import { cn } from "@/lib/utils";
 
 const IndianRailwaysLogo = ({ className }: { className?: string }) => {
   const whiteCircleRadius = 48;
+  const redCircleRadius = 25;
   const center = 100;
   const numLines = 9;
   const lines = Array.from({ length: numLines }).map((_, i) => {
     const y = center - whiteCircleRadius + ((whiteCircleRadius * 2) / (numLines + 1)) * (i + 1);
-    const x_offset = Math.sqrt(whiteCircleRadius*whiteCircleRadius - (y-center)*(y-center));
-    const x1 = center - x_offset;
-    const x2 = center + x_offset;
-    return { y, x1, x2 };
-  });
+    
+    // Full width of the line across the white circle
+    const full_x_offset = Math.sqrt(whiteCircleRadius*whiteCircleRadius - (y-center)*(y-center));
+    const full_x1 = center - full_x_offset;
+    const full_x2 = center + full_x_offset;
+
+    // Check if the line is outside the inner red circle's vertical bounds
+    if (y < center - redCircleRadius || y > center + redCircleRadius) {
+      return [{ y, x1: full_x1, x2: full_x2 }];
+    }
+
+    // Line is inside the red circle's vertical bounds, so we need to split it
+    const red_x_offset = Math.sqrt(redCircleRadius*redCircleRadius - (y-center)*(y-center));
+    const segment1_x1 = full_x1;
+    const segment1_x2 = center - red_x_offset;
+    const segment2_x1 = center + red_x_offset;
+    const segment2_x2 = full_x2;
+
+    return [
+        { y, x1: segment1_x1, x2: segment1_x2 },
+        { y, x1: segment2_x1, x2: segment2_x2 }
+    ];
+
+  }).flat();
 
   return (
     <svg
@@ -57,6 +77,7 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
         />
       ))}
 
+      <circle cx="100" cy="100" r="25" fill="#D43535" />
       <circle cx="100" cy="100" r="52" fill="none" stroke="white" strokeWidth="2" />
       
 
