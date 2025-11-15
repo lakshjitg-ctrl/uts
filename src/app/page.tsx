@@ -140,10 +140,6 @@ export default function Home() {
               <BookingForm />
             </CardContent>
           </Card>
-
-          <div className="mt-4 aspect-[16/9] bg-muted rounded-lg flex items-center justify-center text-muted-foreground">
-              Ad Placeholder
-          </div>
         </div>
       </main>
       <div className="fixed bottom-0 left-0 right-0 z-10">
