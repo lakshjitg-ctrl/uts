@@ -87,12 +87,12 @@ export default function BookingForm() {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-2">
         <FormField
           control={form.control}
           name="bookingType"
           render={({ field }) => (
-            <FormItem className="space-y-3">
+            <FormItem className="space-y-3 pb-2">
               <FormControl>
                 <RadioGroup
                   onValueChange={field.onChange}
@@ -166,12 +166,12 @@ export default function BookingForm() {
             </div>
         </div>
         
-        <div className="grid grid-cols-2 gap-4 pt-2">
+        <div className="grid grid-cols-2 gap-4">
             <Button type="button" variant="outline" size="lg" onClick={handleNextTrains} className="bg-gradient-to-r from-[#FF7E27] to-[#FFA85C] text-primary-foreground">NEXT TRAINS</Button>
             <Button type="submit" size="lg" className="bg-gradient-to-r from-[#FF7E27] to-[#FFA85C]">GET FARE</Button>
         </div>
 
-        <div className="text-center">
+        <div className="text-center !mt-0">
             <Button variant="link" className="text-green-700 font-bold" onClick={() => toast({title: "This is a demo feature."})}>
                 BOOK SUPERFAST SURCHARGE
             </Button>
