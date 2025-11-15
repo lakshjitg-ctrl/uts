@@ -8,7 +8,7 @@ const StationInfo = ({ direction, hindiName, englishName }: { direction: 'S' | '
             {direction}
         </div>
         <div>
-            <p className="font-bold font-devanagari">{hindiName}</p>
+            <p className="font-bold font-devanagari text-lg leading-tight">{hindiName}</p>
             <p className="font-bold -mt-1">{englishName}</p>
         </div>
     </div>
@@ -49,7 +49,7 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
   const trainTypeHindiName = (name: string) => {
       switch(name) {
           case 'ORDINARY': return 'साधारण';
-          case 'MAIL/EXPRESS': return 'मेल/एक्सप्रेस';
+          case 'MAIL/EXPRESS': return 'मेल / एक्सप्रेस';
           case 'SUPERFAST': return 'सुपरफास्ट';
           default: return name;
       }
@@ -66,21 +66,19 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
                     <p className="text-xs">UTS No: {ticket.utsNumber.replace('UTS', '')}</p>
                 </div>
                 <div className="w-1/2 text-right">
+                    <p className="font-bold">{ticket.journeyType}</p>
                     <p className="text-xs">{formattedBookingDate}</p>
-                    <p className="text-xs">{Math.floor(1000000000 + Math.random() * 9000000000)}</p>
+                    <p className="text-xs">{Math.floor(100000000 + Math.random() * 900000000)}</p>
                 </div>
             </div>
 
-            <hr className="border-t-2 border-dashed border-blue-500 my-2" />
-
-            <div className="space-y-2">
+            <div className="space-y-2 py-2">
                 <StationInfo direction="S" hindiName={stationHindiName(stationName(ticket.fromStation))} englishName={ticket.fromStation} />
                 <StationInfo direction="D" hindiName={stationHindiName(stationName(ticket.toStation))} englishName={ticket.toStation} />
             </div>
 
-            <div className="flex justify-between items-center text-sm mt-2">
-                <p>Adult: {ticket.adults}</p>
-                <p>Child: {ticket.children}</p>
+            <div className="text-sm mt-2">
+                <p>Adult: {ticket.adults} <span className="ml-4">Child: {ticket.children}</span></p>
             </div>
             
             <div className="grid grid-cols-2 mt-2">
@@ -89,10 +87,10 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
                   <p className="font-bold font-devanagari text-sm">{ticket.class === 'SECOND' ? 'द्वितीय' : 'प्रथम'}</p>
                   <p className="font-bold text-sm -mt-1">{ticket.class}</p>
               </div>
-               <div>
+               <div className="text-right">
                   <p className="text-xs">TRAIN TYPE</p>
                   <p className="font-bold font-devanagari text-sm">{trainTypeHindiName(ticket.trainType)}</p>
-                  <p className="font-bold text-sm -mt-1">{ticket.trainType}</p>
+                  <p className="font-bold text-sm -mt-1">{ticket.trainType.replace('MAIL/EXPRESS', 'MAIL/EXP')}</p>
               </div>
             </div>
             
@@ -100,7 +98,7 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
                 <p>SAC:{Math.floor(100000 + Math.random() * 900000)} IR:{Math.random().toString(36).substring(2, 15).toUpperCase()}</p>
                 <p>Commence Journey Within 3Hrs or Dep. of First Train</p>
             </div>
-
+            <hr className="border-t-2 border-dashed border-blue-500 my-2" />
             <div className="flex justify-between items-end mt-2">
                 <div>
                     <p className="font-bold text-xl">R{Math.floor(100000 + Math.random() * 900000)}</p>
