@@ -23,11 +23,11 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
     const stationCode = name.split(' ')[0].toUpperCase();
     switch(stationCode) {
         case 'NDLS': return 'नई दिल्ली';
-        case 'CSMT': return 'मुंबई छत्रपति शिवाजी महाराज टर्मिनस';
+        case 'CSMT': return 'छत्रपति शिवाजी महाराज टर्मिनस';
         case 'HWH': return 'हावड़ा जंक्शन';
         case 'MAS': return 'चेन्नई सेंट्रल';
         case 'SBC': return 'केएसआर बेंगलुरु';
-        case 'PUNE': return 'पुणे जंक्शन';
+        case 'PUNE': return 'पुणे जं';
         case 'HYB': return 'हैदराबाद डेक्कन';
         case 'ADI': return 'अहमदाबाद जंक्शन';
         case 'JP': return 'जयपुर जंक्शन';
