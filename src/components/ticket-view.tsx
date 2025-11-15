@@ -46,36 +46,17 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
     }
   }
 
-  const trainTypeHindiName = (trainType: 'ORDINARY' | 'MAIL/EXPRESS' | 'SUPERFAST') => {
-    switch(trainType) {
-        case 'ORDINARY': return 'साधारण';
-        case 'MAIL/EXPRESS': return 'मेल/एक्सप्रेस';
-        case 'SUPERFAST': return 'सुपरफास्ट';
-    }
-  };
-
-  const trainTypeEnglishDisplay = (trainType: 'ORDINARY' | 'MAIL/EXPRESS' | 'SUPERFAST') => {
-    switch(trainType) {
-        case 'MAIL/EXPRESS': return 'MAIL/EXP';
-        default: return trainType;
-    }
-  }
-
-
   return (
     <Card className="max-w-md mx-auto shadow-2xl border-none overflow-hidden rounded-lg">
       <CardContent className="p-0 text-black">
         <div className="bg-[#00FFFF] p-3 space-y-2">
             <h2 className="text-center font-bold">HAPPY JOURNEY</h2>
             <div className="flex justify-between items-start">
-                <div className="w-1/3">
+                <div className="w-1/2">
                     <p className="font-bold text-2xl">₹{ticket.amount.toFixed(2)}/-</p>
                     <p className="text-xs">UTS No: {ticket.utsNumber.replace('UTS', '')}</p>
                 </div>
-                <div className="w-1/3 text-center">
-                    <p className="font-bold">{ticket.journeyType}</p>
-                </div>
-                <div className="w-1/3 text-right">
+                <div className="w-1/2 text-right">
                     <p className="text-xs">{formattedBookingDate}</p>
                     <p className="text-xs">{Math.floor(1000000000 + Math.random() * 9000000000)}</p>
                 </div>
@@ -93,17 +74,10 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
                 <p>Child: {ticket.children}</p>
             </div>
             
-            <div className="flex justify-between mt-2">
-                <div>
-                    <p className="text-xs">CLASS</p>
-                    <p className="font-bold font-devanagari text-sm">{ticket.class === 'SECOND' ? 'द्वितीय' : 'प्रथम'}</p>
-                    <p className="font-bold text-sm -mt-1">{ticket.class}</p>
-                </div>
-                 <div className="text-right">
-                    <p className="text-xs">TRAIN TYPE</p>
-                    <p className="font-bold font-devanagari text-sm">{trainTypeHindiName(ticket.trainType)}</p>
-                    <p className="font-bold text-sm -mt-1">{trainTypeEnglishDisplay(ticket.trainType)}</p>
-                </div>
+            <div className="mt-2">
+                <p className="text-xs">CLASS</p>
+                <p className="font-bold font-devanagari text-sm">{ticket.class === 'SECOND' ? 'द्वितीय' : 'प्रथम'}</p>
+                <p className="font-bold text-sm -mt-1">{ticket.class}</p>
             </div>
             
             <div className="text-xs mt-2">
