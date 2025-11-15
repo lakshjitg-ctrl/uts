@@ -234,7 +234,7 @@ function BookPageContent() {
                     <p className="text-sm">Total Fare</p>
                     <p className="font-bold text-2xl">₹{fare.toFixed(2)}</p>
                   </div>
-                  <Button type="submit" size="lg" className="bg-gradient-to-r from-[#FF7E27] to-[#FFA85C]">
+                  <Button type="submit" size="lg" className="bg-gradient-to-r from-[#F15A29] to-[#FBB040]">
                     Book Ticket
                   </Button>
               </CardContent>

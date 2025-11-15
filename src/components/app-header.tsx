@@ -8,7 +8,7 @@ export default function AppHeader({ showBackButton = false }: { showBackButton?:
   const router = useRouter();
 
   return (
-    <header className="bg-gradient-to-r from-[#FF7E27] to-[#FFA85C] text-primary-foreground shadow-md">
+    <header className="bg-gradient-to-r from-[#F15A29] to-[#FBB040] text-primary-foreground shadow-md">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <div className="flex items-center gap-3">
           {showBackButton ? (
