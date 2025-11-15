@@ -111,6 +111,8 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <rect x="97" y="151" width="2" height="2" fill="#D43535" />
       <rect x="101" y="151" width="2" height="2" fill="#D43535" />
       <rect x="105" y="151" width="2" height="2" fill="#D43535" />
+      
+      <polygon points="5,195 40,160 40,195" fill="white" />
 
       <text
         fill="white"
