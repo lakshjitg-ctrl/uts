@@ -44,17 +44,6 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
           भारतीय रेल
         </textPath>
       </text>
-
-       <path d="M99.5,62.5 L99.5,72.5 M100.5,62.5 L100.5,72.5 M96,75 L104,75" stroke="white" strokeWidth="1.5" />
-        <circle cx="100" cy="80" r="7" fill="none" stroke="white" strokeWidth="1.5" />
-        <path d="M96,88 L104,88 M93,92 L107,92 L107,98 L93,98 Z" stroke="white" fill="none" strokeWidth="1.5" />
-        <circle cx="96" cy="102" r="2" fill="white" />
-        <circle cx="104" cy="102" r="2" fill="white" />
-        <path d="M85,106 L115,106 L120,130 L80,130 Z" fill="none" stroke="white" strokeWidth="1.5" />
-        <path d="M88,110 L112,110 L112,114 L88,114 Z" fill="white" />
-        <path d="M88,118 L94,124" stroke="white" strokeWidth="1" />
-        <path d="M98,118 L104,124" stroke="white" strokeWidth="1" />
-        <path d="M108,118 L112,122" stroke="white" strokeWidth="1" />
     </svg>
   );
 };
