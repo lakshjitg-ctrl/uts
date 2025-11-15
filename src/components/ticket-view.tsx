@@ -1,3 +1,4 @@
+
 import type { Ticket } from '@/lib/types';
 import { format } from 'date-fns';
 import { Card, CardContent } from './ui/card';
@@ -19,31 +20,30 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
   const formattedBookingTime = format(new Date(ticket.bookingTime), 'dd/MM/yyyy HH:mm:ss');
 
   const stationHindiName = (name: string) => {
-    // This is a mock translation. For a real app, use a proper i18n library.
     const stationCode = name.split(' ')[0].toUpperCase();
-    switch(stationCode) {
-        case 'NDLS': return 'नई दिल्ली';
-        case 'CSMT': return 'छत्रपति शिवाजी महाराज टर्मिनस';
-        case 'HWH': return 'हावड़ा जंक्शन';
-        case 'MAS': return 'चेन्नई सेंट्रल';
-        case 'SBC': return 'केएसआर बेंगलुरु';
-        case 'PUNE': return 'पुणे जं';
-        case 'HYB': return 'हैदराबाद डेक्कन';
-        case 'ADI': return 'अहमदाबाद जंक्शन';
-        case 'JP': return 'जयपुर जंक्शन';
-        case 'LKO': return 'लखनऊ चारबाग';
-        case 'BPL': return 'भोपाल जंक्शन';
-        case 'PNBE': return 'पटना जंक्शन';
-        case 'GHY': return 'गुवाहाटी';
-        case 'TVC': return 'तिरुवनंतपुरम सेंट्रल';
-        case 'BBS': return 'भुवनेश्वर';
-        case 'SC': return 'सिकंदराबाद जंक्शन';
-        case 'BZA': return 'विजयवाड़ा जंक्शन';
-        case 'NGP': return 'नागपुर जंक्शन';
-        case 'ALD': return 'इलाहाबाद जंक्शन';
-        case 'BSB': return 'वाराणसी जंक्शन';
-        default: return name;
-    }
+    const hindiNames: { [key: string]: string } = {
+        'NDLS': 'नई दिल्ली',
+        'CSMT': 'छत्रपति शिवाजी महाराज टर्मिनस',
+        'HWH': 'हावड़ा जंक्शन',
+        'MAS': 'चेन्नई सेंट्रल',
+        'SBC': 'केएसआर बेंगलुरु',
+        'PUNE': 'पुणे जं',
+        'HYB': 'हैदराबाद डेक्कन',
+        'ADI': 'अहमदाबाद जंक्शन',
+        'JP': 'जयपुर जंक्शन',
+        'LKO': 'लखनऊ चारबाग',
+        'BPL': 'भोपाल जंक्शन',
+        'PNBE': 'पटना जंक्शन',
+        'GHY': 'गुवाहाटी',
+        'TVC': 'तिरुवनंतपुरम सेंट्रल',
+        'BBS': 'भुवनेश्वर',
+        'SC': 'सिकंदराबाद जंक्शन',
+        'BZA': 'विजयवाड़ा जंक्शन',
+        'NGP': 'नागपुर जंक्शन',
+        'ALD': 'इलाहाबाद जंक्शन',
+        'BSB': 'वाराणसी जंक्शन',
+    };
+    return hindiNames[stationCode] || name;
   }
 
   const trainTypeHindiName = (name: string) => {
@@ -58,7 +58,7 @@ export default function TicketView({ ticket }: { ticket: Ticket }) {
   return (
     <Card className="max-w-md mx-auto shadow-2xl border-none overflow-hidden rounded-lg">
       <CardContent className="p-0 text-black">
-        <div className="bg-[#00FFFF] p-4 space-y-4">
+        <div className="bg-[#00FFFF] p-4 space-y-4 py-8">
             <h2 className="text-center font-bold text-xl">HAPPY JOURNEY</h2>
             <div className="flex justify-between items-start">
                 <div className="w-1/2">
