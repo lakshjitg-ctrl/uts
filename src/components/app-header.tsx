@@ -8,12 +8,19 @@ import { cn } from '@/lib/utils';
 type AppHeaderProps = {
   showBackButton?: boolean;
   variant?: 'default' | 'white';
+  plain?: boolean;
 };
 
-export default function AppHeader({ showBackButton = false, variant = 'default' }: AppHeaderProps) {
+export default function AppHeader({ showBackButton = false, variant = 'default', plain = false }: AppHeaderProps) {
   const router = useRouter();
 
   const isDefaultVariant = variant === 'default';
+
+  if (plain) {
+    return (
+       <header className="bg-white h-16"></header>
+    )
+  }
 
   return (
     <header className={cn(

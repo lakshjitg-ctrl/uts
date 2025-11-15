@@ -36,7 +36,7 @@ export default function TicketPage() {
 
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      <AppHeader showBackButton={true} variant="white" />
+      <AppHeader plain={true} />
       <main className="flex-1 overflow-y-auto">
         <div className="p-4">
             {ticket === undefined && (
