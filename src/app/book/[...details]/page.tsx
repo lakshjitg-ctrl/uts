@@ -228,10 +228,6 @@ export default function BookPage() {
             </Form>
           </CardContent>
         </Card>
-        
-        <div className="mt-4 aspect-video bg-muted rounded-lg flex items-center justify-center text-muted-foreground">
-            Video Placeholder
-        </div>
       </main>
     </div>
   );
