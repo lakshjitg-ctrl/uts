@@ -59,7 +59,7 @@ export default function BookPage() {
     },
   });
 
-  const { watch } = form;
+  const { watch, getValues } = form;
   const formValues = watch();
 
   useEffect(() => {
@@ -198,22 +198,21 @@ export default function BookPage() {
                         <span>{fromStation.name}</span>
                         <span>{toStation.name}</span>
                     </div>
-                     <p><span className="font-bold">Via:</span> DIVA-ERS-TVC</p>
                 </div>
                 
                  <Separator className="my-4" />
 
                 <div className="space-y-1 text-sm">
-                    <p>
-                        <span className="font-bold">Adult:</span> {form.getValues('adults')}{' '}
-                        <span className="font-bold">Child:</span> {form.getValues('children')}{' '}
-                        <span className="font-bold">Escort:</span>
-                    </p>
-                     <p>
-                        <span className="font-bold">Ticket Type:</span> {form.getValues('ticketType')}{' '}
-                        <span className="font-bold ml-4">Class Type:</span> {form.getValues('class')}
-                    </p>
-                    <p><span className="font-bold">Train Type:</span> {form.getValues('trainType')}</p>
+                    <div className="flex justify-between">
+                      <p><span className="font-bold">Adult:</span> {getValues('adults')}</p>
+                      <p><span className="font-bold">Child:</span> {getValues('children')}</p>
+                      <p><span className="font-bold">Escort:</span></p>
+                      <p><span className="font-bold">Class Type:</span> {getValues('class')}</p>
+                    </div>
+                    <div className="flex justify-between">
+                      <p><span className="font-bold">Ticket Type:</span> {getValues('ticketType')}</p>
+                      <p><span className="font-bold">Train Type:</span> {getValues('trainType')}</p>
+                    </div>
                 </div>
 
                 <div className="bg-muted p-2 text-center rounded-md">
