@@ -79,7 +79,7 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
         </textPath>
       </text>
       <text>
-        <textPath href="#rightCurve" startOffset="50%" textAnchor="middle" fill="white" fontSize="16" fontWeight="bold">
+        <textPath href="#rightCurve" startOffset="50%" textAnchor="middle" fill="white" fontSize="22" fontWeight="bold">
           INDIAN RAILWAYS
         </textPath>
       </text>
