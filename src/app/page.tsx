@@ -121,12 +121,12 @@ export default function Home() {
               <Button
                 key={item.label}
                 variant="outline"
-                className="flex flex-col items-center justify-center h-16 bg-card rounded-lg shadow-md"
+                className="flex flex-col items-center justify-center h-14 bg-card rounded-lg shadow-md"
                 asChild
               >
                 <Link href={item.href}>
-                  <item.icon className="w-7 h-7 text-foreground/80" />
-                  <span className="font-bold text-xs text-primary mt-2">{item.label}</span>
+                  <item.icon className="w-6 h-6 text-foreground/80" />
+                  <span className="font-bold text-[10px] text-primary mt-1">{item.label}</span>
                 </Link>
               </Button>
             ))}
