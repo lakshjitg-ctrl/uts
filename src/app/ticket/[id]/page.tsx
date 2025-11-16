@@ -35,7 +35,7 @@ export default function TicketPage() {
   }, [id, getTicketById, isLoaded]);
 
   return (
-    <div className="flex flex-col min-h-screen bg-background">
+    <div className="flex flex-col min-h-screen bg-transparent">
       <AppHeader plain={true} />
       <main className="flex-1 overflow-y-auto">
         <div className="p-4">

@@ -27,7 +27,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${roboto.variable} ${notoSansDevanagari.variable}`}>
-      <body className="font-body antialiased">
+      <body className="font-body antialiased bg-muted/40">
         {children}
         <Toaster />
       </body>
