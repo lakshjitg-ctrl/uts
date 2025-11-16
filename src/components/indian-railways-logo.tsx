@@ -8,17 +8,14 @@ const numLines = 9;
 const lines = Array.from({ length: numLines }).map((_, i) => {
   const y = center - whiteCircleRadius + ((whiteCircleRadius * 2) / (numLines + 1)) * (i + 1);
   
-  // Full width of the line across the white circle
   const full_x_offset = Math.sqrt(whiteCircleRadius*whiteCircleRadius - (y-center)*(y-center));
   const full_x1 = center - full_x_offset;
   const full_x2 = center + full_x_offset;
 
-  // Check if the line is outside the inner red circle's vertical bounds
   if (y < center - redCircleRadius || y > center + redCircleRadius) {
     return [{ y, x1: full_x1, x2: full_x2 }];
   }
 
-  // Line is inside the red circle's vertical bounds, so we need to split it
   const red_x_offset = Math.sqrt(redCircleRadius*redCircleRadius - (y-center)*(y-center));
   const segment1_x1 = full_x1;
   const segment1_x2 = center - red_x_offset;
@@ -98,7 +95,7 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <circle cx="100" cy="100" r="23" fill="#D43535" />
       <circle cx="100" cy="100" r="18" fill="none" stroke="white" strokeWidth="2" />
       <circle cx="100" cy="100" r="13" fill="white" />
-      <circle cx="100" cy="82" r="5" fill="#D43535" />
+      <circle cx="100" cy="82" r="6" fill="#D43535" stroke="white" strokeWidth="1" />
 
       <polygon points="57,150 77,140 77,90" fill="white" stroke="red" strokeWidth="1" />
       <line x1="57" y1="145" x2="77" y2="140" stroke="red" strokeWidth="1" />
