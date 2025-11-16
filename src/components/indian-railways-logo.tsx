@@ -103,16 +103,24 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <circle cx="100" cy="82" r="6" fill="#D43535" stroke="white" strokeWidth="1" />
       <rect x="96" y="62" width="8" height="15" fill="white" />
 
+      {/* 16 small red squares */}
+      {Array.from({ length: 8 }).map((_, i) => (
+        <React.Fragment key={`row1-${i}`}>
+          <rect x={82 + i * 4.5} y={139} width={2} height={2} fill="red" />
+          <rect x={82 + i * 4.5} y={142} width={2} height={2} fill="red" />
+        </React.Fragment>
+      ))}
+
       <polygon points="57,150 77,140 77,90" fill="white" stroke="red" strokeWidth="1" />
-      <line x1="57" y1="145" x2="77" y2="140" stroke="red" strokeWidth="1" />
-      <line x1="57" y1="139" x2="77" y2="140" stroke="red" strokeWidth="1" />
-      <line x1="57" y1="133" x2="77" y2="140" stroke="red" strokeWidth="1" />
-      <rect x="74" y="100" width="2" height="2" fill="red" />
-      <rect x="70" y="120" width="2" height="2" fill="red" />
-      <rect x="65" y="115" width="2" height="2" fill="red" />
+      
+      {/* 6 small red squares on inverted triangle */}
       <rect x="70" y="95" width="2" height="2" fill="red" />
-      <rect x="68" y="130" width="2" height="2" fill="red" />
+      <rect x="74" y="100" width="2" height="2" fill="red" />
+      <rect x="65" y="115" width="2" height="2" fill="red" />
+      <rect x="70" y="120" width="2" height="2" fill="red" />
       <rect x="62" y="125" width="2" height="2" fill="red" />
+      <rect x="68" y="130" width="2" height="2" fill="red" />
+      
       <rect x="82" y="121" width="6" height="6" fill="red" />
       <circle cx="85" cy="124" r="1" fill="white" />
       <rect x="108" y="121" width="6" height="6" fill="red" />
@@ -124,12 +132,15 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <circle cx="110" cy="130.5" r="4" fill="white" stroke="red" strokeWidth="1" />
       <polygon points="81,146 119,146 100,156" fill="white" />
       <rect x="81" y="138" width="38" height="8" fill="white" />
+      
+      {/* existing red squares */}
       {Array.from({ length: 8 }).map((_, i) => (
-        <React.Fragment key={`row1-${i}`}>
+        <React.Fragment key={`row1-existing-${i}`}>
           <rect x={82 + i * 4.5} y={139} width={2} height={2} fill="red" />
           <rect x={82 + i * 4.5} y={142} width={2} height={2} fill="red" />
         </React.Fragment>
       ))}
+
       <rect x="87" y="147" width="2" height="2" fill="red" />
       <rect x="94" y="147" width="2" height="2" fill="red" />
       <rect x="101" y="147" width="2" height="2" fill="red" />
