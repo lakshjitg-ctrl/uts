@@ -32,7 +32,7 @@ const linesData = Array.from({ length: numLines }).map((_, i) => {
 }).flat();
 
 const numStars = 17;
-const starRadius = 67;
+const starRadius = 66;
 const starSize = 5;
 
 const stars = Array.from({ length: numStars }).map((_, i) => {
@@ -118,31 +118,31 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <rect x="108" y="121" width="6" height="6" fill="red" />
       <circle cx="111" cy="124" r="1" fill="white" />
       
-      <rect x="81" y="128" width="38" height="8" fill="white" />
+      <rect x="81" y="138" width="38" height="8" fill="white" />
       <circle cx="90" cy="130.5" r="4" fill="white" stroke="red" strokeWidth="1" />
       <circle cx="110" cy="130.5" r="4" fill="white" stroke="red" strokeWidth="1" />
-      <polygon points="81,145 119,145 100,155" fill="white" />
-      <rect x="81" y="137" width="38" height="8" fill="white" />
+      <polygon points="81,146 119,146 100,156" fill="white" />
+      <rect x="81" y="138" width="38" height="8" fill="white" />
       {Array.from({ length: 8 }).map((_, i) => (
         <React.Fragment key={`row1-${i}`}>
-          <rect x={82 + i * 4.5} y={138} width={2} height={2} fill="red" />
-          <rect x={82 + i * 4.5} y={141} width={2} height={2} fill="red" />
+          <rect x={82 + i * 4.5} y={139} width={2} height={2} fill="red" />
+          <rect x={82 + i * 4.5} y={142} width={2} height={2} fill="red" />
         </React.Fragment>
       ))}
-      <rect x="87" y="146" width="2" height="2" fill="red" />
-      <rect x="94" y="146" width="2" height="2" fill="red" />
-      <rect x="101" y="146" width="2" height="2" fill="red" />
-      <rect x="108" y="146" width="2" height="2" fill="red" />
-      <rect x="91" y="149" width="2" height="2" fill="red" />
-      <rect x="98" y="149" width="2" height="2" fill="red" />
-      <rect x="105" y="149" width="2" height="2" fill="red" />
-      <rect x="87" y="152" width="2" height="2" fill="red" />
-      <rect x="94" y="152" width="2" height="2" fill="red" />
-      <rect x="101" y="152" width="2" height="2" fill="red" />
-      <rect x="108" y="152" width="2" height="2" fill="red" />
-      <rect x="91" y="155" width="2" height="2" fill="red" />
-      <rect x="98" y="155" width="2" height="2" fill="red" />
-      <rect x="105" y="155" width="2" height="2" fill="red" />
+      <rect x="87" y="147" width="2" height="2" fill="red" />
+      <rect x="94" y="147" width="2" height="2" fill="red" />
+      <rect x="101" y="147" width="2" height="2" fill="red" />
+      <rect x="108" y="147" width="2" height="2" fill="red" />
+      <rect x="91" y="150" width="2" height="2" fill="red" />
+      <rect x="98" y="150" width="2" height="2" fill="red" />
+      <rect x="105" y="150" width="2" height="2" fill="red" />
+      <rect x="87" y="153" width="2" height="2" fill="red" />
+      <rect x="94" y="153" width="2" height="2" fill="red" />
+      <rect x="101" y="153" width="2" height="2" fill="red" />
+      <rect x="108" y="153" width="2" height="2" fill="red" />
+      <rect x="91" y="156" width="2" height="2" fill="red" />
+      <rect x="98" y="156" width="2" height="2" fill="red" />
+      <rect x="105" y="156" width="2" height="2" fill="red" />
 
       <text
         fill="white"
