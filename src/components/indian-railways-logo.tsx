@@ -1,4 +1,5 @@
 
+
 import { cn } from "@/lib/utils";
 
 const IndianRailwaysLogo = ({ className }: { className?: string }) => {
@@ -92,12 +93,12 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
 
       <circle cx="100" cy="100" r="25" fill="#D43535" />
       <circle cx="100" cy="100" r="15" fill="white" />
-      <path d="M100,95 C102.76,95 105,97.24 105,100 C105,102.76 102.76,105 100,105 C97.24,105 95,102.76 95,100 C95,97.24 97.24,95 100,95 M100,98 C101.1,98 102,98.9 102,100 C102,101.1 101.1,102 100,102 C98.9,102 98,101.1 98,100 C98,98.9 98.9,98 100,98" fill="red" />
+      <path d="M100,92 q 2 -5 5 0 t 5 0 q 2 5 -5 8 t -5 -8 M97,95 q 3 -2 6 0" fill="#D43535" />
       <polygon points="55,150 75,140 75,90" fill="white" stroke="#D43535" strokeWidth="1.5" />
       <line x1="55" y1="145" x2="75" y2="140" stroke="#D43535" strokeWidth="1.5" />
       <line x1="55" y1="141" x2="75" y2="140" stroke="#D43535" strokeWidth="1.5" />
       <line x1="55" y1="137" x2="75" y2="140" stroke="#D43535" strokeWidth="1.5" />
-      <polygon points="71,117 74,121 71,125 67,121" fill="#D43535" />
+      <polygon points="70.5,118 74,121.5 70.5,125 67,121.5" fill="#D43535" />
     </svg>
   );
 };
