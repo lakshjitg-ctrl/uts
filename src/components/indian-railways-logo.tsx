@@ -1,4 +1,3 @@
-
 import React from "react";
 import { cn } from "@/lib/utils";
 
@@ -33,7 +32,7 @@ const linesData = Array.from({ length: numLines }).map((_, i) => {
 }).flat();
 
 const numStars = 17;
-const starRadius = 68;
+const starRadius = 67;
 const starSize = 5;
 
 const stars = Array.from({ length: numStars }).map((_, i) => {
