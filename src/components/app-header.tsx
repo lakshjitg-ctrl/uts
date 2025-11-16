@@ -19,7 +19,10 @@ export default function AppHeader({ showBackButton = false, variant = 'default',
 
   if (plain) {
     return (
-       <header className="bg-white h-16"></header>
+       <header className="bg-white h-16 max-w-md mx-auto relative shadow-sm">
+         <div className="absolute top-1/2 -translate-y-1/2 -left-5 w-10 h-10 bg-background rounded-full shadow-inner"></div>
+         <div className="absolute top-1/2 -translate-y-1/2 -right-5 w-10 h-10 bg-background rounded-full shadow-inner"></div>
+       </header>
     )
   }
 
