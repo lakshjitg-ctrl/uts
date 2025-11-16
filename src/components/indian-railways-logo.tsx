@@ -5,7 +5,9 @@ const whiteCircleRadius = 48;
 const redCircleRadius = 23;
 const center = 100;
 const numLines = 9;
-const lines = Array.from({ length: numLines }).map((_, i) => {
+
+// Calculate lines
+const linesData = Array.from({ length: numLines }).map((_, i) => {
   const y = center - whiteCircleRadius + ((whiteCircleRadius * 2) / (numLines + 1)) * (i + 1);
   
   const full_x_offset = Math.sqrt(whiteCircleRadius*whiteCircleRadius - (y-center)*(y-center));
@@ -32,7 +34,9 @@ const lines = Array.from({ length: numLines }).map((_, i) => {
 const numStars = 17;
 const starRadius = 69;
 const starSize = 5;
-const stars = Array.from({ length: numStars }).map((_, i) => {
+
+// Calculate stars
+const starsData = Array.from({ length: numStars }).map((_, i) => {
     const angle = (i / numStars) * 2 * Math.PI - Math.PI / 2;
     const cx = center + starRadius * Math.cos(angle);
     const cy = center + starRadius * Math.sin(angle);
@@ -50,6 +54,7 @@ const stars = Array.from({ length: numStars }).map((_, i) => {
     }
     return points.trim();
 });
+
 
 const IndianRailwaysLogo = ({ className }: { className?: string }) => {
   return (
@@ -75,7 +80,7 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <circle cx="71" cy="30" r="10" fill="white" />
       <circle cx="100" cy="100" r="48" fill="white" />
       
-      {lines.map((line, index) => (
+      {linesData.map((line, index) => (
         <line
           key={index}
           x1={line.x1}
@@ -87,7 +92,7 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
         />
       ))}
 
-      {stars.map((points, index) => (
+      {starsData.map((points, index) => (
         <polygon key={index} points={points} fill="white" />
       ))}
 
@@ -96,7 +101,7 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <circle cx="100" cy="100" r="18" fill="none" stroke="white" strokeWidth="2" />
       <circle cx="100" cy="100" r="13" fill="white" />
       <circle cx="100" cy="82" r="6" fill="#D43535" stroke="white" strokeWidth="1" />
-      <rect x="98" y="72" width="4" height="10" fill="yellow" />
+      <rect x="98" y="67" width="4" height="10" fill="yellow" />
 
       <polygon points="57,150 77,140 77,90" fill="white" stroke="red" strokeWidth="1" />
       <line x1="57" y1="145" x2="77" y2="140" stroke="red" strokeWidth="1" />
