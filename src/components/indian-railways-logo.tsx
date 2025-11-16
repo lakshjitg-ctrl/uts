@@ -91,8 +91,11 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
         <polygon key={index} points={points} fill="white" />
       ))}
 
+      <circle cx="100" cy="100" r="52" fill="none" stroke="white" strokeWidth="1" />
       <circle cx="100" cy="100" r="25" fill="#D43535" />
+      <circle cx="100" cy="100" r="20" fill="none" stroke="white" strokeWidth="1" />
       <circle cx="100" cy="100" r="15" fill="white" />
+      <path d="M 95,102.5 L 100,95 L 105,102.5 M 97.5,100 L 102.5,100 M 100,100 L 100,105" fill="none" stroke="#D43535" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
       
       <path d="M100 95 a 5 5 0 0 1 0 10 a 5 5 0 0 1 0 -10 M 97 100 a 3 3 0 0 1 6 0" fill="#D43535" />
       <polygon points="55,150 75,140 75,90" fill="white" stroke="#D43535" strokeWidth="1.5" />
