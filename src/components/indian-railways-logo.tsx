@@ -93,24 +93,28 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <polygon points="81,146 119,146 100,156" fill="white" />
       <rect x="81" y="139" width="38" height="7" fill="white" />
       
-      {/* Pattern on the triangle */}
+      {/* Pattern on the horizontal rectangle */}
       {/* Row 1 */}
-      <rect x="88" y="147.5" width="2" height="2" fill="#D43535" />
-      <polygon points="92.5,149.5 94.5,149.5 93.5,147.5" fill="none" stroke="#D43535" strokeWidth="0.5" />
-      <rect x="97" y="147.5" width="2" height="2" fill="#D43535" />
-      <polygon points="101.5,149.5 103.5,149.5 102.5,147.5" fill="none" stroke="#D43535" strokeWidth="0.5" />
-      <rect x="105.5" y="147.5" width="2" height="2" fill="#D43535" />
+      <rect x="83" y="140.5" width="2" height="2" fill="#D43535" />
+      <polygon points="87,142.5 89,142.5 88,140.5" fill="none" stroke="#D43535" strokeWidth="0.5" />
+      <rect x="91" y="140.5" width="2" height="2" fill="#D43535" />
+      <polygon points="95,142.5 97,142.5 96,140.5" fill="none" stroke="#D43535" strokeWidth="0.5" />
+      <rect x="99" y="140.5" width="2" height="2" fill="#D43535" />
+      <polygon points="103,142.5 105,142.5 104,140.5" fill="none" stroke="#D43535" strokeWidth="0.5" />
+      <rect x="107" y="140.5" width="2" height="2" fill="#D43535" />
+      <polygon points="111,142.5 113,142.5 112,140.5" fill="none" stroke="#D43535" strokeWidth="0.5" />
+      <rect x="115" y="140.5" width="2" height="2" fill="#D43535" />
 
       {/* Row 2 */}
-      <polygon points="90,152 92,152 91,150" fill="none" stroke="#D43535" strokeWidth="0.5" />
-      <rect x="94" y="150" width="2" height="2" fill="#D43535" />
-      <polygon points="98.5,152 100.5,152 99.5,150" fill="none" stroke="#D43535" strokeWidth="0.5" />
-      <rect x="102.5" y="150" width="2" height="2" fill="#D43535" />
-      
-      {/* Row 3 */}
-      <rect x="91.5" y="152.5" width="2" height="2" fill="#D43535" />
-      <polygon points="95.5,154.5 97.5,154.5 96.5,152.5" fill="none" stroke="#D43535" strokeWidth="0.5" />
-      <rect x="100" y="152.5" width="2" height="2" fill="#D43535" />
+      <polygon points="83,145 85,145 84,143" fill="none" stroke="#D43535" strokeWidth="0.5" />
+      <rect x="87" y="143" width="2" height="2" fill="#D43535" />
+      <polygon points="91,145 93,145 92,143" fill="none" stroke="#D43535" strokeWidth="0.5" />
+      <rect x="95" y="143" width="2" height="2" fill="#D43535" />
+      <polygon points="99,145 101,145 100,143" fill="none" stroke="#D43535" strokeWidth="0.5" />
+      <rect x="103" y="143" width="2" height="2" fill="#D43535" />
+      <polygon points="107,145 109,145 108,143" fill="none" stroke="#D43535" strokeWidth="0.5" />
+      <rect x="111" y="143" width="2" height="2" fill="#D43535" />
+      <polygon points="115,145 117,145 116,143" fill="none" stroke="#D43535" strokeWidth="0.5" />
 
     </svg>
   );
