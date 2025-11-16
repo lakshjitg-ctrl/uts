@@ -1,4 +1,5 @@
 
+import React from "react";
 import { cn } from "@/lib/utils";
 
 const whiteCircleRadius = 48;
@@ -122,6 +123,12 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <circle cx="110" cy="130.5" r="4" fill="white" stroke="red" strokeWidth="1" />
       <polygon points="81,145 119,145 100,155" fill="white" />
       <rect x="81" y="137" width="38" height="8" fill="white" />
+      {Array.from({ length: 8 }).map((_, i) => (
+        <React.Fragment key={`row1-${i}`}>
+          <rect x={82 + i * 4.5} y={138} width={2} height={2} fill="red" />
+          <rect x={82 + i * 4.5} y={141} width={2} height={2} fill="red" />
+        </React.Fragment>
+      ))}
 
       <text
         fill="white"
