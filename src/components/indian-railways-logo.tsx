@@ -75,7 +75,7 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
         />
       </defs>
       
-      <circle cx="100" cy="100" r="95" fill="#D43535" />
+      <circle cx="100" cy="100" r="95" fill="#4169E1" />
       <circle cx="71" cy="30" r="7" fill="white" />
       <circle cx="100" cy="100" r="48" fill="white" />
       
@@ -86,7 +86,7 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
           y1={line.y}
           x2={line.x2}
           y2={line.y}
-          stroke="#D43535"
+          stroke="#4169E1"
           strokeWidth="1.5"
         />
       ))}
@@ -96,65 +96,65 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       ))}
 
       <circle cx="100" cy="100" r="52" fill="none" stroke="white" strokeWidth="2" />
-      <circle cx="100" cy="100" r="23" fill="#D43535" />
+      <circle cx="100" cy="100" r="23" fill="#4169E1" />
       <circle cx="100" cy="100" r="18" fill="none" stroke="white" strokeWidth="2" />
       <circle cx="100" cy="100" r="13" fill="white" />
-      <circle cx="100" cy="100" r="6" fill="#D43535" stroke="white" strokeWidth="1" />
-      <circle cx="100" cy="82" r="6" fill="#D43535" stroke="white" strokeWidth="1" />
+      <circle cx="100" cy="100" r="6" fill="#4169E1" stroke="white" strokeWidth="1" />
+      <circle cx="100" cy="82" r="6" fill="#4169E1" stroke="white" strokeWidth="1" />
       <rect x="96" y="62" width="8" height="15" fill="white" />
 
       {/* 16 small red squares */}
       {Array.from({ length: 8 }).map((_, i) => (
         <React.Fragment key={`row1-${i}`}>
-          <rect x={82 + i * 4.5} y={139} width={2} height={2} fill="red" />
-          <rect x={82 + i * 4.5} y={142} width={2} height={2} fill="red" />
+          <rect x={82 + i * 4.5} y={139} width={2} height={2} fill="#4169E1" />
+          <rect x={82 + i * 4.5} y={142} width={2} height={2} fill="#4169E1" />
         </React.Fragment>
       ))}
 
-      <polygon points="57,150 77,140 77,90" fill="white" stroke="red" strokeWidth="1" />
+      <polygon points="57,150 77,140 77,90" fill="white" stroke="#4169E1" strokeWidth="1" />
       
       {/* 6 small red squares on inverted triangle */}
-      <rect x="70" y="95" width="2" height="2" fill="red" />
-      <rect x="74" y="100" width="2" height="2" fill="red" />
-      <rect x="65" y="115" width="2" height="2" fill="red" />
-      <rect x="70" y="120" width="2" height="2" fill="red" />
-      <rect x="62" y="125" width="2" height="2" fill="red" />
-      <rect x="68" y="130" width="2" height="2" fill="red" />
+      <rect x="70" y="95" width="2" height="2" fill="#4169E1" />
+      <rect x="74" y="100" width="2" height="2" fill="#4169E1" />
+      <rect x="65" y="115" width="2" height="2" fill="#4169E1" />
+      <rect x="70" y="120" width="2" height="2" fill="#4169E1" />
+      <rect x="62" y="125" width="2" height="2" fill="#4169E1" />
+      <rect x="68" y="130" width="2" height="2" fill="#4169E1" />
       
-      <rect x="82" y="121" width="6" height="6" fill="red" />
-      <circle cx="85" cy="124" r="1" fill="white" />
-      <rect x="108" y="121" width="6" height="6" fill="red" />
-      <circle cx="111" cy="124" r="1" fill="white" />
-      <rect x="82" y="130" width="36" height="5" fill="white" stroke="red" strokeWidth="1"/>
+      <rect x="79" y="121" width="6" height="6" fill="#4169E1" />
+      <circle cx="82" cy="124" r="1" fill="white" />
+      <rect x="111" y="121" width="6" height="6" fill="#4169E1" />
+      <circle cx="114" cy="124" r="1" fill="white" />
+      <rect x="82" y="130" width="36" height="5" fill="white" stroke="#4169E1" strokeWidth="1"/>
       
       <rect x="81" y="138" width="38" height="8" fill="white" />
-      <circle cx="90" cy="130.5" r="4" fill="white" stroke="red" strokeWidth="1" />
-      <circle cx="110" cy="130.5" r="4" fill="white" stroke="red" strokeWidth="1" />
+      <circle cx="90" cy="130.5" r="4" fill="white" stroke="#4169E1" strokeWidth="1" />
+      <circle cx="110" cy="130.5" r="4" fill="white" stroke="#4169E1" strokeWidth="1" />
       <polygon points="81,146 119,146 100,156" fill="white" />
       <rect x="81" y="138" width="38" height="8" fill="white" />
       
       {/* existing red squares */}
       {Array.from({ length: 8 }).map((_, i) => (
         <React.Fragment key={`row1-existing-${i}`}>
-          <rect x={82 + i * 4.5} y={139} width={2} height={2} fill="red" />
-          <rect x={82 + i * 4.5} y={142} width={2} height={2} fill="red" />
+          <rect x={82 + i * 4.5} y={139} width={2} height={2} fill="#4169E1" />
+          <rect x={82 + i * 4.5} y={142} width={2} height={2} fill="#416E1" />
         </React.Fragment>
       ))}
 
-      <rect x="87" y="147" width="2" height="2" fill="red" />
-      <rect x="94" y="147" width="2" height="2" fill="red" />
-      <rect x="101" y="147" width="2" height="2" fill="red" />
-      <rect x="108" y="147" width="2" height="2" fill="red" />
-      <rect x="91" y="150" width="2" height="2" fill="red" />
-      <rect x="98" y="150" width="2" height="2" fill="red" />
-      <rect x="105" y="150" width="2" height="2" fill="red" />
-      <rect x="87" y="153" width="2" height="2" fill="red" />
-      <rect x="94" y="153" width="2" height="2" fill="red" />
-      <rect x="101" y="153" width="2" height="2" fill="red" />
-      <rect x="108" y="153" width="2" height="2" fill="red" />
-      <rect x="91" y="156" width="2" height="2" fill="red" />
-      <rect x="98" y="156" width="2" height="2" fill="red" />
-      <rect x="105" y="156" width="2" height="2" fill="red" />
+      <rect x="87" y="147" width="2" height="2" fill="#4169E1" />
+      <rect x="94" y="147" width="2" height="2" fill="#4169E1" />
+      <rect x="101" y="147" width="2" height="2" fill="#4169E1" />
+      <rect x="108" y="147" width="2" height="2" fill="#4169E1" />
+      <rect x="91" y="150" width="2" height="2" fill="#4169E1" />
+      <rect x="98" y="150" width="2" height="2" fill="#4169E1" />
+      <rect x="105" y="150" width="2" height="2" fill="#4169E1" />
+      <rect x="87" y="153" width="2" height="2" fill="#4169E1" />
+      <rect x="94" y="153" width="2" height="2" fill="#4169E1" />
+      <rect x="101" y="153" width="2" height="2" fill="#4169E1" />
+      <rect x="108" y="153" width="2" height="2" fill="#4169E1" />
+      <rect x="91" y="156" width="2" height="2" fill="#4169E1" />
+      <rect x="98" y="156" width="2" height="2" fill="#4169E1" />
+      <rect x="105" y="156" width="2" height="2" fill="#4169E1" />
 
       <text
         fill="white"
