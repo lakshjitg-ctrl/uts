@@ -33,7 +33,7 @@ const linesData = Array.from({ length: numLines }).map((_, i) => {
 }).flat();
 
 const numStars = 17;
-const starRadius = 69;
+const starRadius = 68;
 const starSize = 5;
 
 const stars = Array.from({ length: numStars }).map((_, i) => {
