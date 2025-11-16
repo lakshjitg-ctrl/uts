@@ -98,12 +98,12 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
        <path d="M100 100 l-10 10 l10 10 l10-10 Z" fill="#D43535"/>
        <path d="M 100 87 a 3 3 0 0 1 0 6 a 3 3 0 0 1 0 -6" fill="red" />
 
-      <text fill="white" fontSize="16" fontWeight="bold">
+      <text fill="white" fontSize="23" fontWeight="bold">
         <textPath href="#leftCurve" startOffset="50%" textAnchor="middle">
           भारतीय रेल
         </textPath>
       </text>
-      <text fill="white" fontSize="16" fontWeight="bold" letterSpacing="1.5">
+      <text fill="white" fontSize="23" fontWeight="bold" letterSpacing="1.5">
         <textPath href="#rightCurve" startOffset="50%" textAnchor="middle">
           INDIAN RAILWAYS
         </textPath>
