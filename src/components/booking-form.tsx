@@ -15,7 +15,7 @@ import {
   FormItem,
   FormMessage,
 } from '@/components/ui/form';
-import { Combobox } from '@/components/ui/combobox';
+import { Input } from '@/components/ui/input';
 import { stations } from '@/lib/stations';
 import { useToast } from '@/hooks/use-toast';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
@@ -33,11 +33,6 @@ const formSchema = z.object({
 export default function BookingForm() {
   const router = useRouter();
   const { toast } = useToast();
-
-  const stationOptions = useMemo(() => 
-    stations.map((s) => ({ value: s.code, label: `${s.name} (${s.code})` })),
-    []
-  );
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -57,23 +52,14 @@ export default function BookingForm() {
   };
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    const fromStation = stations.find(s => s.code === values.from);
-    const toStation = stations.find(s => s.code === values.to);
+    const fromStation = stations.find(s => s.name.toLowerCase() === values.from.toLowerCase() || s.code.toLowerCase() === values.from.toLowerCase());
+    const toStation = stations.find(s => s.name.toLowerCase() === values.to.toLowerCase() || s.code.toLowerCase() === values.to.toLowerCase());
 
-    if (!fromStation || !toStation) {
-        toast({
-            variant: "destructive",
-            title: "Invalid stations",
-            description: "Please select valid departure and destination stations.",
-        });
-        return;
-    }
-    
     const params = new URLSearchParams({
-      from: fromStation.code,
-      to: toStation.code,
-      fromName: fromStation.name,
-      toName: toStation.name,
+      from: fromStation?.code || values.from,
+      to: toStation?.code || values.to,
+      fromName: fromStation?.name || values.from,
+      toName: toStation?.name || values.to,
     });
     router.push(`/book?${params.toString()}`);
   }
@@ -95,7 +81,7 @@ export default function BookingForm() {
             <FormItem className="space-y-3 pb-2">
               <FormControl>
                 <RadioGroup
-                  onValueChange={field.onChange}
+                  onValueValueChange={field.onChange}
                   defaultValue={field.value}
                   className="flex justify-around"
                 >
@@ -125,15 +111,9 @@ export default function BookingForm() {
                 name="from"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <Combobox
-                      options={stationOptions}
-                      value={field.value}
-                      onChange={field.onChange}
-                      placeholder="Depart from"
-                      searchPlaceholder="Search station..."
-                      emptyPlaceholder="No station found."
-                      className="text-center"
-                    />
+                    <FormControl>
+                      <Input placeholder="Depart from" {...field} className="text-center" />
+                    </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -150,15 +130,9 @@ export default function BookingForm() {
                 name="to"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <Combobox
-                      options={stationOptions}
-                      value={field.value}
-                      onChange={field.onChange}
-                      placeholder="Going to"
-                      searchPlaceholder="Search station..."
-                      emptyPlaceholder="No station found."
-                      className="text-center"
-                    />
+                     <FormControl>
+                      <Input placeholder="Going to" {...field} className="text-center" />
+                    </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
