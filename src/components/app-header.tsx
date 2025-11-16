@@ -23,10 +23,10 @@ export default function AppHeader({ showBackButton = false, variant = 'default',
            <div className="flex items-center gap-3">
              {showBackButton ? (
                 <Button variant="ghost" size="icon" className="-ml-2" onClick={() => router.back()}>
-                  <CrisLogo className="w-10 h-10" />
+                  <CrisLogo className="w-12 h-12" />
                 </Button>
               ) : (
-                <CrisLogo className="w-10 h-10" />
+                <CrisLogo className="w-12 h-12" />
               )}
            </div>
            <div className="flex-1 overflow-hidden whitespace-nowrap text-center">

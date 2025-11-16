@@ -9,7 +9,7 @@ const CrisLogo = ({ className }: { className?: string }) => {
       className={cn(className)}
       fontFamily="sans-serif"
     >
-      <rect width="100" height="100" rx="10" fill="#E7F0FF" />
+      <circle cx="50" cy="50" r="50" fill="white" />
       <text
         x="50"
         y="40"
