@@ -95,14 +95,19 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <circle cx="100" cy="100" r="25" fill="#D43535" />
       <circle cx="100" cy="100" r="20" fill="none" stroke="white" strokeWidth="2" />
       <circle cx="100" cy="100" r="15" fill="white" />
-      <path d="M100 100 m -5 -5 l 5 -5 l 5 5 l -5 5 z" fill="#D43535" />
-      
-      <path d="M100 95 a 5 5 0 0 1 0 10 a 5 5 0 0 1 0 -10 M 97 100 a 3 3 0 0 1 6 0" fill="#D43535" />
-      <polygon points="55,150 75,140 75,90" fill="white" stroke="#D43535" strokeWidth="1.5" />
-      <line x1="55" y1="145" x2="75" y2="140" stroke="#D43535" strokeWidth="1.5" />
-      <line x1="55" y1="141" x2="75" y2="140" stroke="#D43535" strokeWidth="1.5" />
-      <line x1="55" y1="137" x2="75" y2="140" stroke="#D43535" strokeWidth="1.5" />
+       <path d="M100 100 l-10 10 l10 10 l10-10 Z" fill="#D43535"/>
       <polygon points="67,117 71,121 74,125 71,121" fill="#D43535" />
+
+      <text fill="white" fontSize="16" fontWeight="bold">
+        <textPath href="#leftCurve" startOffset="50%" textAnchor="middle">
+          भारतीय रेल
+        </textPath>
+      </text>
+      <text fill="white" fontSize="16" fontWeight="bold" letterSpacing="1.5">
+        <textPath href="#rightCurve" startOffset="50%" textAnchor="middle">
+          INDIAN RAILWAYS
+        </textPath>
+      </text>
     </svg>
   );
 };
