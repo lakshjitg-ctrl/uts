@@ -97,6 +97,9 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <circle cx="100" cy="100" r="13" fill="white" />
        <path d="M 100 87 a 3 3 0 0 1 0 6 a 3 3 0 0 1 0 -6" fill="red" />
 
+      <rect x="79.5" y="122" width="7" height="7" fill="#D43535" />
+      <rect x="113.5" y="122" width="7" height="7" fill="#D43535" />
+
       <text fill="white" fontSize="23" fontWeight="bold">
         <textPath href="#leftCurve" startOffset="50%" textAnchor="middle">
           भारतीय रेल
