@@ -34,8 +34,8 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
   }).flat();
 
   const numStars = 17;
-  const starRadius = 58;
-  const starSize = 3;
+  const starRadius = 72;
+  const starSize = 4;
   const stars = Array.from({ length: numStars }).map((_, i) => {
     const angle = (i / numStars) * 2 * Math.PI - Math.PI / 2;
     const cx = center + starRadius * Math.cos(angle);
