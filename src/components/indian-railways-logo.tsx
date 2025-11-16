@@ -1,5 +1,4 @@
 
-
 import { cn } from "@/lib/utils";
 
 const IndianRailwaysLogo = ({ className }: { className?: string }) => {
@@ -97,6 +96,9 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <circle cx="100" cy="100" r="13" fill="white" />
 
       <polygon points="57,150 77,140 77,90" fill="white" stroke="red" strokeWidth="1" />
+      <line x1="57" y1="145" x2="77" y2="140" stroke="red" strokeWidth="1" />
+      <line x1="57" y1="139" x2="77" y2="140" stroke="red" strokeWidth="1" />
+      <line x1="57" y1="133" x2="77" y2="140" stroke="red" strokeWidth="1" />
 
       <rect x="81.5" y="120" width="7" height="7" fill="#D43535" />
       <rect x="111.5" y="120" width="7" height="7" fill="#D43535" />
