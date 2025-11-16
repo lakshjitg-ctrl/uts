@@ -18,8 +18,8 @@ export default function AppHeader({ showBackButton = false, variant = 'default',
   if (plain) {
     return (
        <header className="bg-white h-16 max-w-md mx-auto relative shadow-sm">
-         <div className="absolute top-1/2 -translate-y-1/2 -left-5 w-10 h-10 bg-muted/40 rounded-full shadow-inner-lg"></div>
-         <div className="absolute top-1/2 -translate-y-1/2 -right-5 w-10 h-10 bg-muted/40 rounded-full shadow-inner-lg"></div>
+         <div className="absolute top-1/2 -translate-y-1/2 -left-5 w-10 h-10 bg-muted/40 rounded-full shadow-[inset_0_0_8px_rgba(0,0,0,0.1)]"></div>
+         <div className="absolute top-1/2 -translate-y-1/2 -right-5 w-10 h-10 bg-muted/40 rounded-full shadow-[inset_0_0_8px_rgba(0,0,0,0.1)]"></div>
        </header>
     )
   }
