@@ -5,8 +5,8 @@ import { Card, CardContent } from './ui/card';
 import { stations } from '@/lib/stations';
 import React from 'react';
 
-const StationInfo = ({ direction, stationCode }: { direction: 'S' | 'D', stationCode: string}) => {
-    const station = stations.find(s => s.code === stationCode) || { name: stationCode, hindiName: stationCode, code: stationCode};
+const StationInfo = ({ direction, stationName }: { direction: 'S' | 'D', stationName: string}) => {
+    const station = stations.find(s => s.name === stationName) || { name: stationName, hindiName: stationName, code: stationName};
     return (
         <div className="flex items-start gap-2">
             <div className={`w-6 h-6 rounded-full flex items-center justify-center text-white font-bold text-lg flex-shrink-0 ${direction === 'S' ? 'bg-pink-600' : 'bg-pink-600'}`}>
@@ -71,8 +71,8 @@ const TicketView = React.memo(({ ticket }: { ticket: Ticket }) => {
             <hr className="border-t border-black" />
 
             <div className="space-y-3">
-                <StationInfo direction="S" stationCode={fromStation.code} />
-                <StationInfo direction="D" stationCode={toStation.code} />
+                <StationInfo direction="S" stationName={ticket.fromStation} />
+                <StationInfo direction="D" stationName={ticket.toStation} />
             </div>
             
             <div className="text-xs">

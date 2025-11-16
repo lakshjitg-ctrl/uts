@@ -2,6 +2,8 @@ export interface Station {
   code: string;
   name: string;
   hindiName: string;
+  lat: number;
+  lon: number;
 }
 
 export interface Ticket {

@@ -15,6 +15,7 @@ import { SimpleSelect } from '@/components/ui/simple-select';
 import type { Ticket as TicketType } from '@/lib/types';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
+import { stations } from '@/lib/stations';
 
 const formSchema = z.object({
   adult: z.string(),
@@ -25,13 +26,40 @@ const formSchema = z.object({
   paymentType: z.string(),
 });
 
+function getDistance(lat1: number, lon1: number, lat2: number, lon2: number) {
+  const R = 6371; // Radius of the earth in km
+  const dLat = deg2rad(lat2-lat1);
+  const dLon = deg2rad(lon2-lon1); 
+  const a = 
+    Math.sin(dLat/2) * Math.sin(dLat/2) +
+    Math.cos(deg2rad(lat1)) * Math.cos(deg2rad(lat2)) * 
+    Math.sin(dLon/2) * Math.sin(dLon/2)
+    ; 
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)); 
+  const d = R * c; // Distance in km
+  return d;
+}
+
+function deg2rad(deg: number) {
+  return deg * (Math.PI/180)
+}
+
 function BookPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { addTicket } = useBookingHistory();
 
-  const from = searchParams.get('fromName') || 'N/A';
-  const to = searchParams.get('toName') || 'N/A';
+  const fromCode = searchParams.get('from');
+  const toCode = searchParams.get('to');
+  const fromName = searchParams.get('fromName') || 'N/A';
+  const toName = searchParams.get('toName') || 'N/A';
+
+  const fromStation = stations.find(s => s.code === fromCode);
+  const toStation = stations.find(s => s.code === toCode);
+  
+  const distance = (fromStation && toStation) 
+    ? getDistance(fromStation.lat, fromStation.lon, toStation.lat, toStation.lon) 
+    : Math.floor(Math.random() * (500 - 20 + 1)) + 20;
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -46,8 +74,6 @@ function BookPageContent() {
   });
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
-    const distance = Math.floor(Math.random() * (500 - 20 + 1)) + 20;
-    
     let baseFare = distance * 0.35;
     if (values.trainType === 'MAIL/EXPRESS') baseFare *= 1.2;
     if (values.trainType === 'SUPERFAST') baseFare *= 1.5;
@@ -71,8 +97,8 @@ function BookPageContent() {
       id: uuidv4(),
       utsNumber: generateUtsNumber(),
       bookingTime: new Date().toISOString(),
-      fromStation: from,
-      toStation: to,
+      fromStation: fromName,
+      toStation: toName,
       adults: adultCount,
       children: childCount,
       class: values.class as 'SECOND' | 'FIRST',
@@ -91,7 +117,6 @@ function BookPageContent() {
   const totalPassengers = adultCount + childCount;
 
   // Mock fare calculation for display
-  const distance = 120;
   let baseFare = distance * 0.35;
   if (form.watch('trainType') === 'MAIL/EXPRESS') baseFare *= 1.2;
   if (form.watch('trainType') === 'SUPERFAST') baseFare *= 1.5;
@@ -109,8 +134,8 @@ function BookPageContent() {
           </CardHeader>
           <CardContent className="p-4 space-y-2">
             <div className="flex justify-between">
-              <p className="font-semibold">From: {from}</p>
-              <p className="font-semibold">To: {to}</p>
+              <p className="font-semibold">From: {fromName}</p>
+              <p className="font-semibold">To: {toName}</p>
             </div>
             <p className="text-sm text-muted-foreground">Total Passengers: {totalPassengers}</p>
           </CardContent>
