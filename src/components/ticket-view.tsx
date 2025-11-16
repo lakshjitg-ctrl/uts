@@ -35,6 +35,15 @@ const TicketView = React.memo(({ ticket }: { ticket: Ticket }) => {
           default: return name;
       }
   }
+  
+  const journeyTypeHindiName = (name: string) => {
+      switch(name) {
+          case 'JOURNEY': return 'यात्रा';
+          case 'RETURN': return 'वापसी';
+          case 'PLATFORM': return 'प्लेटफार्म';
+          default: return name;
+      }
+  }
 
   const generateIrNumber = () => {
     const randomNumbers = Math.floor(10 + Math.random() * 90);
@@ -60,7 +69,8 @@ const TicketView = React.memo(({ ticket }: { ticket: Ticket }) => {
                     <p className="font-bold">UTS No: {ticket.utsNumber}</p>
                 </div>
                 <div className="w-1/3 text-center font-bold">
-                    <p className="font-bold">{ticket.journeyType}</p>
+                    <p className="font-devanagari">{journeyTypeHindiName(ticket.journeyType)}</p>
+                    <p className="font-bold -mt-1">{ticket.journeyType}</p>
                 </div>
                 <div className="w-1/3 text-right">
                     <p className="font-bold">{formattedBookingDate}</p>
@@ -72,30 +82,37 @@ const TicketView = React.memo(({ ticket }: { ticket: Ticket }) => {
 
             <div className="space-y-3">
                 <StationInfo direction="S" stationName={ticket.fromStation} />
-                <StationInfo direction="D" stationName={ticket.toStation} />
+                {ticket.journeyType !== 'PLATFORM' && <StationInfo direction="D" stationName={ticket.toStation} />}
             </div>
             
             <div className="text-xs">
                 <p className="font-bold">Adult: {ticket.adults} <span className="ml-4">Child: {ticket.children}</span></p>
             </div>
 
-            <div className="grid grid-cols-2 mt-2 text-sm">
-              <div>
-                  <p className="text-xs font-bold">CLASS</p>
-                  <p className="font-bold font-devanagari text-sm">{ticket.class === 'SECOND' ? 'द्वितीय' : 'प्रथम'}</p>
-                  <p className="font-bold text-sm -mt-1">{ticket.class}</p>
-              </div>
-               <div className="text-right">
-                  <p className="text-xs font-bold">TRAIN TYPE</p>
-                  <p className="font-bold font-devanagari text-sm">{trainTypeHindiName(ticket.trainType)}</p>
-                  <p className="font-bold text-sm -mt-1">{ticket.trainType.replace('MAIL/EXPRESS', 'MAIL/EXP')}</p>
-              </div>
-            </div>
+            {ticket.journeyType !== 'PLATFORM' && (
+                <div className="grid grid-cols-2 mt-2 text-sm">
+                <div>
+                    <p className="text-xs font-bold">CLASS</p>
+                    <p className="font-bold font-devanagari text-sm">{ticket.class === 'SECOND' ? 'द्वितीय' : 'प्रथम'}</p>
+                    <p className="font-bold text-sm -mt-1">{ticket.class}</p>
+                </div>
+                <div className="text-right">
+                    <p className="text-xs font-bold">TRAIN TYPE</p>
+                    <p className="font-bold font-devanagari text-sm">{trainTypeHindiName(ticket.trainType)}</p>
+                    <p className="font-bold text-sm -mt-1">{ticket.trainType.replace('MAIL/EXPRESS', 'MAIL/EXP')}</p>
+                </div>
+                </div>
+            )}
             
             <hr className="border-t border-black" />
             <div className="text-xs mt-2 space-y-1 text-left">
                 <p className="font-bold">SAC:{generateSacNumber()} IR:{generateIrNumber()}</p>
-                <p className="font-bold">Commence Journey Within 3Hrs or Dep. of First Train</p>
+                <p className="font-bold">
+                    {ticket.journeyType === 'PLATFORM' 
+                        ? 'Valid for 2 hours from time of issue.'
+                        : 'Commence Journey Within 3Hrs or Dep. of First Train'
+                    }
+                </p>
             </div>
             
             <hr className="border-t border-black" />
@@ -105,7 +122,7 @@ const TicketView = React.memo(({ ticket }: { ticket: Ticket }) => {
                     <p className="font-bold text-base">R{Math.floor(100000 + Math.random() * 900000)}</p>
                     <p className="font-bold">Booking Time: {formattedBookingTime}</p>
                 </div>
-                <p className="font-bold">Distance: {ticket.distance.toFixed(2)} KM</p>
+                {ticket.journeyType !== 'PLATFORM' && <p className="font-bold">Distance: {ticket.distance.toFixed(2)} KM</p>}
             </div>
         </div>
       </CardContent>

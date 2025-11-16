@@ -16,7 +16,7 @@ export interface Ticket {
   children: number;
   class: 'SECOND' | 'FIRST';
   trainType: 'ORDINARY' | 'MAIL/EXPRESS' | 'SUPERFAST';
-  journeyType: 'JOURNEY' | 'RETURN';
+  journeyType: 'JOURNEY' | 'RETURN' | 'PLATFORM';
   distance: number;
   amount: number;
 }
