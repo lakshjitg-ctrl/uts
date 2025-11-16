@@ -33,22 +33,22 @@ const numStars = 17;
 const starRadius = 69;
 const starSize = 5;
 const stars = Array.from({ length: numStars }).map((_, i) => {
-  const angle = (i / numStars) * 2 * Math.PI - Math.PI / 2;
-  const cx = center + starRadius * Math.cos(angle);
-  const cy = center + starRadius * Math.sin(angle);
-  
-  let points = "";
-  for (let j = 0; j < 5; j++) {
-      const outerAngle = angle + (j * 2 * Math.PI) / 5;
-      const innerAngle = outerAngle + Math.PI / 5;
-      const outerX = cx + starSize * Math.cos(outerAngle);
-      const outerY = cy + starSize * Math.sin(outerAngle);
-      const innerX = cx + (starSize/2) * Math.cos(innerAngle);
-      const innerY = cy + (starSize/2) * Math.sin(innerAngle);
-      points += `${Number(outerX.toFixed(3))},${Number(outerY.toFixed(3))} `;
-      points += `${Number(innerX.toFixed(3))},${Number(innerY.toFixed(3))} `;
-  }
-  return points.trim();
+    const angle = (i / numStars) * 2 * Math.PI - Math.PI / 2;
+    const cx = center + starRadius * Math.cos(angle);
+    const cy = center + starRadius * Math.sin(angle);
+
+    let points = "";
+    for (let j = 0; j < 5; j++) {
+        const outerAngle = angle + (j * 2 * Math.PI) / 5;
+        const innerAngle = outerAngle + Math.PI / 5;
+        const outerX = cx + starSize * Math.cos(outerAngle);
+        const outerY = cy + starSize * Math.sin(outerAngle);
+        const innerX = cx + (starSize / 2) * Math.cos(innerAngle);
+        const innerY = cy + (starSize / 2) * Math.sin(innerAngle);
+        points += `${Number(outerX.toFixed(3))},${Number(outerY.toFixed(3))} `;
+        points += `${Number(innerX.toFixed(3))},${Number(innerY.toFixed(3))} `;
+    }
+    return points.trim();
 });
 
 const IndianRailwaysLogo = ({ className }: { className?: string }) => {
@@ -96,7 +96,7 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <circle cx="100" cy="100" r="18" fill="none" stroke="white" strokeWidth="2" />
       <circle cx="100" cy="100" r="13" fill="white" />
       <circle cx="100" cy="82" r="6" fill="#D43535" stroke="white" strokeWidth="1" />
-      <rect x="98" y="72" width="4" height="10" fill="white" />
+      <rect x="98" y="72" width="4" height="10" fill="yellow" />
 
       <polygon points="57,150 77,140 77,90" fill="white" stroke="red" strokeWidth="1" />
       <line x1="57" y1="145" x2="77" y2="140" stroke="red" strokeWidth="1" />
