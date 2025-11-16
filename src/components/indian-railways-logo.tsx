@@ -33,6 +33,24 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
 
   }).flat();
 
+  const numStars = 17;
+  const starRadius = 62;
+  const starSize = 3;
+  const stars = Array.from({ length: numStars }).map((_, i) => {
+    const angle = (i / numStars) * 2 * Math.PI - Math.PI / 2;
+    const cx = center + starRadius * Math.cos(angle);
+    const cy = center + starRadius * Math.sin(angle);
+    
+    let points = "";
+    for (let j = 0; j < 5; j++) {
+        const outerAngle = angle + (j * 2 * Math.PI) / 5;
+        const innerAngle = outerAngle + Math.PI / 5;
+        points += `${cx + starSize * Math.cos(outerAngle)},${cy + starSize * Math.sin(outerAngle)} `;
+        points += `${cx + (starSize/2) * Math.cos(innerAngle)},${cy + (starSize/2) * Math.sin(innerAngle)} `;
+    }
+    return points;
+  });
+
   return (
     <svg
       viewBox="0 0 200 200"
@@ -67,6 +85,10 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
         />
       ))}
 
+      {stars.map((points, index) => (
+        <polygon key={index} points={points} fill="white" />
+      ))}
+
       <circle cx="100" cy="100" r="25" fill="#D43535" />
       <circle cx="100" cy="100" r="15" fill="white" />
       <circle cx="100" cy="80" r="6" fill="#D43535" stroke="white" strokeWidth="2" />
@@ -87,7 +109,7 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <rect x="113.5" y="122" width="7" height="7" fill="#D43535" />
       <rect x="82" y="124.5" width="2" height="2" fill="white" />
       <rect x="116" y="124.5" width="2" height="2" fill="white" />
-      <rect x="81" y="130" width="38" height="5" fill="white" stroke="#D43535" strokeWidth="1" />
+      <rect x="81" y="130" width="38" height="5" fill="white" />
       <circle cx="90" cy="132.5" r="4" fill="white" stroke="#D43535" strokeWidth="1" />
       <circle cx="110" cy="132.5" r="4" fill="white" stroke="#D43535" strokeWidth="1" />
       <rect x="81" y="139" width="38" height="7" fill="white" />
