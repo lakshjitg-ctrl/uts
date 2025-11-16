@@ -92,14 +92,26 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <circle cx="110" cy="132.5" r="4" fill="white" stroke="#D43535" strokeWidth="1" />
       <polygon points="81,146 119,146 100,156" fill="white" />
       <rect x="81" y="139" width="38" height="7" fill="white" />
-      <rect x="84" y="141" width="3" height="3" fill="#D43535" />
-      <rect x="88" y="141" width="3" height="3" fill="#D43535" />
-      <rect x="92" y="141" width="3" height="3" fill="#D43535" />
-      <rect x="96" y="141" width="3" height="3" fill="#D43535" />
-      <rect x="100" y="141" width="3" height="3" fill="#D43535" />
-      <rect x="104" y="141" width="3" height="3" fill="#D43535" />
-      <rect x="108" y="141" width="3" height="3" fill="#D43535" />
-      <rect x="112" y="141" width="3" height="3" fill="#D43535" />
+      
+      {/* Pattern on the triangle */}
+      {/* Row 1 */}
+      <rect x="88" y="147.5" width="1.5" height="1.5" fill="#D43535" />
+      <polygon points="92,149 94,149 93,147.5" fill="none" stroke="#D43535" strokeWidth="0.5" />
+      <rect x="96.5" y="147.5" width="1.5" height="1.5" fill="#D43535" />
+      <polygon points="100.5,149 102.5,149 101.5,147.5" fill="none" stroke="#D43535" strokeWidth="0.5" />
+      <rect x="105" y="147.5" width="1.5" height="1.5" fill="#D43535" />
+
+      {/* Row 2 */}
+      <polygon points="89.5,151.5 91.5,151.5 90.5,150" fill="none" stroke="#D43535" strokeWidth="0.5" />
+      <rect x="93.5" y="150" width="1.5" height="1.5" fill="#D43535" />
+      <polygon points="97.5,151.5 99.5,151.5 98.5,150" fill="none" stroke="#D43535" strokeWidth="0.5" />
+      <rect x="102" y="150" width="1.5" height="1.5" fill="#D43535" />
+      
+      {/* Row 3 */}
+      <rect x="91" y="152.5" width="1.5" height="1.5" fill="#D43535" />
+      <polygon points="95,154 97,154 96,152.5" fill="none" stroke="#D43535" strokeWidth="0.5" />
+      <rect x="99.5" y="152.5" width="1.5" height="1.5" fill="#D43535" />
+
     </svg>
   );
 };
