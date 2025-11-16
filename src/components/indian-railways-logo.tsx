@@ -104,40 +104,33 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <rect x="96" y="62" width="8" height="15" fill="white" />
 
       <polygon points="57,150 77,140 77,90" fill="white" stroke="red" strokeWidth="1" />
-      <line x1="57" y1="145" x2="77" y2="140" stroke="red" strokeWidth="1" />
-      <line x1="57" y1="139" x2="77" y2="140" stroke="red" strokeWidth="1" />
-      <line x1="57" y1="133" x2="77" y2="140" stroke="red" strokeWidth="1" />
+      <rect x="74" y="100" width="2" height="2" fill="red" />
+      <rect x="70" y="120" width="2" height="2" fill="red" />
+      <rect x="65" y="115" width="2" height="2" fill="red" />
+      <rect x="70" y="95" width="2" height="2" fill="red" />
+      <rect x="68" y="130" width="2" height="2" fill="red" />
+      <rect x="62" y="125" width="2" height="2" fill="red" />
+      
+      <circle cx="100" cy="100" r="85" fill="none" stroke="white" strokeWidth="2" />
 
-      <rect x="81.5" y="120" width="7" height="7" fill="#D43535" />
-      <rect x="111.5" y="120" width="7" height="7" fill="#D43535" />
-      <rect x="81" y="128" width="38" height="5" fill="white" stroke="red" strokeWidth="1" />
-      <circle cx="91" cy="130.5" r="4" fill="white" stroke="red" strokeWidth="1" />
-      <circle cx="109" cy="130.5" r="4" fill="white" stroke="red" strokeWidth="1" />
-      <rect x="81" y="142" width="38" height="5" fill="white" />
-      <rect x="83" y="143.5" width="2" height="2" fill="#D43535" />
-      <rect x="88" y="143.5" width="2" height="2" fill="#D43535" />
-      <rect x="93" y="143.5" width="2" height="2" fill="#D43535" />
-      <rect x="98" y="143.5" width="2" height="2" fill="#D43535" />
-      <rect x="103" y="143.5" width="2" height="2" fill="#D4T3535" />
-      <rect x="108" y="143.5" width="2" height="2" fill="#D43535" />
-      <rect x="113" y="143.5" width="2" height="2" fill="#D43535" />
-      <rect x="118" y="143.5" width="2" height="2" fill="#D43535" />
-      <polygon points="81,147 119,147 100,157" fill="white" />
-      <rect x="87" y="148.5" width="2" height="2" fill="#D43535" />
-      <rect x="94" y="148.5" width="2" height="2" fill="#D43535" />
-      <rect x="101" y="148.5" width="2" height="2" fill="#D43535" />
-      <rect x="108" y="148.5" width="2" height="2" fill="#D43535" />
-      <rect x="92" y="151.5" width="2" height="2" fill="#D43535" />
-      <rect x="103" y="151.5" width="2" height="2" fill="#D43535" />
-
-      <text fill="white" fontSize="23" fontWeight="bold">
+      <text
+        fill="white"
+        fontSize="16"
+        fontWeight="bold"
+        fontFamily="sans-serif"
+      >
         <textPath href="#leftCurve" startOffset="50%" textAnchor="middle">
-          भारतीय रेल
+          INDIAN
         </textPath>
       </text>
-      <text fill="white" fontSize="23" fontWeight="bold" letterSpacing="1.5">
+      <text
+        fill="white"
+        fontSize="16"
+        fontWeight="bold"
+        fontFamily="sans-serif"
+      >
         <textPath href="#rightCurve" startOffset="50%" textAnchor="middle">
-          INDIAN RAILWAYS
+          RAILWAYS
         </textPath>
       </text>
     </svg>
