@@ -132,7 +132,7 @@ export default function Home() {
           </div>
 
           <Card className="shadow-lg">
-            <CardHeader className="bg-[#FF8A3C] py-2 rounded-t-lg">
+            <CardHeader className="bg-gradient-to-r from-[#F15A29] to-[#FBB040] py-2 rounded-t-lg">
               <CardTitle className="text-sm font-bold text-center text-primary-foreground">NORMAL BOOKING</CardTitle>
             </CardHeader>
             <CardContent className="p-4">
