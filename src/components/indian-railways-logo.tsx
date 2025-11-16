@@ -137,6 +137,13 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <rect x="91" y="149" width="2" height="2" fill="red" />
       <rect x="98" y="149" width="2" height="2" fill="red" />
       <rect x="105" y="149" width="2" height="2" fill="red" />
+      <rect x="87" y="152" width="2" height="2" fill="red" />
+      <rect x="94" y="152" width="2" height="2" fill="red" />
+      <rect x="101" y="152" width="2" height="2" fill="red" />
+      <rect x="108" y="152" width="2" height="2" fill="red" />
+      <rect x="91" y="155" width="2" height="2" fill="red" />
+      <rect x="98" y="155" width="2" height="2" fill="red" />
+      <rect x="105" y="155" width="2" height="2" fill="red" />
 
       <text
         fill="white"
@@ -145,7 +152,7 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
         fontFamily="sans-serif"
       >
         <textPath href="#leftCurve" startOffset="50%" textAnchor="middle">
-          INDIAN
+          भारतीय रेल
         </textPath>
       </text>
       <text
@@ -155,7 +162,7 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
         fontFamily="sans-serif"
       >
         <textPath href="#rightCurve" startOffset="50%" textAnchor="middle">
-          RAILWAYS
+          INDIAN RAILWAYS
         </textPath>
       </text>
     </svg>
