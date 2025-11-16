@@ -91,6 +91,7 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <circle cx="90" cy="132.5" r="4" fill="white" stroke="#D43535" strokeWidth="1" />
       <circle cx="110" cy="132.5" r="4" fill="white" stroke="#D43535" strokeWidth="1" />
       <polygon points="81,146 119,146 100,156" fill="white" />
+      <rect x="81" y="139" width="38" height="7" fill="white" />
     </svg>
   );
 };
