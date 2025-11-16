@@ -103,6 +103,9 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <rect x="96" y="62" width="8" height="15" fill="white" />
 
       <polygon points="57,150 77,140 77,90" fill="white" stroke="red" strokeWidth="1" />
+      <line x1="57" y1="145" x2="77" y2="140" stroke="red" strokeWidth="1" />
+      <line x1="57" y1="139" x2="77" y2="140" stroke="red" strokeWidth="1" />
+      <line x1="57" y1="133" x2="77" y2="140" stroke="red" strokeWidth="1" />
       <rect x="74" y="100" width="2" height="2" fill="red" />
       <rect x="70" y="120" width="2" height="2" fill="red" />
       <rect x="65" y="115" width="2" height="2" fill="red" />
