@@ -18,9 +18,10 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover"
+import type { Station } from "@/lib/types"
 
 type ComboboxProps = {
-  options: { value: string; label: string }[]
+  options: Station[]
   value?: string
   onChange: (value: string) => void
   placeholder: string
@@ -40,12 +41,12 @@ export function Combobox({
 }: ComboboxProps) {
   const [open, setOpen] = React.useState(false)
 
-  const selectedOption = options.find((option) => option.value.toLowerCase() === value?.toLowerCase());
+  const selectedOption = options.find((option) => option.code.toLowerCase() === value?.toLowerCase());
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
-        <div className={cn("relative w-full", className)}>
+        <div className={cn("relative w-full text-center", className)}>
             <div className="text-xs text-muted-foreground">{selectedOption ? placeholder : <>&nbsp;</>}</div>
             <Button
               variant="link"
@@ -54,12 +55,12 @@ export function Combobox({
               className={cn("w-full justify-center p-0 h-auto text-xl font-bold text-foreground", !value && "text-muted-foreground")}
             >
               {value
-                ? selectedOption?.value
+                ? selectedOption?.code
                 : "STN"}
               
             </Button>
-            <div className="text-xs text-muted-foreground">
-             {selectedOption ? selectedOption.label.split('(')[0].trim() : "Station Name"}
+            <div className="text-xs text-muted-foreground truncate">
+             {selectedOption ? selectedOption.name.split('(')[0].trim() : "Station Name"}
             </div>
              <hr className="mt-1" />
         </div>
@@ -72,20 +73,23 @@ export function Combobox({
             <CommandGroup>
               {options.map((option) => (
                 <CommandItem
-                  key={option.value}
-                  value={option.label}
+                  key={option.code}
+                  value={`${option.name} ${option.code} ${option.hindiName}`}
                   onSelect={() => {
-                    onChange(option.value)
+                    onChange(option.code)
                     setOpen(false)
                   }}
                 >
                   <Check
                     className={cn(
                       "mr-2 h-4 w-4",
-                      value && value.toLowerCase() === option.value.toLowerCase() ? "opacity-100" : "opacity-0"
+                      value && value.toLowerCase() === option.code.toLowerCase() ? "opacity-100" : "opacity-0"
                     )}
                   />
-                  {option.label}
+                  <div className="flex justify-between w-full">
+                    <span>{option.name} ({option.code})</span>
+                    <span className="font-devanagari text-muted-foreground">{option.hindiName}</span>
+                  </div>
                 </CommandItem>
               ))}
             </CommandGroup>

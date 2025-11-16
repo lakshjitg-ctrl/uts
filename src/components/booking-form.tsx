@@ -14,11 +14,11 @@ import {
   FormItem,
   FormMessage,
 } from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
 import { stations } from '@/lib/stations';
 import { useToast } from '@/hooks/use-toast';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
+import { Combobox } from './ui/combobox';
 
 const formSchema = z.object({
   bookingType: z.enum(['paperless', 'paper']),
@@ -51,14 +51,23 @@ export default function BookingForm() {
   };
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    const fromStation = stations.find(s => s.name.toLowerCase() === values.from.toLowerCase() || s.code.toLowerCase() === values.from.toLowerCase());
-    const toStation = stations.find(s => s.name.toLowerCase() === values.to.toLowerCase() || s.code.toLowerCase() === values.to.toLowerCase());
+    const fromStation = stations.find(s => s.code.toLowerCase() === values.from.toLowerCase());
+    const toStation = stations.find(s => s.code.toLowerCase() === values.to.toLowerCase());
+
+    if (!fromStation || !toStation) {
+      toast({
+        variant: 'destructive',
+        title: 'Invalid Station',
+        description: 'Please select valid stations from the list.',
+      })
+      return;
+    }
 
     const params = new URLSearchParams({
-      from: fromStation?.code || values.from,
-      to: toStation?.code || values.to,
-      fromName: fromStation?.name || values.from,
-      toName: toStation?.name || values.to,
+      from: fromStation.code,
+      to: toStation.code,
+      fromName: fromStation.name,
+      toName: toStation.name,
     });
     router.push(`/book?${params.toString()}`);
   }
@@ -111,7 +120,14 @@ export default function BookingForm() {
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
                     <FormControl>
-                      <Input placeholder="Depart from" {...field} className="text-center" />
+                      <Combobox
+                        options={stations}
+                        value={field.value}
+                        onChange={field.onChange}
+                        placeholder="Depart From"
+                        searchPlaceholder="Search station..."
+                        emptyPlaceholder="No station found."
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -130,7 +146,14 @@ export default function BookingForm() {
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
                      <FormControl>
-                      <Input placeholder="Going to" {...field} className="text-center" />
+                       <Combobox
+                        options={stations}
+                        value={field.value}
+                        onChange={field.onChange}
+                        placeholder="Going To"
+                        searchPlaceholder="Search station..."
+                        emptyPlaceholder="No station found."
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
