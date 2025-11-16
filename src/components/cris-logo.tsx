@@ -12,8 +12,8 @@ const CrisLogo = ({ className }: { className?: string }) => {
       <circle cx="50" cy="50" r="50" fill="white" />
       <text
         x="50"
-        y="40"
-        fontSize="28"
+        y="42"
+        fontSize="32"
         fill="#0053A0"
         textAnchor="middle"
         fontWeight="bold"
@@ -22,8 +22,8 @@ const CrisLogo = ({ className }: { className?: string }) => {
       </text>
       <text
         x="50"
-        y="75"
-        fontSize="28"
+        y="80"
+        fontSize="32"
         fill="#0053A0"
         textAnchor="middle"
         fontWeight="bold"
