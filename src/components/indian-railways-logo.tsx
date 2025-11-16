@@ -33,7 +33,7 @@ const lines = Array.from({ length: numLines }).map((_, i) => {
 }).flat();
 
 const numStars = 17;
-const starRadius = 69.5;
+const starRadius = 69;
 const starSize = 5;
 const stars = Array.from({ length: numStars }).map((_, i) => {
   const angle = (i / numStars) * 2 * Math.PI - Math.PI / 2;
