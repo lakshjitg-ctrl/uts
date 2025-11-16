@@ -44,10 +44,14 @@ const stars = Array.from({ length: numStars }).map((_, i) => {
   for (let j = 0; j < 5; j++) {
       const outerAngle = angle + (j * 2 * Math.PI) / 5;
       const innerAngle = outerAngle + Math.PI / 5;
-      points += `${cx + starSize * Math.cos(outerAngle)},${cy + starSize * Math.sin(outerAngle)} `;
-      points += `${cx + (starSize/2) * Math.cos(innerAngle)},${cy + (starSize/2) * Math.sin(innerAngle)} `;
+      const outerX = cx + starSize * Math.cos(outerAngle);
+      const outerY = cy + starSize * Math.sin(outerAngle);
+      const innerX = cx + (starSize/2) * Math.cos(innerAngle);
+      const innerY = cy + (starSize/2) * Math.sin(innerAngle);
+      points += `${Number(outerX.toFixed(3))},${Number(outerY.toFixed(3))} `;
+      points += `${Number(innerX.toFixed(3))},${Number(innerY.toFixed(3))} `;
   }
-  return points;
+  return points.trim();
 });
 
 const IndianRailwaysLogo = ({ className }: { className?: string }) => {
