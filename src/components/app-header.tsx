@@ -17,7 +17,7 @@ export default function AppHeader({ showBackButton = false, variant = 'default',
 
   if (plain) {
     return (
-       <header className="bg-white shadow-md sticky top-0 z-10">
+       <header className="bg-white shadow-md sticky top-0 z-10 relative">
          <div className="container mx-auto px-4 h-16 flex items-center justify-between overflow-hidden">
            <div className="flex items-center gap-3">
              {showBackButton ? (
@@ -33,6 +33,8 @@ export default function AppHeader({ showBackButton = false, variant = 'default',
            </div>
             <IndianRailwaysLogo className="w-10 h-10" />
          </div>
+         <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-background shadow-inner"></div>
+         <div className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-background shadow-inner"></div>
        </header>
     )
   }
