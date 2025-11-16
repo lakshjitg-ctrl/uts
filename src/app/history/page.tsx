@@ -69,7 +69,7 @@ const TicketItem = React.memo(({ ticket }: { ticket: Ticket }) => {
             </Button>
           </Link>
           <div className="border-l">
-            <Button variant="ghost" className="w-full justify-center rounded-none font-bold h-9 bg-[#F15A29] hover:bg-[#F15A29]/90 text-primary-foreground">
+            <Button variant="ghost" className="w-full justify-center rounded-none font-bold h-9 bg-gradient-to-r from-[#F15A29] to-[#FBB040] text-primary-foreground">
               <Search className="mr-2 h-4 w-4" /> SHOW TICKET
             </Button>
           </div>
