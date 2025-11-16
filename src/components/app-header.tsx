@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { Button } from './ui/button';
 import { cn } from '@/lib/utils';
 import IndianRailwaysLogo from './indian-railways-logo';
+import CrisLogo from './cris-logo';
 
 type AppHeaderProps = {
   showBackButton?: boolean;
@@ -22,13 +23,13 @@ export default function AppHeader({ showBackButton = false, variant = 'default',
            <div className="flex items-center gap-3">
              {showBackButton ? (
                 <Button variant="ghost" size="icon" className="-ml-2" onClick={() => router.back()}>
-                  <ArrowLeft className="h-6 w-6 text-black" />
+                  <CrisLogo className="w-10 h-10" />
                 </Button>
               ) : (
-                <IndianRailwaysLogo className="w-10 h-10" />
+                <CrisLogo className="w-10 h-10" />
               )}
            </div>
-           <div className="flex-1 overflow-hidden whitespace-nowrap">
+           <div className="flex-1 overflow-hidden whitespace-nowrap text-center">
             <h1 className="text-lg font-semibold text-black inline-block animate-marquee">IR unreserved Ticket</h1>
            </div>
             <IndianRailwaysLogo className="w-10 h-10" />
