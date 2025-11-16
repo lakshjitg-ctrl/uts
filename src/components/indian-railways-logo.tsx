@@ -1,56 +1,56 @@
 
 import { cn } from "@/lib/utils";
 
+const whiteCircleRadius = 48;
+const redCircleRadius = 23;
+const center = 100;
+const numLines = 9;
+const lines = Array.from({ length: numLines }).map((_, i) => {
+  const y = center - whiteCircleRadius + ((whiteCircleRadius * 2) / (numLines + 1)) * (i + 1);
+  
+  // Full width of the line across the white circle
+  const full_x_offset = Math.sqrt(whiteCircleRadius*whiteCircleRadius - (y-center)*(y-center));
+  const full_x1 = center - full_x_offset;
+  const full_x2 = center + full_x_offset;
+
+  // Check if the line is outside the inner red circle's vertical bounds
+  if (y < center - redCircleRadius || y > center + redCircleRadius) {
+    return [{ y, x1: full_x1, x2: full_x2 }];
+  }
+
+  // Line is inside the red circle's vertical bounds, so we need to split it
+  const red_x_offset = Math.sqrt(redCircleRadius*redCircleRadius - (y-center)*(y-center));
+  const segment1_x1 = full_x1;
+  const segment1_x2 = center - red_x_offset;
+  const segment2_x1 = center + red_x_offset;
+  const segment2_x2 = full_x2;
+
+  return [
+      { y, x1: segment1_x1, x2: segment1_x2 },
+      { y, x1: segment2_x1, x2: segment2_x2 }
+  ];
+
+}).flat();
+
+const numStars = 17;
+const starRadius = 72;
+const starSize = 4;
+const stars = Array.from({ length: numStars }).map((_, i) => {
+  const angle = (i / numStars) * 2 * Math.PI - Math.PI / 2;
+  const cx = center + starRadius * Math.cos(angle);
+  const cy = center + starRadius * Math.sin(angle);
+  
+  let points = "";
+  for (let j = 0; j < 5; j++) {
+      const outerAngle = angle + (j * 2 * Math.PI) / 5;
+      const innerAngle = outerAngle + Math.PI / 5;
+      points += `${cx + starSize * Math.cos(outerAngle)},${cy + starSize * Math.sin(outerAngle)} `;
+      points += `${cx + (starSize/2) * Math.cos(innerAngle)},${cy + (starSize/2) * Math.sin(innerAngle)} `;
+  }
+  return points;
+});
+
 const IndianRailwaysLogo = ({ className }: { className?: string }) => {
-  const whiteCircleRadius = 48;
-  const redCircleRadius = 23;
-  const center = 100;
-  const numLines = 9;
-  const lines = Array.from({ length: numLines }).map((_, i) => {
-    const y = center - whiteCircleRadius + ((whiteCircleRadius * 2) / (numLines + 1)) * (i + 1);
-    
-    // Full width of the line across the white circle
-    const full_x_offset = Math.sqrt(whiteCircleRadius*whiteCircleRadius - (y-center)*(y-center));
-    const full_x1 = center - full_x_offset;
-    const full_x2 = center + full_x_offset;
-
-    // Check if the line is outside the inner red circle's vertical bounds
-    if (y < center - redCircleRadius || y > center + redCircleRadius) {
-      return [{ y, x1: full_x1, x2: full_x2 }];
-    }
-
-    // Line is inside the red circle's vertical bounds, so we need to split it
-    const red_x_offset = Math.sqrt(redCircleRadius*redCircleRadius - (y-center)*(y-center));
-    const segment1_x1 = full_x1;
-    const segment1_x2 = center - red_x_offset;
-    const segment2_x1 = center + red_x_offset;
-    const segment2_x2 = full_x2;
-
-    return [
-        { y, x1: segment1_x1, x2: segment1_x2 },
-        { y, x1: segment2_x1, x2: segment2_x2 }
-    ];
-
-  }).flat();
-
-  const numStars = 17;
-  const starRadius = 72;
-  const starSize = 4;
-  const stars = Array.from({ length: numStars }).map((_, i) => {
-    const angle = (i / numStars) * 2 * Math.PI - Math.PI / 2;
-    const cx = center + starRadius * Math.cos(angle);
-    const cy = center + starRadius * Math.sin(angle);
-    
-    let points = "";
-    for (let j = 0; j < 5; j++) {
-        const outerAngle = angle + (j * 2 * Math.PI) / 5;
-        const innerAngle = outerAngle + Math.PI / 5;
-        points += `${cx + starSize * Math.cos(outerAngle)},${cy + starSize * Math.sin(outerAngle)} `;
-        points += `${cx + (starSize/2) * Math.cos(innerAngle)},${cy + (starSize/2) * Math.sin(innerAngle)} `;
-    }
-    return points;
-  });
-
   return (
     <svg
       viewBox="0 0 200 200"
@@ -110,7 +110,7 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <rect x="88" y="143.5" width="2" height="2" fill="#D43535" />
       <rect x="93" y="143.5" width="2" height="2" fill="#D43535" />
       <rect x="98" y="143.5" width="2" height="2" fill="#D43535" />
-      <rect x="103" y="143.5" width="2" height="2" fill="#D43535" />
+      <rect x="103" y="143.5" width="2" height="2" fill="#D4LKO535" />
       <rect x="108" y="143.5" width="2" height="2" fill="#D43535" />
       <rect x="113" y="143.5" width="2" height="2" fill="#D43535" />
       <rect x="118" y="143.5" width="2" height="2" fill="#D43535" />
