@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils";
 
 const IndianRailwaysLogo = ({ className }: { className?: string }) => {
   const whiteCircleRadius = 48;
-  const redCircleRadius = 25;
+  const redCircleRadius = 23;
   const center = 100;
   const numLines = 9;
   const lines = Array.from({ length: numLines }).map((_, i) => {
@@ -92,9 +92,9 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       ))}
 
       <circle cx="100" cy="100" r="52" fill="none" stroke="white" strokeWidth="2" />
-      <circle cx="100" cy="100" r="25" fill="#D43535" />
-      <circle cx="100" cy="100" r="20" fill="none" stroke="white" strokeWidth="2" />
-      <circle cx="100" cy="100" r="15" fill="white" />
+      <circle cx="100" cy="100" r="23" fill="#D43535" />
+      <circle cx="100" cy="100" r="18" fill="none" stroke="white" strokeWidth="2" />
+      <circle cx="100" cy="100" r="13" fill="white" />
        <path d="M100 100 l-10 10 l10 10 l10-10 Z" fill="#D43535"/>
        <path d="M 100 87 a 3 3 0 0 1 0 6 a 3 3 0 0 1 0 -6" fill="red" />
 
