@@ -18,7 +18,7 @@ export default function AppHeader({ showBackButton = false, variant = 'default',
   if (plain) {
     return (
        <header className="bg-white shadow-md sticky top-0 z-10">
-         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+         <div className="container mx-auto px-4 h-16 flex items-center justify-between overflow-hidden">
            <div className="flex items-center gap-3">
              {showBackButton ? (
                 <Button variant="ghost" size="icon" className="-ml-2" onClick={() => router.back()}>
@@ -28,7 +28,9 @@ export default function AppHeader({ showBackButton = false, variant = 'default',
                 <IndianRailwaysLogo className="w-10 h-10" />
               )}
            </div>
-           <h1 className="text-lg font-semibold text-black">IR unreserved Ticket</h1>
+           <div className="flex-1 overflow-hidden whitespace-nowrap">
+            <h1 className="text-lg font-semibold text-black inline-block animate-marquee">IR unreserved Ticket</h1>
+           </div>
             <IndianRailwaysLogo className="w-10 h-10" />
          </div>
        </header>
