@@ -129,6 +129,13 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
           <rect x={82 + i * 4.5} y={141} width={2} height={2} fill="red" />
         </React.Fragment>
       ))}
+      <rect x="87" y="146" width="2" height="2" fill="red" />
+      <rect x="94" y="146" width="2" height="2" fill="red" />
+      <rect x="101" y="146" width="2" height="2" fill="red" />
+      <rect x="108" y="146" width="2" height="2" fill="red" />
+      <rect x="91" y="149" width="2" height="2" fill="red" />
+      <rect x="98" y="149" width="2" height="2" fill="red" />
+      <rect x="105" y="149" width="2" height="2" fill="red" />
 
       <text
         fill="white"
