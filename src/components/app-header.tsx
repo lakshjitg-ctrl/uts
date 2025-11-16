@@ -29,7 +29,7 @@ export default function AppHeader({ showBackButton = false, variant = 'default',
   return (
     <header className={cn(
       "shadow-md",
-      isDefaultVariant ? "bg-gradient-to-r from-[#F15A29] to-[#FBB040] text-primary-foreground" : "bg-white text-black"
+      "bg-gradient-to-r from-[#F15A29] to-[#FBB040] text-primary-foreground"
     )}>
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -45,7 +45,7 @@ export default function AppHeader({ showBackButton = false, variant = 'default',
             {!showBackButton && <p className="text-xs font-bold">IR Unreserved Ticketing</p>}
           </div>
         </div>
-        <div className={cn("flex items-center gap-2", isDefaultVariant ? "text-primary-foreground" : "text-black")}>
+        <div className={cn("flex items-center gap-2", "text-primary-foreground")}>
             <div className="flex flex-col items-center">
                 <span className="text-xs font-bold leading-none">GA</span>
                 <span className="text-sm font-bold font-devanagari leading-none">आ</span>
