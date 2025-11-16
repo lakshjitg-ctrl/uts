@@ -35,7 +35,7 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
   }).flat();
 
   const numStars = 17;
-  const starRadius = 62;
+  const starRadius = 58;
   const starSize = 3;
   const stars = Array.from({ length: numStars }).map((_, i) => {
     const angle = (i / numStars) * 2 * Math.PI - Math.PI / 2;
@@ -62,12 +62,12 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
         <path
           id="leftCurve"
           fill="none"
-          d="M 100, 170 A 70 70 0 0 1 100 30"
+          d="M 100, 175 A 75 75 0 0 1 100 25"
         />
         <path
           id="rightCurve"
           fill="none"
-          d="M 100, 30 A 70 70 0 0 1 100 170"
+          d="M 100, 25 A 75 75 0 0 1 100 175"
         />
       </defs>
       
@@ -96,7 +96,7 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <circle cx="100" cy="100" r="20" fill="none" stroke="white" strokeWidth="2" />
       <circle cx="100" cy="100" r="15" fill="white" />
        <path d="M100 100 l-10 10 l10 10 l10-10 Z" fill="#D43535"/>
-      <polygon points="67,117 71,121 74,125 71,121" fill="#D43535" />
+       <path d="M 100 87 a 3 3 0 0 1 0 6 a 3 3 0 0 1 0 -6" fill="red" />
 
       <text fill="white" fontSize="16" fontWeight="bold">
         <textPath href="#leftCurve" startOffset="50%" textAnchor="middle">
