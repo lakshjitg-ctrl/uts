@@ -100,6 +100,8 @@ const IndianRailwaysLogo = ({ className }: { className?: string }) => {
       <rect x="81.5" y="122" width="7" height="7" fill="#D43535" />
       <rect x="111.5" y="122" width="7" height="7" fill="#D43535" />
       <rect x="81" y="130" width="38" height="5" fill="white" stroke="red" strokeWidth="1" />
+      <circle cx="91" cy="132.5" r="4" fill="white" stroke="red" strokeWidth="1" />
+      <circle cx="109" cy="132.5" r="4" fill="white" stroke="red" strokeWidth="1" />
 
       <text fill="white" fontSize="23" fontWeight="bold">
         <textPath href="#leftCurve" startOffset="50%" textAnchor="middle">
