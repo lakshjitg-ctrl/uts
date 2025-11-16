@@ -1,6 +1,5 @@
 'use client';
 
-import { useMemo } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -81,7 +80,7 @@ export default function BookingForm() {
             <FormItem className="space-y-3 pb-2">
               <FormControl>
                 <RadioGroup
-                  onValueValueChange={field.onChange}
+                  onValueChange={field.onChange}
                   defaultValue={field.value}
                   className="flex justify-around"
                 >
