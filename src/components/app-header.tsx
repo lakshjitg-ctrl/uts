@@ -32,7 +32,7 @@ export default function AppHeader({ showBackButton = false, variant = 'default',
            <div className="flex-1 overflow-hidden whitespace-nowrap text-center">
             <h1 className="text-lg font-semibold text-black inline-block animate-marquee">IR unreserved Ticket</h1>
            </div>
-            <IndianRailwaysLogo className="w-10 h-10" />
+            <IndianRailwaysLogo className="w-8 h-8" />
          </div>
          <div className="absolute -left-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-background shadow-[inset_0_4px_6px_-1px_rgba(0,0,0,0.1)]"></div>
          <div className="absolute -right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-background shadow-[inset_0_4px_6px_-1px_rgba(0,0,0,0.1)]"></div>
@@ -52,7 +52,7 @@ export default function AppHeader({ showBackButton = false, variant = 'default',
               <ArrowLeft className="h-6 w-6 text-primary-foreground" />
             </Button>
           ) : (
-            <IndianRailwaysLogo className="w-10 h-10" />
+            <IndianRailwaysLogo className="w-8 h-8" />
           )}
           <div>
             <h1 className="text-xl font-bold tracking-tight leading-none text-primary-foreground">UTS</h1>
