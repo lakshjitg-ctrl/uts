@@ -208,5 +208,21 @@ export const stations: Station[] = [
   { code: 'SPJ', name: 'SAMASTIPUR JN', hindiName: 'समस्तीपुर जंक्शन', lat: 25.8569, lon: 85.7831 },
   { code: 'DBG', name: 'DARBHANGA JN', hindiName: 'दरभंगा जंक्शन', lat: 26.1593, lon: 85.8974 },
   { code: 'RXL', name: 'RAXAUL JN', hindiName: 'रक्सौल जंक्शन', lat: 26.9890, lon: 84.8510 },
-  { code: 'SHC', name: 'SAHARSA JN', hindiName: 'सहरसा जंक्शन', lat: 25.8821, lon: 86.6006 }
+  { code: 'SHC', name: 'SAHARSA JN', hindiName: 'सहरसा जंक्शन', lat: 25.8821, lon: 86.6006 },
+  // East Coast Railway - Khurda Road Division
+  { code: 'KUR', name: 'KHURDA ROAD JN', hindiName: 'खुर्दा रोड जंक्शन', lat: 20.1794, lon: 85.6289 },
+  { code: 'CTC', name: 'CUTTACK JN', hindiName: 'कटक जंक्शन', lat: 20.4776, lon: 85.8792 },
+  { code: 'BHC', name: 'BHADRAK', hindiName: 'भद्रक', lat: 21.0583, lon: 86.4950 },
+  { code: 'JJKR', name: 'JAJPUR KEONJHAR ROAD', hindiName: 'जाजपुर केन्दुझर रोड', lat: 20.9408, lon: 86.1367 },
+  // East Coast Railway - Waltair Division
+  { code: 'VZM', name: 'VIZIANAGARAM JN', hindiName: 'विजयनगरम जंक्शन', lat: 18.1095, lon: 83.3939 },
+  { code: 'CHE', name: 'SRIKAKULAM ROAD', hindiName: 'श्रीकाकुलम रोड', lat: 18.2833, lon: 83.8833 },
+  { code: 'PSA', name: 'PALASA', hindiName: 'पलासा', lat: 18.7700, lon: 84.4132 },
+  { code: 'RGDA', name: 'RAYAGADA', hindiName: 'रायगडा', lat: 19.1728, lon: 83.4144 },
+  // East Coast Railway - Sambalpur Division
+  { code: 'SBP', name: 'SAMBALPUR JN', hindiName: 'संबलपुर जंक्शन', lat: 21.4668, lon: 83.9748 },
+  { code: 'TIG', name: 'TITLAGARH JN', hindiName: 'टिटलागढ़ जंक्शन', lat: 20.2974, lon: 83.1504 },
+  { code: 'KSNG', name: 'KESINGA', hindiName: 'केसिंगा', lat: 20.1983, lon: 83.2322 },
+  { code: 'BLGR', name: 'BALANGIR', hindiName: 'बलांगिर', lat: 20.7164, lon: 83.4883 },
+  { code: 'BRGA', name: 'BARGARH ROAD', hindiName: 'बारगढ़ रोड', lat: 21.3367, lon: 83.6212 }
 ];
