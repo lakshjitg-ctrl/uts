@@ -230,7 +230,6 @@ export const stations: Station[] = [
   { code: 'AF', name: 'AGRA FORT', hindiName: 'आगरा फोर्ट', lat: 27.1852, lon: 78.0205 },
   { code: 'IDH', name: 'IDGAH AGRA JN', hindiName: 'ईदगाह आगरा जंक्शन', lat: 27.1654, lon: 77.9902 },
   { code: 'RKM', name: 'RAJA KI MANDI', hindiName: 'राजा की मंडी', lat: 27.2023, lon: 78.0105 },
-  // North Eastern Railway - Izzatnagar Division
   { code: 'IZN', name: 'IZZATNAGAR', hindiName: 'इज्जतनगर', lat: 28.3833, lon: 79.4167 },
   { code: 'BPR', name: 'BHOJIPURA JN', hindiName: 'भोजीपुरा जंक्शन', lat: 28.4667, lon: 79.4667 },
   { code: 'PBE', name: 'PILIBHIT JN', hindiName: 'पीलीभीत जंक्शन', lat: 28.6333, lon: 79.8 },
@@ -239,7 +238,6 @@ export const stations: Station[] = [
   { code: 'HDW', name: 'HALDWANI', hindiName: 'हल्द्वानी', lat: 29.2167, lon: 79.5167 },
   { code: 'KGM', name: 'KATHGODAM', hindiName: 'काठगोदाम', lat: 29.2667, lon: 79.55 },
   { code: 'RUPC', name: 'RUDRAPUR CITY', hindiName: 'रुद्रपुर सिटी', lat: 29.0, lon: 79.4 },
-  // North Eastern Railway - Lucknow Division
   { code: 'LJN', name: 'LUCKNOW JN', hindiName: 'लखनऊ जंक्शन एनईआर', lat: 26.8403, lon: 80.9231 },
   { code: 'GTNR', name: 'GOMTI NAGAR', hindiName: 'गोमती नगर', lat: 26.8567, lon: 80.9947 },
   { code: 'BNZ', name: 'BADSHAHNAGAR', hindiName: 'बादशाहनगर', lat: 26.8778, lon: 80.9639 },
@@ -248,7 +246,6 @@ export const stations: Station[] = [
   { code: 'BST', name: 'BASTI', hindiName: 'बस्ती', lat: 26.7833, lon: 82.7667 },
   { code: 'ANDN', name: 'ANAND NAGAR JN', hindiName: 'आनंद नगर जंक्शन', lat: 27.1, lon: 83.2833 },
   { code: 'NUH', name: 'NAUTANWA', hindiName: 'नौतनवा', lat: 27.4333, lon: 83.4167 },
-  // North Eastern Railway - Varanasi Division
   { code: 'BCY', name: 'VARANASI CITY', hindiName: 'वाराणसी सिटी', lat: 25.3236, lon: 83.0069 },
   { code: 'BSBS', name: 'BANARAS', hindiName: 'बनारस', lat: 25.2917, lon: 82.975 },
   { code: 'JNU', name: 'JAUNPUR JN', hindiName: 'जौनपुर जंक्शन', lat: 25.75, lon: 82.7 },
@@ -258,5 +255,29 @@ export const stations: Station[] = [
   { code: 'CPR', name: 'CHHAPRA JN', hindiName: 'छपरा जंक्शन', lat: 25.7667, lon: 84.75 },
   { code: 'SV', name: 'SIWAN JN', hindiName: 'सीवान जंक्शन', lat: 26.2167, lon: 84.35 },
   { code: 'DEOS', name: 'DEORIA SADAR', hindiName: 'देवरिया सदर', lat: 26.5, lon: 83.7833 },
-  { code: 'MAU', name: 'MAU JN', hindiName: 'मऊ जंक्शन', lat: 25.95, lon: 83.5667 }
+  { code: 'MAU', name: 'MAU JN', hindiName: 'मऊ जंक्शन', lat: 25.95, lon: 83.5667 },
+  // Northeast Frontier Railway
+  { code: 'KIR', name: 'KATIHAR JN', hindiName: 'कटिहार जंक्शन', lat: 25.5463, lon: 87.5731 },
+  { code: 'KNE', name: 'KISHANGANJ', hindiName: 'किशनगंज', lat: 26.1009, lon: 87.9351 },
+  { code: 'BOE', name: 'BARSOI JN', hindiName: 'बारसोई जंक्शन', lat: 25.6425, lon: 87.9454 },
+  { code: 'PRNA', name: 'PURNEA JN', hindiName: 'पूर्णिया जंक्शन', lat: 25.7699, lon: 87.4871 },
+  { code: 'APDJ', name: 'ALIPUR DUAR JN', hindiName: 'अलीपुर दुआर जंक्शन', lat: 26.4913, lon: 89.5601 },
+  { code: 'NCB', name: 'NEW COOCH BEHAR', hindiName: 'न्यू कूच बिहार', lat: 26.3211, lon: 89.4715 },
+  { code: 'COB', name: 'COOCH BEHAR', hindiName: 'कूच बिहार', lat: 26.3315, lon: 89.4532 },
+  { code: 'FLK', name: 'FALAKATA', hindiName: 'फालाकाटा', lat: 26.5273, lon: 89.2016 },
+  { code: 'HSA', name: 'HASIMARA', hindiName: 'हासिमारा', lat: 26.75, lon: 89.35 },
+  { code: 'RNY', name: 'RANGIYA JN', hindiName: 'रंगिया जंक्शन', lat: 26.4667, lon: 91.6167 },
+  { code: 'KYQ', name: 'KAMAKHYA JN', hindiName: 'कामाख्या जंक्शन', lat: 26.1667, lon: 91.7 },
+  { code: 'NBQ', name: 'NEW BONGAIGAON JN', hindiName: 'न्यू बोंगईगांव जंक्शन', lat: 26.478, lon: 90.565 },
+  { code: 'BPRD', name: 'BARPETA ROAD', hindiName: 'बरपेटा रोड', lat: 26.5167, lon: 90.9667 },
+  { code: 'LMG', name: 'LUMDING JN', hindiName: 'लुमडिंग जंक्शन', lat: 25.75, lon: 93.1667 },
+  { code: 'DMV', name: 'DIMAPUR', hindiName: 'दीमापुर', lat: 25.9, lon: 93.75 },
+  { code: 'AGTL', name: 'AGARTALA', hindiName: 'अगरतला', lat: 23.8863, lon: 91.2933 },
+  { code: 'SCL', name: 'SILCHAR', hindiName: 'सिलचर', lat: 24.8, lon: 92.8 },
+  { code: 'BPB', name: 'BADARPUR JN', hindiName: 'बदरपुर जंक्शन', lat: 24.9, lon: 92.6 },
+  { code: 'TSK', name: 'TINSUKIA JN', hindiName: 'तिनसुकिया जंक्शन', lat: 27.5, lon: 95.3667 },
+  { code: 'NTSK', name: 'NEW TINSUKIA JN', hindiName: 'न्यू तिनसुकिया जंक्शन', lat: 27.4833, lon: 95.35 },
+  { code: 'MXN', name: 'MARIANI JN', hindiName: 'मारियानी जंक्शन', lat: 26.6667, lon: 94.3333 },
+  { code: 'SLGR', name: 'SIMALUGURI JN', hindiName: 'सिमलुगुड़ी जंक्शन', lat: 26.9833, lon: 94.6333 },
+  { code: 'JTTN', name: 'JORHAT TOWN', hindiName: 'जोरहाट टाउन', lat: 26.75, lon: 94.2167 }
 ];
