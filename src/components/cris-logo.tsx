@@ -23,7 +23,7 @@ const CrisLogo = ({ className }: { className?: string }) => {
       <text
         x="50"
         y="82"
-        fontSize="36"
+        fontSize="40"
         fill="#0053A0"
         textAnchor="middle"
         fontWeight="bold"
