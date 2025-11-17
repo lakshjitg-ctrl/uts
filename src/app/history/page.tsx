@@ -90,9 +90,6 @@ export default function HistoryPage() {
       <main className="flex-1 overflow-y-auto p-4">
         <div className="flex items-center justify-between mb-4">
           <h1 className="text-xl font-bold">Show Ticket</h1>
-          <Button variant="destructive" size="sm" onClick={clearHistory} disabled={!isLoaded || tickets.length === 0}>
-            Clear
-          </Button>
         </div>
 
         {!isLoaded ? (
