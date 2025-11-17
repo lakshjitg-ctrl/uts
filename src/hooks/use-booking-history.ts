@@ -37,6 +37,18 @@ export function useBookingHistory() {
     return tickets.find(ticket => ticket.id === id);
   }, [tickets]);
 
+  const deleteTicket = useCallback((id: string) => {
+    try {
+      setTickets((prevTickets) => {
+        const newTickets = prevTickets.filter(ticket => ticket.id !== id);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(newTickets));
+        return newTickets;
+      });
+    } catch (error) {
+      console.error('Failed to delete ticket from localStorage', error);
+    }
+  }, []);
+
   const clearHistory = useCallback(() => {
     try {
       localStorage.removeItem(STORAGE_KEY);
@@ -46,5 +58,5 @@ export function useBookingHistory() {
     }
   }, []);
 
-  return { tickets, isLoaded, addTicket, getTicketById, clearHistory };
+  return { tickets, isLoaded, addTicket, getTicketById, deleteTicket, clearHistory };
 }
