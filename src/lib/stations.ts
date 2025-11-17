@@ -183,6 +183,8 @@ export const stations: Station[] = [
   { code: 'GMO', name: 'NSCB GOMOH', hindiName: 'नेताजी सुभाष चंद्र बोस गोमो', lat: 23.8712, lon: 86.1661 },
   { code: 'BRKA', name: 'BARKAKANA JN', hindiName: 'बरकाकाना जंक्शन', lat: 23.6300, lon: 85.4674 },
   { code: 'KQR', name: 'KODERMA JN', hindiName: 'कोडरमा जंक्शन', lat: 24.4649, lon: 85.5912 },
+  { code: 'HJP', name: 'HAJIPUR JN', hindiName: 'हाजीपुर जंक्शन', lat: 25.6888, lon: 85.2155 },
+  { code: 'MFP', name: 'MUZAFFARPUR JN', hindiName: 'मुजफ्फरपुर जंक्शन', lat: 26.1205, lon: 85.3905 },
   { code: 'SEE', name: 'SONPUR JN', hindiName: 'सोनपुर जंक्शन', lat: 25.7001, lon: 85.1783 },
   { code: 'SPJ', name: 'SAMASTIPUR JN', hindiName: 'समस्तीपुर जंक्शन', lat: 25.8569, lon: 85.7831 },
   { code: 'DBG', name: 'DARBHANGA JN', hindiName: 'दरभंगा जंक्शन', lat: 26.1593, lon: 85.8974 },
@@ -200,8 +202,7 @@ export const stations: Station[] = [
   { code: 'TIG', name: 'TITLAGARH JN', hindiName: 'टिटलागढ़ जंक्शन', lat: 20.2974, lon: 83.1504 },
   { code: 'KSNG', name: 'KESINGA', hindiName: 'केसिंगा', lat: 20.1983, lon: 83.2322 },
   { code: 'BLGR', name: 'BALANGIR', hindiName: 'बलांगिर', lat: 20.7164, lon: 83.4883 },
-  { code: 'BRGA', name: 'BARGARH ROAD', hindiName: 'बारगढ़ रोड', lat: 21.3367, lon: 83.6212 },
-  // Northern Railway Stations
+  { code: 'BRGA', BAM: 'BARGARH ROAD', hindiName: 'बारगढ़ रोड', lat: 21.3367, lon: 83.6212 },
   { code: 'DLI', name: 'DELHI', hindiName: 'दिल्ली', lat: 28.6653, lon: 77.2188 },
   { code: 'NZM', name: 'HAZRAT NIZAMUDDIN', hindiName: 'हज़रत निज़ामुद्दीन', lat: 28.5878, lon: 77.2526 },
   { code: 'ANVT', name: 'ANAND VIHAR TERMINAL', hindiName: 'आनंद विहार टर्मिनल', lat: 28.6469, lon: 77.3168 },
@@ -216,5 +217,17 @@ export const stations: Station[] = [
   { code: 'SLN', name: 'SULTANPUR JN', hindiName: 'सुल्तानपुर जंक्शन', lat: 26.2625, lon: 82.0725 },
   { code: 'PBH', name: 'PARTAPGARH JN', hindiName: 'प्रतापगढ़ जंक्शन', lat: 25.8971, lon: 81.9443 },
   { code: 'FZR', name: 'FIROZPUR CANTT JN', hindiName: 'फिरोजपुर छावनी जंक्शन', lat: 30.9322, lon: 74.6186 },
-  { code: 'JAT', name: 'JAMMU TAWI', hindiName: 'जम्मू तवी', lat: 32.7032, lon: 74.8805 }
+  { code: 'JAT', name: 'JAMMU TAWI', hindiName: 'जम्मू तवी', lat: 32.7032, lon: 74.8805 },
+  { code: 'ALJN', name: 'ALIGARH JN', hindiName: 'अलीगढ़ जंक्शन', lat: 27.8926, lon: 78.0792 },
+  { code: 'TDL', name: 'TUNDLA JN', hindiName: 'टूंडला जंक्शन', lat: 27.2427, lon: 78.2393 },
+  { code: 'ETW', name: 'ETAWAH JN', hindiName: 'इटावा जंक्शन', lat: 26.7845, lon: 79.0210 },
+  { code: 'FTP', name: 'FATEHPUR', hindiName: 'फतेहपुर', lat: 25.9261, lon: 80.8118 },
+  { code: 'MZP', name: 'MIRZAPUR', hindiName: 'मिर्जापुर', lat: 25.1458, lon: 82.5714 },
+  { code: 'BNDA', name: 'BANDA', hindiName: 'बांदा', lat: 25.4746, lon: 80.3444 },
+  { code: 'MBA', name: 'MAHOBA JN', hindiName: 'महोबा जंक्शन', lat: 25.2934, lon: 79.8732 },
+  { code: 'ORAI', name: 'ORAI', hindiName: 'उरई', lat: 25.9926, lon: 79.4566 },
+  { code: 'LAR', name: 'LALITPUR JN', hindiName: 'ललितपुर जंक्शन', lat: 24.6868, lon: 78.4116 },
+  { code: 'AF', name: 'AGRA FORT', hindiName: 'आगरा फोर्ट', lat: 27.1852, lon: 78.0205 },
+  { code: 'IDH', name: 'IDGAH AGRA JN', hindiName: 'ईदगाह आगरा जंक्शन', lat: 27.1654, lon: 77.9902 },
+  { code: 'RKM', name: 'RAJA KI MANDI', hindiName: 'राजा की मंडी', lat: 27.2023, lon: 78.0105 }
 ];
