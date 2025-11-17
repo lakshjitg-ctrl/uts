@@ -376,6 +376,11 @@ export const stations: Station[] = [
   { code: 'ITR', name: 'ITWARI', hindiName: 'इतवारी', lat: 21.1578, lon: 79.1172 },
   { code: 'KP', name: 'KAMPTEE', hindiName: 'कामठी', lat: 21.2167, lon: 79.2 },
   { code: 'BRD', name: 'BHANDARA ROAD', hindiName: 'भंडारा रोड', lat: 21.1667, lon: 79.65 },
-  { code: 'TMR', name: 'TUMSAR ROAD JN', hindiName: 'तुमसर रोड जंक्शन', lat: 21.3833, lon: 79.7333 }
+  { code: 'TMR', name: 'TUMSAR ROAD JN', hindiName: 'तुमसर रोड जंक्शन', lat: 21.3833, lon: 79.7333 },
+  { code: 'UBL', name: 'HUBLI JN', hindiName: 'हुबली जंक्शन', lat: 15.3582, lon: 75.1339 },
+  { code: 'BGM', name: 'BELAGAVI', hindiName: 'बेलगावी', lat: 15.8524, lon: 74.5119 },
+  { code: 'VSG', name: 'VASCO DA GAMA', hindiName: 'वास्को द गामा', lat: 15.3957, lon: 73.8116 },
+  { code: 'ASK', name: 'ARSIKERE JN', hindiName: 'अरसीकेरे जंक्शन', lat: 13.3134, lon: 76.2573 },
+  { code: 'HAS', name: 'HASSAN JN', hindiName: 'हासन जंक्शन', lat: 13.0116, lon: 76.1010 },
+  { code: 'YNK', name: 'YELAHANKA JN', hindiName: 'यलहंका जंक्शन', lat: 13.1005, lon: 77.5968 }
 ];
-
