@@ -357,5 +357,25 @@ export const stations: Station[] = [
   { code: 'VSU', name: 'BISHNUPUR', hindiName: 'विष्णुपुर', lat: 23.0763, lon: 87.3182 },
   { code: 'CKP', name: 'CHAKRADHARPUR', hindiName: 'चक्रधरपुर', lat: 22.6860, lon: 85.6322 },
   { code: 'HTE', name: 'HATIA', hindiName: 'हटिया', lat: 23.3087, lon: 85.3186 },
-  { code: 'MURI', name: 'MURI JN', hindiName: 'मुरी जंक्शन', lat: 23.3756, lon: 85.8642 }
+  { code: 'MURI', name: 'MURI JN', hindiName: 'मुरी जंक्शन', lat: 23.3756, lon: 85.8642 },
+  { code: 'RIG', name: 'RAIGARH', hindiName: 'रायगढ़', lat: 21.8962, lon: 83.3957 },
+  { code: 'CPH', name: 'CHAMPA JN', hindiName: 'चांपा जंक्शन', lat: 22.0453, lon: 82.6476 },
+  { code: 'KRBA', name: 'KORBA', hindiName: 'कोरबा', lat: 22.35, lon: 82.6833 },
+  { code: 'PND', name: 'PENDRA ROAD', hindiName: 'पेंड्रा रोड', lat: 22.7719, lon: 81.9511 },
+  { code: 'APR', name: 'ANUPPUR JN', hindiName: 'अनुपपुर जंक्शन', lat: 23.0991, lon: 81.6853 },
+  { code: 'SDL', name: 'SHAHDOL', hindiName: 'शहडोल', lat: 23.2833, lon: 81.35 },
+  { code: 'UMR', name: 'UMARIA', hindiName: 'उमरिया', lat: 23.5225, lon: 80.8406 },
+  { code: 'BPHB', name: 'BHILAI POWER HOUSE', hindiName: 'भिलाई पावर हाउस', lat: 21.1969, lon: 81.3533 },
+  { code: 'BYT', name: 'BHATAPARA', hindiName: 'भाटापारा', lat: 21.7333, lon: 81.9333 },
+  { code: 'TLD', name: 'TILDA NEORA', hindiName: 'तिल्दा नेवरा', lat: 21.5333, lon: 81.7667 },
+  { code: 'MSMD', name: 'MAHASAMUND', hindiName: 'महासमुंद', lat: 21.1, lon: 82.1 },
+  { code: 'BGBR', name: 'BAGBAHRA', hindiName: 'बागबाहरा', lat: 21.0333, lon: 82.4167 },
+  { code: 'G', name: 'GONDIA JN', hindiName: 'गोंदिया जंक्शन', lat: 21.45, lon: 80.2 },
+  { code: 'DGG', name: 'DONGARGARH', hindiName: 'डोंगरगढ़', lat: 21.1833, lon: 80.6333 },
+  { code: 'RJN', name: 'RAJNANDGAON', hindiName: 'राजनांदगांव', lat: 21.1, lon: 81.0333 },
+  { code: 'ITR', name: 'ITWARI', hindiName: 'इतवारी', lat: 21.1578, lon: 79.1172 },
+  { code: 'KP', name: 'KAMPTEE', hindiName: 'कामठी', lat: 21.2167, lon: 79.2 },
+  { code: 'BRD', name: 'BHANDARA ROAD', hindiName: 'भंडारा रोड', lat: 21.1667, lon: 79.65 },
+  { code: 'TMR', name: 'TUMSAR ROAD JN', hindiName: 'तुमसर रोड जंक्शन', lat: 21.3833, lon: 79.7333 }
 ];
+
