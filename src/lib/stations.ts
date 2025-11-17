@@ -64,7 +64,6 @@ export const stations: Station[] = [
   { code: 'UDZ', name: 'UDAIPUR CITY', hindiName: 'उदयपुर सिटी', lat: 24.5714, lon: 73.6917 },
   { code: 'RJT', name: 'RAJKOT JN', hindiName: 'राजकोट जंक्शन', lat: 22.3039, lon: 70.8022 },
   { code: 'ET', name: 'ITARSI JN', hindiName: 'इटारसी जंक्शन', lat: 22.6105, lon: 77.7610 },
-  { code: 'KNW', name: 'KHANDWA JN', hindiName: 'खंडवा जंक्शन', lat: 21.8263, lon: 76.3458 },
   { code: 'BSL', name: 'BHUSAVAL JN', hindiName: 'भुसावल जंक्शन', lat: 21.0457, lon: 75.7997 },
   { code: 'MMR', name: 'MANMAD JN', hindiName: 'मनमाड जंक्शन', lat: 20.2523, lon: 74.4443 },
   { code: 'NK', name: 'NASHIK ROAD', hindiName: 'नासिक रोड', lat: 19.9613, lon: 73.8398 },
@@ -167,5 +166,26 @@ export const stations: Station[] = [
   { code: 'KPG', name: 'KOPARGAON', hindiName: 'कोपरगाव', lat: 19.8893, lon: 74.4826 },
   { code: 'SNSI', name: 'SAINAGAR SHIRDI', hindiName: 'साईनगर शिर्डी', lat: 19.7645, lon: 74.4719 },
   { code: 'PVR', name: 'PANDHARPUR', hindiName: 'पंढरपूर', lat: 17.6740, lon: 75.3262 },
-  { code: 'KLBG', name: 'KALABURAGI', hindiName: 'कलबुरगि', lat: 17.3297, lon: 76.8342 }
+  { code: 'KLBG', name: 'KALABURAGI', hindiName: 'कलबुरगि', lat: 17.3297, lon: 76.8342 },
+  // Eastern Railway - Howrah Division
+  { code: 'BWN', name: 'BARDDHAMAN JN', hindiName: 'बर्धमान जंक्शन', lat: 23.2427, lon: 87.8631 },
+  { code: 'BDC', name: 'BANDEL JN', hindiName: 'बंडेल जंक्शन', lat: 22.9234, lon: 88.3768 },
+  { code: 'RPH', name: 'RAMPURHAT JN', hindiName: 'रामपुरहाट जंक्शन', lat: 24.1706, lon: 87.7854 },
+  { code: 'BHP', name: 'BOLPUR SHANTINIKETAN', hindiName: 'बोलपुर शांतिनिकेतन', lat: 23.6662, lon: 87.6835 },
+  // Eastern Railway - Sealdah Division
+  { code: 'KOAA', name: 'KOLKATA', hindiName: 'कोलकाता', lat: 22.5975, lon: 88.3754 },
+  { code: 'DDJ', name: 'DUM DUM JN', hindiName: 'दम दम जंक्शन', lat: 22.6247, lon: 88.4162 },
+  { code: 'RHA', name: 'RANAGHAT JN', hindiName: 'रानाघाट जंक्शन', lat: 23.1812, lon: 88.5861 },
+  { code: 'KNJ', name: 'KRISHNANAGAR CITY JN', hindiName: 'कृष्णानगर सिटी जंक्शन', lat: 23.4116, lon: 88.4975 },
+  { code: 'BT', name: 'BARASAT JN', hindiName: 'बारासात जंक्शन', lat: 22.7239, lon: 88.4839 },
+  // Eastern Railway - Asansol Division
+  { code: 'UDL', name: 'ANDAL JN', hindiName: 'अंडाल जंक्शन', lat: 23.5936, lon: 87.1996 },
+  { code: 'JSME', name: 'JASIDIH JN', hindiName: 'जसीडीह जंक्शन', lat: 24.5199, lon: 86.6493 },
+  { code: 'MDP', name: 'MADHUPUR JN', hindiName: 'मधुपुर जंक्शन', lat: 24.2588, lon: 86.6468 },
+  { code: 'CRJ', name: 'CHITTARANJAN', hindiName: 'चित्तरंजन', lat: 23.8687, lon: 86.8660 },
+  // Eastern Railway - Malda Division
+  { code: 'NFK', name: 'NEW FARAKKA JN', hindiName: 'न्यू फरक्का जंक्शन', lat: 24.8105, lon: 87.8969 },
+  { code: 'SBO', name: 'SABOUR', hindiName: 'सबौर', lat: 25.2415, lon: 87.0664 },
+  { code: 'BGP', name: 'BHAGALPUR JN', hindiName: 'भागलपुर जंक्शन', lat: 25.2486, lon: 86.9845 },
+  { code: 'JMP', name: 'JAMALPUR JN', hindiName: 'जमालपुर जंक्शन', lat: 25.3050, lon: 86.4913 }
 ];
