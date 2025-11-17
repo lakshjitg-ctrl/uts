@@ -125,7 +125,7 @@ export const stations: Station[] = [
   { code: 'GDYA', name: 'GHORADONGRI', hindiName: 'घोड़ाडोंगरी', lat: 22.1157, lon: 78.0202 },
   { code: 'AMLA', name: 'AMLA JN', hindiName: 'आमला जंक्शन', lat: 21.9268, lon: 78.1311 },
   { code: 'BZU', name: 'BETUL', hindiName: 'बैतूल', lat: 21.9082, lon: 77.8980 },
-  { code: 'J', name: 'JALAMB JN', hindiName: 'जलंब जंक्शन', lat: 20.7865, lon: 76.5779 },
+  { code: 'JM', name: 'JALAMB JN', hindiName: 'जलंब जंक्शन', lat: 20.7865, lon: 76.5779 },
   { code: 'NN', name: 'NANDURA', hindiName: 'नांदुरा', lat: 20.8354, lon: 76.4526 },
   { code: 'MKU', name: 'MALKAPUR', hindiName: 'मलकापुर', lat: 20.8872, lon: 76.1996 },
   { code: 'BDWD', name: 'BODWAD', hindiName: 'बोदवड', lat: 20.9161, lon: 75.9863 },
