@@ -113,7 +113,7 @@ export const stations: Station[] = [
   { code: 'MFP', name: 'MUZAFFARPUR JN', hindiName: 'मुजफ्फरपुर जंक्शन', lat: 26.1167, lon: 85.4000 },
   { code: 'BJU', name: 'BARAUNI JN', hindiName: 'बरौनी जंक्शन', lat: 25.4667, lon: 86.0667 },
   { code: 'KIR', name: 'KATIHAR JN', hindiName: 'कटिहार जंक्शन', lat: 25.5333, lon: 87.5667 },
-  // Mumbai Division (CR)
+  // Central Railway - Mumbai Division
   { code: 'DR', name: 'DADAR', hindiName: 'दादर', lat: 19.0176, lon: 72.8435 },
   { code: 'LNL', name: 'LONAVLA', hindiName: 'लोनावला', lat: 18.7523, lon: 73.4075 },
   { code: 'IGP', name: 'IGATPURI', hindiName: 'इगतपुरी', lat: 19.6961, lon: 73.5539 },
@@ -123,7 +123,7 @@ export const stations: Station[] = [
   { code: 'DIVA', name: 'DIVA JN', hindiName: 'दिवा जंक्शन', lat: 19.1866, lon: 73.0428 },
   { code: 'KJT', name: 'KARJAT JN', hindiName: 'कर्जत जंक्शन', lat: 18.9103, lon: 73.3259 },
   { code: 'KSRA', name: 'KASARA', hindiName: 'कसारा', lat: 19.6582, lon: 73.4795 },
-  // Nagpur Division (CR)
+  // Central Railway - Nagpur Division
   { code: 'BPQ', name: 'BALHARSHAH', hindiName: 'बल्हारशाह', lat: 19.8433, lon: 79.3551 },
   { code: 'CD', name: 'CHANDRAPUR', hindiName: 'चंद्रपुर', lat: 19.9458, lon: 79.2938 },
   { code: 'SEGM', name: 'SEWAGRAM', hindiName: 'सेवाग्राम', lat: 20.7303, lon: 78.6323 },
@@ -134,7 +134,7 @@ export const stations: Station[] = [
   { code: 'GDYA', name: 'GHORADONGRI', hindiName: 'घोड़ाडोंगरी', lat: 22.1157, lon: 78.0202 },
   { code: 'AMLA', name: 'AMLA JN', hindiName: 'आमला जंक्शन', lat: 21.9268, lon: 78.1311 },
   { code: 'BZU', name: 'BETUL', hindiName: 'बैतूल', lat: 21.9082, lon: 77.8980 },
-  // Bhusawal Division
+  // Central Railway - Bhusawal Division
   { code: 'J', name: 'JALAMB JN', hindiName: 'जलंब जंक्शन', lat: 20.7865, lon: 76.5779 },
   { code: 'NN', name: 'NANDURA', hindiName: 'नांदुरा', lat: 20.8354, lon: 76.4526 },
   { code: 'MKU', name: 'MALKAPUR', hindiName: 'मलकापुर', lat: 20.8872, lon: 76.1996 },
@@ -144,7 +144,7 @@ export const stations: Station[] = [
   { code: 'KJ', name: 'KAJGAON', hindiName: 'काजगांव', lat: 20.8333, lon: 75.4667 },
   { code: 'KNW', name: 'KHANDWA JN', hindiName: 'खंडवा जंक्शन', lat: 21.8263, lon: 76.3458 },
   { code: 'BAU', name: 'BURHANPUR', hindiName: 'बुरहानपुर', lat: 21.3061, lon: 76.2291 },
-  // Pune Division
+  // Central Railway - Pune Division
   { code: 'SVJR', name: 'SHIVAJINAGAR', hindiName: 'शिवाजीनगर', lat: 18.5306, lon: 73.8478 },
   { code: 'KK', name: 'KHADKI', hindiName: 'खडकी', lat: 18.5630, lon: 73.8344 },
   { code: 'CCH', name: 'CHINCHWAD', hindiName: 'चिंचवड', lat: 18.6253, lon: 73.7857 },
@@ -156,7 +156,7 @@ export const stations: Station[] = [
   { code: 'KRD', name: 'KARAD', hindiName: 'कराड', lat: 17.2831, lon: 74.1843 },
   { code: 'STR', name: 'SATARA', hindiName: 'सातारा', lat: 17.6896, lon: 74.0041 },
   { code: 'KOP', name: 'KOLHAPUR', hindiName: 'कोल्हापूर', lat: 16.7002, lon: 74.2433 },
-  // Solapur Division
+  // Central Railway - Solapur Division
   { code: 'KWV', name: 'KURDUWADI JN', hindiName: 'कुर्डुवाडी जंक्शन', lat: 18.0842, lon: 75.4312 },
   { code: 'BTW', name: 'BARSI TOWN', hindiName: 'बार्शी टाउन', lat: 18.2323, lon: 75.6946 },
   { code: 'LUR', name: 'LATUR', hindiName: 'लातूर', lat: 18.4088, lon: 76.5604 },
@@ -185,7 +185,28 @@ export const stations: Station[] = [
   { code: 'CRJ', name: 'CHITTARANJAN', hindiName: 'चित्तरंजन', lat: 23.8687, lon: 86.8660 },
   // Eastern Railway - Malda Division
   { code: 'NFK', name: 'NEW FARAKKA JN', hindiName: 'न्यू फरक्का जंक्शन', lat: 24.8105, lon: 87.8969 },
-  { code: 'SBO', name: 'SABOUR', hindiName: 'सबौर', lat: 25.2415, lon: 87.0664 },
   { code: 'BGP', name: 'BHAGALPUR JN', hindiName: 'भागलपुर जंक्शन', lat: 25.2486, lon: 86.9845 },
-  { code: 'JMP', name: 'JAMALPUR JN', hindiName: 'जमालपुर जंक्शन', lat: 25.3050, lon: 86.4913 }
+  { code: 'JMP', name: 'JAMALPUR JN', hindiName: 'जमालपुर जंक्शन', lat: 25.3050, lon: 86.4913 },
+  { code: 'SBO', name: 'SABOUR', hindiName: 'सबौर', lat: 25.2415, lon: 87.0664 },
+  // East Central Railway - Danapur Division
+  { code: 'DNR', name: 'DANAPUR', hindiName: 'दानापुर', lat: 25.6175, lon: 85.0485 },
+  { code: 'RJPB', name: 'RAJENDRA NAGAR TERMINAL', hindiName: 'राजेंद्र नगर टर्मिनल', lat: 25.5973, lon: 85.1633 },
+  { code: 'ARA', name: 'ARA JN', hindiName: 'आरा जंक्शन', lat: 25.5602, lon: 84.6713 },
+  { code: 'BXR', name: 'BUXAR', hindiName: 'बक्सर', lat: 25.5627, lon: 83.9801 },
+  // East Central Railway - Mughalsarai (Pt. Deen Dayal Upadhyaya) Division
+  { code: 'DDU', name: 'PT DEEN DAYAL UPADHYAYA JN', hindiName: 'पं. दीन दयाल उपाध्याय जंक्शन', lat: 25.2818, lon: 83.0185 },
+  { code: 'GAYA', name: 'GAYA JN', hindiName: 'गया जंक्शन', lat: 24.7815, lon: 85.0062 },
+  { code: 'SSM', name: 'SASARAM JN', hindiName: 'सासाराम जंक्शन', lat: 24.9490, lon: 84.0253 },
+  { code: 'DOS', name: 'DEHRI ON SONE', hindiName: 'डेहरी ऑन सोन', lat: 24.8724, lon: 84.1802 },
+  // East Central Railway - Dhanbad Division
+  { code: 'GMO', name: 'NSCB GOMOH', hindiName: 'नेताजी सुभाष चंद्र बोस गोमो', lat: 23.8712, lon: 86.1661 },
+  { code: 'BRKA', name: 'BARKAKANA JN', hindiName: 'बरकाकाना जंक्शन', lat: 23.6300, lon: 85.4674 },
+  { code: 'KQR', name: 'KODERMA JN', hindiName: 'कोडरमा जंक्शन', lat: 24.4649, lon: 85.5912 },
+  // East Central Railway - Sonpur Division
+  { code: 'SEE', name: 'SONPUR JN', hindiName: 'सोनपुर जंक्शन', lat: 25.7001, lon: 85.1783 },
+  // East Central Railway - Samastipur Division
+  { code: 'SPJ', name: 'SAMASTIPUR JN', hindiName: 'समस्तीपुर जंक्शन', lat: 25.8569, lon: 85.7831 },
+  { code: 'DBG', name: 'DARBHANGA JN', hindiName: 'दरभंगा जंक्शन', lat: 26.1593, lon: 85.8974 },
+  { code: 'RXL', name: 'RAXAUL JN', hindiName: 'रक्सौल जंक्शन', lat: 26.9890, lon: 84.8510 },
+  { code: 'SHC', name: 'SAHARSA JN', hindiName: 'सहरसा जंक्शन', lat: 25.8821, lon: 86.6006 }
 ];
