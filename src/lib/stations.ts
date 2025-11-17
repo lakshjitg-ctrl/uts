@@ -382,5 +382,10 @@ export const stations: Station[] = [
   { code: 'VSG', name: 'VASCO DA GAMA', hindiName: 'वास्को द गामा', lat: 15.3957, lon: 73.8116 },
   { code: 'ASK', name: 'ARSIKERE JN', hindiName: 'अरसीकेरे जंक्शन', lat: 13.3134, lon: 76.2573 },
   { code: 'HAS', name: 'HASSAN JN', hindiName: 'हासन जंक्शन', lat: 13.0116, lon: 76.1010 },
-  { code: 'YNK', name: 'YELAHANKA JN', hindiName: 'यलहंका जंक्शन', lat: 13.1005, lon: 77.5968 }
+  { code: 'YNK', name: 'YELAHANKA JN', hindiName: 'यलहंका जंक्शन', lat: 13.1005, lon: 77.5968 },
+  { code: 'KTE', name: 'KATNI JN', hindiName: 'कटनी जंक्शन', lat: 23.8322, lon: 80.4081 },
+  { code: 'STA', name: 'SATNA JN', hindiName: 'सतना जंक्शन', lat: 24.5823, lon: 80.8288 },
+  { code: 'REWA', name: 'REWA', hindiName: 'रीवा', lat: 24.5363, lon: 81.2941 },
+  { code: 'BINA', name: 'BINA JN', hindiName: 'बीना जंक्शन', lat: 24.1738, lon: 78.2045 },
+  { code: 'SWM', name: 'SAWAI MADHOPUR JN', hindiName: 'सवाई माधोपुर जंक्शन', lat: 25.9926, lon: 76.3653 }
 ];
