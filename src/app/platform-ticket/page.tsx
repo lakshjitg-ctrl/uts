@@ -10,7 +10,6 @@ import AppHeader from '@/components/app-header';
 import { Button } from '@/components/ui/button';
 import { Form, FormField, FormItem, FormControl } from '@/components/ui/form';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { useBookingHistory } from '@/hooks/use-booking-history';
 import { SimpleSelect } from '@/components/ui/simple-select';
 import type { Ticket as TicketType } from '@/lib/types';
 import { stations } from '@/lib/stations';
@@ -27,7 +26,6 @@ const formSchema = z.object({
 
 function PlatformTicketPageContent() {
   const router = useRouter();
-  const { addTicket } = useBookingHistory();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -56,8 +54,7 @@ function PlatformTicketPageContent() {
       return `P${randomChars}${randomNumbers}`;
     };
 
-    const newTicket: TicketType = {
-      id: uuidv4(),
+    const newTicket: Omit<TicketType, 'id'> = {
       utsNumber: generateUtsNumber(),
       bookingTime: new Date().toISOString(),
       fromStation: station.name,
@@ -71,8 +68,9 @@ function PlatformTicketPageContent() {
       amount: totalFare,
     };
 
-    addTicket(newTicket);
-    router.push(`/ticket/${newTicket.id}`);
+    const params = new URLSearchParams();
+    params.set('ticket', JSON.stringify(newTicket));
+    router.push(`/payment?${params.toString()}`);
   };
 
   const fare = parseFloat(form.watch('fare')) || 0;

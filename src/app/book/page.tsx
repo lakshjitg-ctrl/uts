@@ -10,7 +10,6 @@ import AppHeader from '@/components/app-header';
 import { Button } from '@/components/ui/button';
 import { Form, FormField, FormItem, FormControl } from '@/components/ui/form';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { useBookingHistory } from '@/hooks/use-booking-history';
 import { SimpleSelect } from '@/components/ui/simple-select';
 import type { Ticket as TicketType } from '@/lib/types';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -49,7 +48,6 @@ function deg2rad(deg: number) {
 function BookPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { addTicket } = useBookingHistory();
 
   const fromCode = searchParams.get('from');
   const toCode = searchParams.get('to');
@@ -91,8 +89,7 @@ function BookPageContent() {
       return `X${randomChars}${randomNumbers}`;
     };
 
-    const newTicket: TicketType = {
-      id: uuidv4(),
+    const newTicket: Omit<TicketType, 'id'> = {
       utsNumber: generateUtsNumber(),
       bookingTime: new Date().toISOString(),
       fromStation: fromName,
@@ -105,9 +102,10 @@ function BookPageContent() {
       distance: distance,
       amount: totalFare,
     };
-
-    addTicket(newTicket);
-    router.push(`/ticket/${newTicket.id}`);
+    
+    const params = new URLSearchParams();
+    params.set('ticket', JSON.stringify(newTicket));
+    router.push(`/payment?${params.toString()}`);
   };
 
   const adultCount = parseInt(form.watch('adult'), 10);
