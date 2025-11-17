@@ -153,7 +153,7 @@ function PlatformTicketPageContent() {
                         <p className="text-sm">Total Fare</p>
                         <p className="font-bold text-2xl">₹{fare.toFixed(2)}</p>
                       </div>
-                      <Button type="submit" size="lg" className="bg-gradient-to-r from-[#F15A29] to-[#FBB040] text-primary-foreground">
+                      <Button type="submit" size="lg" className="bg-primary text-primary-foreground">
                         Book Ticket
                       </Button>
                   </CardContent>

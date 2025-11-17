@@ -79,7 +79,7 @@ function PaymentPageContent() {
                         <p className="text-xs text-muted-foreground text-center mb-4">
                             After successful payment, please click the button below to confirm your ticket.
                         </p>
-                        <Button onClick={handleConfirmBooking} size="lg" className="w-full bg-gradient-to-r from-[#F15A29] to-[#FBB040] text-primary-foreground">
+                        <Button onClick={handleConfirmBooking} size="lg" className="w-full bg-primary text-primary-foreground">
                             Confirm Ticket Booking
                         </Button>
                     </CardContent>

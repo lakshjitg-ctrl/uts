@@ -43,7 +43,7 @@ export default function AppHeader({ showBackButton = false, variant = 'default',
   return (
     <header className={cn(
       "shadow-md",
-      "bg-gradient-to-r from-[#F15A29] to-[#FBB040] text-primary-foreground"
+      "bg-primary text-primary-foreground"
     )}>
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         <div className="flex items-center gap-3">

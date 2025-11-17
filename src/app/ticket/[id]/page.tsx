@@ -67,7 +67,7 @@ export default function TicketPage() {
                 <div className="max-w-md mx-auto mt-4 space-y-2 pb-24">
                   <Dialog open={isQrModalOpen} onOpenChange={setIsQrModalOpen}>
                     <DialogTrigger asChild>
-                      <Button size="lg" className="w-full bg-gradient-to-r from-[#F15A29] to-[#FBB040] text-primary-foreground">OPEN QR CODE</Button>
+                      <Button size="lg" className="w-full bg-primary text-primary-foreground">OPEN QR CODE</Button>
                     </DialogTrigger>
                     <DialogContent className="sm:max-w-[425px] bg-white">
                       <DialogHeader>
@@ -90,8 +90,8 @@ export default function TicketPage() {
                       </div>
                     </DialogContent>
                   </Dialog>
-                  <Button size="lg" className="w-full bg-gradient-to-r from-[#F15A29] to-[#FBB040] text-primary-foreground" onClick={() => router.push('/')}>NEXT TRAINS TO {ticket.toStation.toUpperCase()}</Button>
-                  <Button size="lg" className="w-full bg-gradient-to-r from-[#F15A29] to-[#FBB040] text-primary-foreground" onClick={() => router.push('/history')}>OK</Button>
+                  <Button size="lg" className="w-full bg-primary text-primary-foreground" onClick={() => router.push('/')}>NEXT TRAINS TO {ticket.toStation.toUpperCase()}</Button>
+                  <Button size="lg" className="w-full bg-primary text-primary-foreground" onClick={() => router.push('/history')}>OK</Button>
                 </div>
               </>
             )}
