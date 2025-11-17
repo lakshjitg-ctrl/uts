@@ -256,7 +256,6 @@ export const stations: Station[] = [
   { code: 'SV', name: 'SIWAN JN', hindiName: 'सीवान जंक्शन', lat: 26.2167, lon: 84.35 },
   { code: 'DEOS', name: 'DEORIA SADAR', hindiName: 'देवरिया सदर', lat: 26.5, lon: 83.7833 },
   { code: 'MAU', name: 'MAU JN', hindiName: 'मऊ जंक्शन', lat: 25.95, lon: 83.5667 },
-  // Northeast Frontier Railway
   { code: 'KIR', name: 'KATIHAR JN', hindiName: 'कटिहार जंक्शन', lat: 25.5463, lon: 87.5731 },
   { code: 'KNE', name: 'KISHANGANJ', hindiName: 'किशनगंज', lat: 26.1009, lon: 87.9351 },
   { code: 'BOE', name: 'BARSOI JN', hindiName: 'बारसोई जंक्शन', lat: 25.6425, lon: 87.9454 },
@@ -280,7 +279,6 @@ export const stations: Station[] = [
   { code: 'MXN', name: 'MARIANI JN', hindiName: 'मारियानी जंक्शन', lat: 26.6667, lon: 94.3333 },
   { code: 'SLGR', name: 'SIMALUGURI JN', hindiName: 'सिमलुगुड़ी जंक्शन', lat: 26.9833, lon: 94.6333 },
   { code: 'JTTN', name: 'JORHAT TOWN', hindiName: 'जोरहाट टाउन', lat: 26.75, lon: 94.2167 },
-  // North Western Railway
   { code: 'AWR', name: 'ALWAR JN', hindiName: 'अलवर जंक्शन', lat: 27.5710, lon: 76.6196 },
   { code: 'BKI', name: 'BANDIKUI JN', hindiName: 'बांदीकुई जंक्शन', lat: 27.0526, lon: 76.5723 },
   { code: 'DO', name: 'DAUSA', hindiName: 'दौसा', lat: 26.8860, lon: 76.3353 },
@@ -304,7 +302,6 @@ export const stations: Station[] = [
   { code: 'BER', name: 'BEAWAR', hindiName: 'ब्यावर', lat: 26.1000, lon: 74.3167 },
   { code: 'KSG', name: 'KISHANGARH', hindiName: 'किशनगढ़', lat: 26.5667, lon: 74.8667 },
   { code: 'NSD', name: 'NASIRABAD', hindiName: 'नसीराबाद', lat: 26.3000, lon: 74.7333 },
-  // Southern Railway
   { code: 'MS', name: 'CHENNAI EGMORE', hindiName: 'चेन्नई एग्मोर', lat: 13.078, lon: 80.2621 },
   { code: 'TBM', name: 'TAMBARAM', hindiName: 'तांबरम', lat: 12.9234, lon: 80.1111 },
   { code: 'CGL', name: 'CHENGALPATTU JN', hindiName: 'चेंगलपट्टू जंक्शन', lat: 12.6841, lon: 79.983 },
@@ -325,5 +322,26 @@ export const stations: Station[] = [
   { code: 'ERN', name: 'ERNAKULAM TOWN', hindiName: 'एर्नाकुलम टाउन', lat: 9.9922, lon: 76.2847 },
   { code: 'AWY', name: 'ALUVA', hindiName: 'आलुवा', lat: 10.1082, lon: 76.3533 },
   { code: 'ALLP', name: 'ALAPPUZHA', hindiName: 'आलप्पुष़ा', lat: 9.5029, lon: 76.3456 },
-  { code: 'NCJ', name: 'NAGERCOIL JN', hindiName: 'नागरकोविल जंक्शन', lat: 8.1691, lon: 77.4419 }
+  { code: 'NCJ', name: 'NAGERCOIL JN', hindiName: 'नागरकोविल जंक्शन', lat: 8.1691, lon: 77.4419 },
+  { code: 'KZJ', name: 'KAZIPET JN', hindiName: 'काजीपेट जंक्शन', lat: 17.9622, lon: 79.5256 },
+  { code: 'WL', name: 'WARANGAL', hindiName: 'वारंगल', lat: 17.9754, lon: 79.6012 },
+  { code: 'KMT', name: 'KHAMMAM', hindiName: 'खम्मम', lat: 17.2476, lon: 80.1511 },
+  { code: 'KCG', name: 'KACHEGUDA', hindiName: 'काचीगुडा', lat: 17.3828, lon: 78.4975 },
+  { code: 'NZB', name: 'NIZAMABAD JN', hindiName: 'निजामाबाद जंक्शन', lat: 18.6751, lon: 78.0955 },
+  { code: 'GY', name: 'GOOTY JN', hindiName: 'गूटी जंक्शन', lat: 15.1168, lon: 77.6331 },
+  { code: 'RC', name: 'RAICHUR', hindiName: 'रायचूर', lat: 16.2057, lon: 77.3458 },
+  { code: 'AD', name: 'ADONI', hindiName: 'अदोनी', lat: 15.6318, lon: 77.2760 },
+  { code: 'BAY', name: 'BALLARI JN', hindiName: 'बल्लारी जंक्शन', lat: 15.1417, lon: 76.9174 },
+  { code: 'RU', name: 'RENIGUNTA JN', hindiName: 'रेणिगुंटा जंक्शन', lat: 13.6521, lon: 79.5100 },
+  { code: 'GDR', name: 'GUDUR JN', hindiName: 'गुडूर जंक्शन', lat: 14.1458, lon: 79.8504 },
+  { code: 'TEL', name: 'TENALI JN', hindiName: 'तेनाली जंक्शन', lat: 16.2415, lon: 80.5849 },
+  { code: 'EE', name: 'ELURU', hindiName: 'एलुरु', lat: 16.7111, lon: 81.0967 },
+  { code: 'SLO', name: 'SAMALKOT JN', hindiName: 'सामलकोट जंक्शन', lat: 17.0505, lon: 82.1691 },
+  { code: 'CCT', name: 'KAKINADA TOWN', hindiName: 'काकीनाडा टाउन', lat: 16.9669, lon: 82.2351 },
+  { code: 'OGL', name: 'ONGOLE', hindiName: 'ओंगोल', lat: 15.5057, lon: 80.0499 },
+  { code: 'NED', name: 'H SAHIB NANDED', hindiName: 'हजूर साहिब नांदेड़', lat: 19.1552, lon: 77.3195 },
+  { code: 'PAU', name: 'PURNA JN', hindiName: 'पूर्णा जंक्शन', lat: 19.1764, lon: 76.9947 },
+  { code: 'AWB', name: 'AURANGABAD', hindiName: 'औरंगाबाद', lat: 19.8825, lon: 75.3371 },
+  { code: 'J', name: 'JALNA', hindiName: 'जालना', lat: 19.8458, lon: 75.8858 },
+  { code: 'PBN', name: 'PARBHANI JN', hindiName: 'परभणी जंक्शन', lat: 19.2618, lon: 76.7753 }
 ];
