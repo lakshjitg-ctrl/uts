@@ -8,7 +8,7 @@ import { z } from 'zod';
 import { v4 as uuidv4 } from 'uuid';
 import AppHeader from '@/components/app-header';
 import { Button } from '@/components/ui/button';
-import { Form, FormField } from '@/components/ui/form';
+import { Form, FormField, FormItem, FormControl } from '@/components/ui/form';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useBookingHistory } from '@/hooks/use-booking-history';
 import { SimpleSelect } from '@/components/ui/simple-select';
@@ -16,6 +16,7 @@ import type { Ticket as TicketType } from '@/lib/types';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Label } from '@/components/ui/label';
 import { stations } from '@/lib/stations';
+import { Input } from '@/components/ui/input';
 
 const formSchema = z.object({
   adult: z.string(),
@@ -24,6 +25,7 @@ const formSchema = z.object({
   trainType: z.string(),
   class: z.string(),
   paymentType: z.string(),
+  fare: z.string().min(1, "Fare is required"),
 });
 
 function getDistance(lat1: number, lon1: number, lat2: number, lon2: number) {
@@ -70,18 +72,14 @@ function BookPageContent() {
       trainType: 'MAIL/EXPRESS',
       class: 'SECOND',
       paymentType: 'R-WALLET',
+      fare: '',
     },
   });
 
   const onSubmit = (values: z.infer<typeof formSchema>) => {
-    let baseFare = distance * 0.35;
-    if (values.trainType === 'MAIL/EXPRESS') baseFare *= 1.2;
-    if (values.trainType === 'SUPERFAST') baseFare *= 1.5;
-    if (values.class === 'FIRST') baseFare *= 2;
-
     const adultCount = parseInt(values.adult, 10);
     const childCount = parseInt(values.child, 10);
-    const totalFare = Math.round((baseFare * (adultCount + childCount * 0.5)) / 5) * 5;
+    const totalFare = parseFloat(values.fare);
 
     const generateUtsNumber = () => {
       const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -116,12 +114,7 @@ function BookPageContent() {
   const childCount = parseInt(form.watch('child'), 10);
   const totalPassengers = adultCount + childCount;
 
-  // Mock fare calculation for display
-  let baseFare = distance * 0.35;
-  if (form.watch('trainType') === 'MAIL/EXPRESS') baseFare *= 1.2;
-  if (form.watch('trainType') === 'SUPERFAST') baseFare *= 1.5;
-  if (form.watch('class') === 'FIRST') baseFare *= 2;
-  const fare = Math.round((baseFare * (adultCount + childCount * 0.5)) / 5) * 5;
+  const fare = parseFloat(form.watch('fare')) || 0;
   
 
   return (
@@ -250,6 +243,23 @@ function BookPageContent() {
                   </Label>
                 </div>
                 <p className="text-xs text-muted-foreground">Concessions not applicable on cards for journey/season tickets.</p>
+              </CardContent>
+            </Card>
+            
+            <Card>
+              <CardContent className="p-4">
+                <FormField
+                  control={form.control}
+                  name="fare"
+                  render={({ field }) => (
+                    <FormItem>
+                      <Label>Enter Fare</Label>
+                      <FormControl>
+                        <Input type="number" placeholder="Enter total fare" {...field} />
+                      </FormControl>
+                    </FormItem>
+                  )}
+                />
               </CardContent>
             </Card>
 

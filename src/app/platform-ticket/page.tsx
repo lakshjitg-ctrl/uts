@@ -8,18 +8,21 @@ import { z } from 'zod';
 import { v4 as uuidv4 } from 'uuid';
 import AppHeader from '@/components/app-header';
 import { Button } from '@/components/ui/button';
-import { Form, FormField } from '@/components/ui/form';
+import { Form, FormField, FormItem, FormControl } from '@/components/ui/form';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useBookingHistory } from '@/hooks/use-booking-history';
 import { SimpleSelect } from '@/components/ui/simple-select';
 import type { Ticket as TicketType } from '@/lib/types';
 import { stations } from '@/lib/stations';
 import { Combobox } from '@/components/ui/combobox';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 
 const formSchema = z.object({
   station: z.string().min(1, 'Station is required.'),
   persons: z.string(),
   paymentType: z.string(),
+  fare: z.string().min(1, "Fare is required"),
 });
 
 function PlatformTicketPageContent() {
@@ -32,6 +35,7 @@ function PlatformTicketPageContent() {
       station: '',
       persons: '1',
       paymentType: 'R-WALLET',
+      fare: '',
     },
   });
 
@@ -40,7 +44,7 @@ function PlatformTicketPageContent() {
     if (!station) return;
     
     const personCount = parseInt(values.persons, 10);
-    const totalFare = personCount * 10;
+    const totalFare = parseFloat(values.fare);
 
     const generateUtsNumber = () => {
       const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -71,8 +75,7 @@ function PlatformTicketPageContent() {
     router.push(`/ticket/${newTicket.id}`);
   };
 
-  const personCount = parseInt(form.watch('persons'), 10);
-  const fare = personCount * 10;
+  const fare = parseFloat(form.watch('fare')) || 0;
 
   return (
     <div className="flex flex-col h-screen bg-background">
@@ -132,6 +135,19 @@ function PlatformTicketPageContent() {
                       )}
                     />
                 </div>
+
+                <FormField
+                  control={form.control}
+                  name="fare"
+                  render={({ field }) => (
+                    <FormItem>
+                      <Label>Enter Fare</Label>
+                      <FormControl>
+                        <Input type="number" placeholder="Enter total fare" {...field} />
+                      </FormControl>
+                    </FormItem>
+                  )}
+                />
                 
                  <Card>
                   <CardContent className="p-4 flex justify-between items-center">
