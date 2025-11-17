@@ -132,8 +132,8 @@ export default function Home() {
           </div>
 
           <Card className="shadow-lg">
-            <CardHeader className="bg-primary py-2 rounded-t-lg">
-              <CardTitle className="text-sm font-bold text-center text-primary-foreground">NORMAL BOOKING</CardTitle>
+            <CardHeader className="bg-primary py-2 px-4 rounded-t-lg">
+              <CardTitle className="text-sm font-bold text-left text-primary-foreground">NORMAL BOOKING</CardTitle>
             </CardHeader>
             <CardContent className="p-4">
               <MemoizedBookingForm />
