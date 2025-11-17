@@ -343,5 +343,19 @@ export const stations: Station[] = [
   { code: 'PAU', name: 'PURNA JN', hindiName: 'पूर्णा जंक्शन', lat: 19.1764, lon: 76.9947 },
   { code: 'AWB', name: 'AURANGABAD', hindiName: 'औरंगाबाद', lat: 19.8825, lon: 75.3371 },
   { code: 'J', name: 'JALNA', hindiName: 'जालना', lat: 19.8458, lon: 75.8858 },
-  { code: 'PBN', name: 'PARBHANI JN', hindiName: 'परभणी जंक्शन', lat: 19.2618, lon: 76.7753 }
+  { code: 'PBN', name: 'PARBHANI JN', hindiName: 'परभणी जंक्शन', lat: 19.2618, lon: 76.7753 },
+  { code: 'SRC', name: 'SANTRAGACHI JN', hindiName: 'संतरागाछी जंक्शन', lat: 22.5857, lon: 88.2933 },
+  { code: 'SHM', name: 'SHALIMAR', hindiName: 'शालीमार', lat: 22.5458, lon: 88.3184 },
+  { code: 'MDN', name: 'MIDNAPORE', hindiName: 'मिदनापुर', lat: 22.4278, lon: 87.3235 },
+  { code: 'HIJ', name: 'HIJLI', hindiName: 'हिजली', lat: 22.3489, lon: 87.2798 },
+  { code: 'BLS', name: 'BALASORE', hindiName: 'बालासोर', lat: 21.4952, lon: 86.9242 },
+  { code: 'JRG', name: 'JHARGRAM', hindiName: 'झारग्राम', lat: 22.4510, lon: 86.9859 },
+  { code: 'ADRA', name: 'ADRA JN', hindiName: 'आद्रा जंक्शन', lat: 23.5015, lon: 86.6715 },
+  { code: 'PRR', name: 'PURULIA JN', hindiName: 'पुरुलिया जंक्शन', lat: 23.3379, lon: 86.3776 },
+  { code: 'BKSC', name: 'BOKARO STEEL CITY', hindiName: 'बोकारो स्टील सिटी', lat: 23.6406, lon: 86.1432 },
+  { code: 'BQA', name: 'BANKURA JN', hindiName: 'बाँकुड़ा जंक्शन', lat: 23.2389, lon: 87.0684 },
+  { code: 'VSU', name: 'BISHNUPUR', hindiName: 'विष्णुपुर', lat: 23.0763, lon: 87.3182 },
+  { code: 'CKP', name: 'CHAKRADHARPUR', hindiName: 'चक्रधरपुर', lat: 22.6860, lon: 85.6322 },
+  { code: 'HTE', name: 'HATIA', hindiName: 'हटिया', lat: 23.3087, lon: 85.3186 },
+  { code: 'MURI', name: 'MURI JN', hindiName: 'मुरी जंक्शन', lat: 23.3756, lon: 85.8642 }
 ];
