@@ -1,6 +1,6 @@
 'use client';
 
-import { Suspense } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -48,18 +48,24 @@ function deg2rad(deg: number) {
 function BookPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
+  const [distance, setDistance] = useState(0);
 
   const fromCode = searchParams.get('from');
   const toCode = searchParams.get('to');
   const fromName = searchParams.get('fromName') || 'N/A';
   const toName = searchParams.get('toName') || 'N/A';
 
-  const fromStation = stations.find(s => s.code === fromCode);
-  const toStation = stations.find(s => s.code === toCode);
-  
-  const distance = (fromStation && toStation) 
-    ? getDistance(fromStation.lat, fromStation.lon, toStation.lat, toStation.lon) 
-    : Math.floor(Math.random() * (500 - 20 + 1)) + 20;
+  useEffect(() => {
+    const fromStation = stations.find(s => s.code === fromCode);
+    const toStation = stations.find(s => s.code === toCode);
+    
+    const calculatedDistance = (fromStation && toStation) 
+      ? getDistance(fromStation.lat, fromStation.lon, toStation.lat, toStation.lon) 
+      : Math.floor(Math.random() * (500 - 20 + 1)) + 20;
+    
+    setDistance(calculatedDistance);
+  }, [fromCode, toCode]);
+
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
